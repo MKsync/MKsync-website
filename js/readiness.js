@@ -8,7 +8,7 @@
     start: "ابدأ التقييم", q: "سؤال", of: "من", next: "التالي", back: "السابق", seeRes: "كمّل لبياناتك", prof: "نبذة عن الشركة",
     formTitle: "قبل ما نعرض النتيجة", formSub: "اكتب بياناتك عشان يتجهز تقرير باسم شركتك.",
     name: "الاسم", phone: "رقم الموبايل", company: "اسم الشركة", sector: "مجال الشركة",
-    pick: "اختار المجال", consent: "أوافق إن فريق MKsync يتواصل معايا بخصوص نتيجة التقييم.",
+    pick: "اختار المجال", consent: "أوافق إن بياناتي وإجاباتي وصلت لفريق MKsync عشان يتواصل معايا بخصوص نتيجة التقييم.",
     consent2: "أوافق إن إجابات شركتي تدخل في إحصائيات مجمّعة من غير اسم ولا بيانات تعريف.",
     show: "اعرض النتيجة", req: "من فضلك اكمل الاسم ورقم الموبايل واسم الشركة والمجال، ووافق على التواصل.",
     badPhone: "رقم الموبايل غير صحيح.",
@@ -27,7 +27,7 @@
     start: "Start the assessment", q: "Question", of: "of", next: "Next", back: "Back", seeRes: "Continue to your details", prof: "Company profile",
     formTitle: "Before we show your result", formSub: "Enter your details so the report can be prepared for your company.",
     name: "Name", phone: "Mobile number", company: "Company name", sector: "Company sector",
-    pick: "Choose a sector", consent: "I agree that the MKsync team may contact me about this result.",
+    pick: "Choose a sector", consent: "I agree that my details and answers are sent to the MKsync team so they can contact me about this result.",
     consent2: "I agree that my answers may be included in anonymous, aggregated statistics with no identifying details.",
     show: "Show my result", req: "Please fill in name, mobile, company and sector, and agree to be contacted.",
     badPhone: "Please enter a valid mobile number.",
@@ -299,7 +299,23 @@
     document.getElementById("rdx-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
     document.getElementById("rdx-pdf").onclick = function () { window.print(); };
     document.getElementById("rdx-retry").onclick = function () { ans = {}; idx = 0; renderQ(); show("rdx-quiz"); };
+    sendLead(prof, weak);
     show("rdx-result");
+  }
+
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwWHWdpTHQG0KXUw2gla1gb95dpA5117LVStRIY0gdspBqpAbyOltYmlntc1BOxViup/exec";
+  var sentFor = null;
+  function sendLead(prof, weak) {
+    if (!ENDPOINT || sentFor === lead) return;
+    sentFor = lead;
+    var payload = {
+      lang: AR ? "ar" : "en", page: location.href, name: lead.name, phone: lead.phone, company: lead.company, sector: lead.sector,
+      statsOk: !!lead.stats, total: result.total, label: result.label,
+      profile: prof.map(function (v, i) { return [T.pr[i], v || "-"]; }),
+      weak: weak,
+      areas: result.areas.map(function (a) { return { name: a.k, pct: a.pct == null ? null : Math.round(a.pct), finds: a.finds.map(function (f) { return f.q.r[L]; }) }; })
+    };
+    try { fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (e) {}
   }
 
   function renderForm() {
