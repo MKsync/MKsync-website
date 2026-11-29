@@ -107,3 +107,11 @@
 
 })(jQuery);
 
+// Add the IT Readiness Index link to the main menu on pages that do not list it in their HTML
+(function () {
+    var nav = document.querySelector("#navbarCollapse .navbar-nav");
+    if (!nav || nav.querySelector('a[href="/it-readiness"]')) return;
+    var a = document.createElement("a");
+    a.href = "/it-readiness"; a.className = "nav-item nav-link"; a.textContent = "IT Readiness Index";
+    nav.appendChild(a);
+})();
