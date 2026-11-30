@@ -125,3 +125,14 @@
   s.textContent = ".navbar .nav-link{white-space:nowrap}@media (min-width:992px) and (max-width:1399px){.navbar .nav-link{padding-left:5px!important;padding-right:5px!important}}";
   document.head.appendChild(s);
 })();
+
+// Header: slightly smaller menu text and bar, and the top info bar sits below the main menu.
+(function () {
+  var s = document.createElement("style");
+  s.textContent = ".navbar .nav-link{font-size:16px!important;padding-top:8px!important;padding-bottom:8px!important}.navbar .navbar-brand img{height:40px!important;width:auto}.navbar .navbar-brand{padding-top:4px;padding-bottom:4px}";
+  document.head.appendChild(s);
+  var nb = document.querySelector(".navbar");
+  var top = document.querySelector("body > .container-fluid.bg-dark.py-2");
+  var nav = nb && nb.closest(".container-fluid");
+  if (top && nav && nav.parentNode === document.body && top !== nav) nav.after(top);
+})();
