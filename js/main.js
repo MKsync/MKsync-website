@@ -152,3 +152,11 @@
   a.innerHTML = '<i class="fas fa-map-marker-alt text-primary"></i>';
   box.appendChild(a);
 })();
+
+// Top bar: the template had the Facebook icon twice (same link). Keep only the first.
+(function () {
+  var box = document.querySelector(".top-link");
+  if (!box) return;
+  var fb = box.querySelectorAll('a[href*="facebook.com/MKsync.Solutions"]');
+  for (var i = 1; i < fb.length; i++) fb[i].remove();
+})();
