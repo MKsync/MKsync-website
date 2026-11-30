@@ -112,7 +112,7 @@
     var nav = document.querySelector("#navbarCollapse .navbar-nav");
     if (!nav || nav.querySelector('a[href="/it-readiness"]')) return;
     var a = document.createElement("a");
-    a.href = "/it-readiness"; a.className = "nav-item nav-link"; a.textContent = "IT Assessment";
+    a.href = "/it-readiness"; a.className = "nav-item nav-link"; a.textContent = "IT Index";
     nav.appendChild(a);
 })();
 

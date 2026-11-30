@@ -114,7 +114,7 @@
     var nav = document.querySelector("#navbarCollapse .navbar-nav");
     if (!nav || nav.querySelector('a[href="/ar/it-readiness"]')) return;
     var a = document.createElement("a");
-    a.href = "/ar/it-readiness"; a.className = "nav-item nav-link"; a.textContent = "تقييم IT";
+    a.href = "/ar/it-readiness"; a.className = "nav-item nav-link"; a.textContent = "تقييم";
     nav.appendChild(a);
 })();
 
