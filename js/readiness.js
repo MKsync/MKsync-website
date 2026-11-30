@@ -1,5 +1,6 @@
-/* MKsync IT Readiness Index: runs fully in the browser. Nothing is sent anywhere
-   unless the visitor taps the WhatsApp button. */
+/* MKsync IT Readiness Index: scoring runs fully in the browser. When the visitor
+   submits the details form, the lead and answers are emailed to the company
+   mailbox through the Apps Script endpoint below (no email goes to the visitor). */
 (function () {
   "use strict";
   var AR = document.documentElement.lang === "ar", L = AR ? 1 : 0;
@@ -51,10 +52,6 @@
       o: [[["1-10", "1-10"], null], [["11-25", "11-25"], null], [["26-50", "26-50"], null], [["51-100", "51-100"], null], [["More than 100", "أكتر من 100"], null]] },
     { t: ["Are the computers joined to a domain (Active Directory / Entra ID)?", "الأجهزة داخلة على دومين (Active Directory أو Entra ID)؟"], info: "dom",
       o: [[["Yes, all", "أيوه كلها"], null], [["Some", "بعضها"], null], [["No, standalone / workgroup", "لا، كل جهاز لوحده"], null], [["Not sure", "مش متأكد"], null]] },
-    { t: ["What are the main user devices?", "أغلب أجهزة المستخدمين إيه؟"], info: "dev",
-      o: [[["Mostly desktops", "أغلبها ديسكتوب"], null], [["Mostly laptops", "أغلبها لابتوب"], null], [["A mix of both", "خليط من الاتنين"], null]] },
-    { t: ["Which brand are most of the devices?", "أغلب الأجهزة ماركتها إيه؟"], info: "brand",
-      o: [[["Dell", "Dell"], null], [["HP", "HP"], null], [["Lenovo", "Lenovo"], null], [["Mixed brands / assembled", "ماركات مختلفة أو تجميع"], null], [["Other / not sure", "تانية أو مش عارف"], null]] },
     { t: ["What kind of endpoint protection is installed?", "نوع الحماية المركّبة على الأجهزة؟"], info: "ep",
       o: [[["Business endpoint security with a central console", "حماية للشركات بلوحة تحكم مركزية"], null], [["EDR / XDR", "EDR أو XDR"], null], [["Standard antivirus on each PC", "أنتي فايروس عادي على كل جهاز"], null], [["Microsoft Defender only", "Microsoft Defender بس"], null], [["None / not sure", "مفيش أو مش متأكد"], null]] },
     { t: ["How do people connect remotely to the company network?", "الناس بتتصل بشبكة الشركة عن بُعد إزاي؟"], into: 0,
@@ -66,66 +63,39 @@
       { t: ["Does the company have a dedicated business firewall?", "هل في فايروول مخصص للشركات؟"],
         o: [[["Yes, a dedicated business firewall", "أيوه، فايروول مخصص للشركات"], 100], [["Only the ISP or standard router", "راوتر الإنترنت العادي بس"], 0, "skip"], [["No / not sure", "مفيش أو مش عارف"], 0, "skip"]],
         r: ["A standard router is not a firewall for a business. Install a business firewall at the network edge.", "الراوتر العادي مش فايروول للشركات. ركّب فايروول مخصص على مدخل الشبكة."] },
-      { t: ["Which brand is it?", "ماركة الفايروول إيه؟"], info: "fw",
-        o: [[["Fortinet", "Fortinet"], null], [["Sophos", "Sophos"], null], [["Cisco / Meraki", "Cisco / Meraki"], null], [["Palo Alto", "Palo Alto"], null], [["SonicWall", "SonicWall"], null], [["MikroTik", "MikroTik"], null], [["Other", "تانية"], null], [["Don't know", "مش عارف"], null]] },
       { t: ["Is its security subscription / license active?", "اشتراك الحماية (الترخيص) بتاعه ساري؟"],
         o: [[["Active, with a known expiry date", "ساري ومعروف تاريخ انتهائه"], 100], [["Not sure of the status", "مش متأكد من حالته"], 40], [["Expired or never bought", "منتهي أو ماتشتراش"], 0]],
         r: ["Without an active subscription the firewall loses its security updates (IPS, web filter, antivirus). Renew it and track the expiry date.", "من غير اشتراك ساري الفايروول بيفقد تحديثات الحماية (IPS وفلتر الويب والأنتي فايروس). جدّد الاشتراك وسجّل تاريخ الانتهاء."] },
       { t: ["How are firewall policies applied to employees?", "سياسات الفايروول بتتطبّق على الموظفين إزاي؟"],
         o: [[["Per user/group (identity-based), with web and application filtering", "بحسب المستخدم أو المجموعة مع فلترة للمواقع والتطبيقات"], 100], [["By IP address, one policy for everyone", "بحسب الـIP وسياسة واحدة للكل"], 50], [["Mostly allow-all", "أغلبها مسموح للكل"], 0]],
-        r: ["Apply policies per user group (identity-based) with web and application control instead of one rule for everybody.", "طبّق السياسات على مجموعات المستخدمين مع تحكم في المواقع والتطبيقات بدل قاعدة واحدة للكل."] },
-      { t: ["Is the firewall firmware kept updated and tested?", "نظام تشغيل الفايروول (الفيرموير) بيتحدّث ويتجرّب؟"],
-        o: [[["Updated within the last 6 months, tested before rollout", "اتحدّث في آخر 6 شهور وبيتجرّب قبل التطبيق"], 100], [["Updated, but rarely or not tested", "بيتحدّث نادرًا أو من غير تجربة"], 50], [["Never updated / don't know", "عمره ما اتحدّث أو مش عارف"], 0]],
-        r: ["Firewall firmware has security fixes. Schedule updates, test them in a maintenance window and keep a configuration backup first.", "تحديثات الفيرموير فيها إصلاحات أمنية. حدد موعد ثابت، وجرّب في وقت صيانة، وخد نسخة من الإعدادات قبل التحديث."] }
+        r: ["Apply policies per user group (identity-based) with web and application control instead of one rule for everybody.", "طبّق السياسات على مجموعات المستخدمين مع تحكم في المواقع والتطبيقات بدل قاعدة واحدة للكل."] }
     ] },
     { k: ["Endpoint protection (antivirus)", "الحماية من الفيروسات (أنتي فايروس)"], w: 10, q: [
       { t: ["Is there antivirus / endpoint protection on the computers and servers?", "في أنتي فايروس أو حماية على الأجهزة والسيرفرات؟"],
         o: [[["Yes, on all devices", "أيوه، على كل الأجهزة"], 100], [["Only on some devices", "على بعض الأجهزة بس"], 50], [["Only free built-in tools, or none", "الأدوات المجانية الأساسية بس أو مفيش"], 0, "skip"]],
         r: ["Cover every device, servers included, with one business endpoint product.", "غطّي كل الأجهزة بما فيها السيرفرات بمنتج حماية واحد للشركات."] },
-      { t: ["Which endpoint product is it?", "إيه منتج الحماية؟"], info: "av",
-        o: [[["Kaspersky", "Kaspersky"], null], [["Sophos", "Sophos"], null], [["ESET", "ESET"], null], [["Bitdefender", "Bitdefender"], null], [["Microsoft Defender for Business / Endpoint", "Microsoft Defender for Business أو Endpoint"], null], [["Other", "تاني"], null], [["Not sure", "مش عارف"], null]] },
-      { t: ["Is the license active and paid?", "الترخيص ساري ومدفوع؟"],
-        o: [[["Active, expiry date tracked", "ساري وتاريخ الانتهاء معروف"], 100], [["Not sure", "مش متأكد"], 40], [["Expired or cracked", "منتهي أو غير أصلي"], 0]],
-        r: ["An expired or cracked license gives no real protection. Renew a genuine business license.", "الترخيص المنتهي أو غير الأصلي مش بيحمي فعلًا. جدّد ترخيص أصلي للشركات."] },
-      { t: ["Which systems does it cover?", "بيغطي أنهي أنظمة؟"],
-        o: [[["Workstations, servers and mobile devices", "الأجهزة والسيرفرات والموبايلات"], 100], [["Workstations and servers", "الأجهزة والسيرفرات"], 70], [["Workstations only", "الأجهزة بس"], 40]],
-        r: ["Servers and mobile devices need the same protection as workstations.", "السيرفرات والموبايلات محتاجة نفس حماية الأجهزة."] },
-      { t: ["Are definitions and agents updated, and managed from one console?", "التعريفات والبرنامج متحدّثين ومُدارين من لوحة واحدة؟"],
-        o: [[["Yes, central console, alerts reviewed", "أيوه، لوحة مركزية والتنبيهات بتتراجع"], 100], [["Updating automatically, no central view", "بيتحدّث تلقائي بس من غير متابعة مركزية"], 50], [["Not updated / don't know", "مش بيتحدّث أو مش عارف"], 0]],
-        r: ["Use a central console so you see devices that are outdated, unprotected or infected.", "استخدم لوحة تحكم مركزية عشان تشوف الأجهزة القديمة أو غير المحمية أو المصابة."] }
+      { t: ["Is the license active and managed from one central console?", "الترخيص ساري ومُدار من لوحة تحكم مركزية واحدة؟"],
+        o: [[["Active license, central console, alerts reviewed", "ترخيص ساري ولوحة مركزية والتنبيهات بتتراجع"], 100], [["Active, but no central view / not sure", "ساري بس من غير متابعة مركزية أو مش متأكد"], 50], [["Expired or cracked", "منتهي أو غير أصلي"], 0]],
+        r: ["An expired or cracked license gives no real protection. Renew a genuine business license and manage all devices from one console.", "الترخيص المنتهي أو غير الأصلي مش بيحمي فعلًا. جدّد ترخيص أصلي للشركات وأدر كل الأجهزة من لوحة واحدة."] }
     ] },
     { k: ["Windows and software licensing", "ويندوز والتراخيص"], w: 12, q: [
       { t: ["Are Windows, Office and server licenses genuine?", "تراخيص ويندوز وأوفيس والسيرفرات أصلية؟"],
         o: [[["All genuine (volume, OEM or subscription)", "كلها أصلية (Volume أو OEM أو اشتراك)"], 100], [["Mostly genuine, some unsure", "أغلبها أصلي وفي ناس مش متأكد منها"], 40], [["Many unlicensed / activators", "كتير غير مرخص أو بتفعيل خارجي"], 0]],
         r: ["Unlicensed software is a legal and security risk and gets no trusted updates. Audit and license it.", "البرامج غير المرخصة خطر قانوني وأمني. اعمل جرد ورخّصها."] },
-      { t: ["Do you keep a license inventory with renewal dates?", "عندكم سجل بالتراخيص ومواعيد التجديد؟"],
-        o: [[["Yes, maintained", "أيوه ومتحدّث"], 100], [["Partly", "جزئيًا"], 50], [["No", "لا"], 0]],
-        r: ["Keep a simple register: product, quantity, owner, expiry date.", "اعمل سجل بسيط: المنتج والعدد والمسؤول وتاريخ الانتهاء."] },
-      { t: ["Are Windows updates applied regularly?", "تحديثات ويندوز بتتطبّق بانتظام؟"],
-        o: [[["Managed: scheduled, tested on a pilot group first", "منظمة: بجدول وبتتجرّب على مجموعة صغيرة الأول"], 100], [["Automatic or manual, not tested", "تلقائي أو يدوي من غير تجربة"], 60], [["Rarely / not managed", "نادرًا أو من غير إدارة"], 0]],
-        r: ["Use a fixed monthly patch cycle, test on a pilot group, then roll out to everyone.", "اعمل دورة تحديث شهرية ثابتة، جرّب على مجموعة صغيرة وبعدها عمّم."] },
-      { t: ["Any devices running unsupported systems (Windows 7/8, Server 2008/2012)?", "في أجهزة على أنظمة منتهية الدعم (Windows 7/8 أو Server 2008/2012)؟"],
-        o: [[["None", "لا"], 100], [["A few, isolated or planned for replacement", "كام جهاز ومعزولين أو مخطط استبدالهم"], 40], [["Yes, in normal use", "أيوه وبتشتغل عادي"], 0]],
-        r: ["Replace or upgrade unsupported systems, or isolate them from the main network until you do.", "استبدل أو رقّي الأنظمة المنتهية الدعم، أو اعزلها عن الشبكة لحد ما يتم ده."] }
+      { t: ["Are Windows updates applied regularly, with no unsupported systems (Windows 7/8, Server 2008/2012) in use?", "تحديثات ويندوز بتتطبّق بانتظام، ومفيش أجهزة على أنظمة منتهية الدعم (Windows 7/8 أو Server 2008/2012)؟"],
+        o: [[["Updated on a managed cycle, no unsupported systems", "بتتحدّث بشكل منظم ومفيش أنظمة منتهية"], 100], [["Updating, but untested or some old systems", "بتتحدّث بس من غير تجربة أو في أنظمة قديمة"], 50], [["Rarely updated / unsupported systems in normal use", "نادرًا بتتحدّث أو في أنظمة منتهية شغالة"], 0]],
+        r: ["Use a fixed monthly patch cycle, and replace or isolate unsupported systems like Windows 7 or Server 2012.", "اعمل دورة تحديث شهرية ثابتة، واستبدل أو اعزل الأنظمة المنتهية الدعم زي Windows 7 أو Server 2012."] }
     ] },
     { k: ["Backup and recovery", "الباك أب والاسترجاع"], w: 16, q: [
       { t: ["Do you back up company data?", "بتعملوا باك أب لبيانات الشركة؟"],
         o: [[["Yes, automatically", "أيوه، تلقائي"], 100], [["Yes, manually or occasionally", "أيوه، يدوي أو أحيانًا"], 40], [["No", "لا"], 0, "skip"]],
         r: ["Automate backups on a fixed schedule. Manual backups get forgotten.", "خلّي الباك أب تلقائي بجدول ثابت. اليدوي بيتنسي."] },
-      { t: ["Which backup solution is used?", "حل الباك أب المستخدم إيه؟"], info: "bk",
-        o: [[["Veeam", "Veeam"], null], [["Acronis", "Acronis"], null], [["Windows Server Backup / built-in", "Windows Server Backup أو أداة مدمجة"], null], [["NAS built-in tool", "برنامج الـNAS"], null], [["Cloud backup service (Microsoft, Google, other)", "خدمة باك أب كلاود"], null], [["Other / copy files by hand", "تاني أو نسخ ملفات يدوي"], null]] },
-      { t: ["What is covered?", "إيه اللي بيتعمله باك أب؟"],
-        o: [[["Servers, file shares, databases and key PCs", "السيرفرات والملفات وقواعد البيانات والأجهزة المهمة"], 100], [["Only some folders or one server", "فولدرات معينة أو سيرفر واحد"], 50], [["Not sure what is covered", "مش عارف إيه المغطى"], 0]],
-        r: ["List the critical systems and data and confirm each one is in the backup job.", "اعمل قائمة بالأنظمة والبيانات المهمة وتأكد إن كل واحد جوه الباك أب."] },
       { t: ["Is there a copy outside the office (cloud or offsite, ideally not deletable)?", "في نسخة خارج مقر الشركة (كلاود أو موقع تاني)؟"],
         o: [[["Yes, offsite or cloud copy", "أيوه، نسخة خارجية أو كلاود"], 100], [["A second disk in the same office", "هارد تاني في نفس المكتب"], 40], [["No", "لا"], 0]],
         r: ["Follow 3-2-1: three copies, two media types, one offsite. A copy in the same room is lost in a fire, theft or ransomware.", "اتبع قاعدة 3-2-1: ثلاث نسخ، نوعين تخزين، واحدة بره. النسخة في نفس المكتب بتضيع مع الحريق أو السرقة أو الفدية."] },
       { t: ["When did you last test a restore?", "آخر مرة جرّبتوا الاسترجاع (Restore) كانت إمتى؟"],
         o: [[["Within the last 6 months", "في آخر 6 شهور"], 100], [["Over a year ago", "من أكتر من سنة"], 30], [["Never", "عمرنا ما جرّبنا"], 0]],
         r: ["A backup that was never restored is unproven. Test a restore at least every 6 months and note the time it took.", "الباك أب اللي عمره ما اتجرّب مش مضمون. جرّب الاسترجاع كل 6 شهور على الأقل وسجّل الوقت."] }
-      ,{ t: ["Are recovery targets defined (how long can the business be down, how much data can be lost)?", "في أهداف استرجاع محددة (أقصى مدة توقف وأقصى بيانات ممكن تضيع)؟"],
-        o: [[["Defined and matched to the backup design", "محددة ومتوافقة مع تصميم الباك أب"], 100], [["Informal idea only", "فكرة عامة بس"], 40], [["Never discussed", "عمرنا ما ناقشنا"], 0]],
-        r: ["Agree how long each system may be down (RTO) and how much data may be lost (RPO), then design the backup to meet it.", "حدد أقصى مدة توقف لكل نظام (RTO) وأقصى بيانات ممكن تضيع (RPO) وصمّم الباك أب على أساسها."] }
     ] },
     { k: ["Identity and accounts", "الحسابات والهوية"], w: 14, q: [
       { t: ["Is two-step sign-in (MFA) on email and admin accounts?", "التحقق بخطوتين (MFA) شغال على الإيميل وحسابات الإدارة؟"],
@@ -136,18 +106,12 @@
         r: ["One account per person. Remove local admin rights from normal users.", "حساب لكل شخص. شيل صلاحية الأدمن من المستخدمين العاديين."] },
       { t: ["When someone leaves, are their accounts closed?", "لما موظف يسيب الشغل، حساباته بتتقفل؟"],
         o: [[["Same day, using a checklist", "في نفس اليوم بقائمة خطوات ثابتة"], 100], [["Eventually, no fixed process", "بعد فترة ومن غير إجراء ثابت"], 40], [["Not done", "مش بيتعمل"], 0]],
-        r: ["Use an offboarding checklist: email, VPN, cloud apps, devices and shared passwords, closed on the last day.", "استخدم قائمة خروج موظف: الإيميل والـVPN والتطبيقات والأجهزة والباسوردات المشتركة، تتقفل آخر يوم."] },
-      { t: ["Is there a password policy (length, no reuse, a password manager)?", "في سياسة باسورد (طول ومنع التكرار ومدير باسوردات)؟"],
-        o: [[["Yes, enforced", "أيوه ومفعّلة"], 100], [["Guidance only, not enforced", "توجيه بس من غير إلزام"], 40], [["No", "لا"], 0]],
-        r: ["Enforce a minimum length and no reuse, and give staff a password manager.", "فعّل حد أدنى للطول ومنع التكرار، وادي الموظفين مدير باسوردات."] }
+        r: ["Use an offboarding checklist: email, VPN, cloud apps, devices and shared passwords, closed on the last day.", "استخدم قائمة خروج موظف: الإيميل والـVPN والتطبيقات والأجهزة والباسوردات المشتركة، تتقفل آخر يوم."] }
     ] },
     { k: ["Email security", "أمان الإيميل"], w: 10, q: [
       { t: ["Which email service does the company use?", "الشركة بتستخدم أنهي خدمة إيميل؟"],
         o: [[["Business email on the company domain (Microsoft 365, Google Workspace, Zoho...)", "إيميل شركات على دومين الشركة (Microsoft 365 أو Google Workspace أو Zoho...)"], 100], [["Company domain on basic hosting", "دومين الشركة على استضافة عادية"], 60], [["Personal Gmail / Yahoo for work", "Gmail أو Yahoo شخصي في الشغل"], 0]],
         r: ["Use business email on the company domain with admin control over accounts.", "استخدم إيميل شركات على دومين الشركة بتحكم إداري في الحسابات."] },
-      { t: ["Is there spam and phishing filtering (including attachment and link scanning)?", "في فلترة للسبام والتصيّد (وفحص المرفقات واللينكات)؟"],
-        o: [[["Yes, advanced filtering", "أيوه، فلترة متقدمة"], 100], [["Only the default provider filter", "فلتر الخدمة الأساسي بس"], 50], [["No / not sure", "لا أو مش عارف"], 0]],
-        r: ["Turn on advanced phishing and attachment protection (Defender for Office 365 or equivalent).", "فعّل حماية التصيّد والمرفقات المتقدمة (Defender for Office 365 أو مثيلها)."] },
       { t: ["Are SPF, DKIM and DMARC set up for the domain?", "إعدادات SPF و DKIM و DMARC متظبطة للدومين؟"],
         o: [[["All three, DMARC enforced", "التلاتة ومفعّل DMARC"], 100], [["Some of them", "بعضها"], 50], [["No / don't know", "لا أو مش عارف"], 0]],
         r: ["Publish SPF, DKIM and DMARC so nobody can send mail pretending to be your domain, and so your mail reaches inboxes.", "فعّل SPF و DKIM و DMARC عشان محدش ينتحل دومين الشركة وعشان إيميلاتك توصل الـInbox."] }
@@ -158,37 +122,26 @@
         r: ["Give access by role and review it every 6 months, especially HR, finance and customer data.", "اعمل صلاحيات بحسب الوظيفة وراجعها كل 6 شهور، خصوصًا الموارد البشرية والحسابات وبيانات العملاء."] },
       { t: ["Are laptops and removable drives encrypted?", "اللابتوبات والفلاشات متشفّرة (BitLocker مثلًا)؟"],
         o: [[["Yes, enforced", "أيوه ومفعّل"], 100], [["Some devices", "بعض الأجهزة"], 40], [["No", "لا"], 0], [["No laptops / removable drives", "مفيش لابتوبات أو فلاشات"], "na"]],
-        r: ["Enable disk encryption (BitLocker) so a lost laptop does not mean lost data.", "فعّل تشفير الهارد (BitLocker) عشان ضياع لابتوب مايبقاش ضياع بيانات."] },
-      { t: ["Is there a written data/incident policy and staff awareness training?", "في سياسة بيانات وخطة طوارئ مكتوبة وتدريب للموظفين؟"],
-        o: [[["Both, reviewed this year", "الاتنين ومتراجعين السنة دي"], 100], [["One of them", "واحد منهم"], 50], [["Neither", "ولا واحد"], 0]],
-        r: ["Write a one-page incident plan (who calls whom, how work is restored) and train staff on phishing.", "اكتب خطة طوارئ في صفحة (مين يتصل بمين وإزاي نرجّع الشغل) ودرّب الموظفين على التصيّد."] }
+        r: ["Enable disk encryption (BitLocker) so a lost laptop does not mean lost data.", "فعّل تشفير الهارد (BitLocker) عشان ضياع لابتوب مايبقاش ضياع بيانات."] }
     ] },
     { k: ["IT operations, monitoring and support", "العمليات والمراقبة والدعم الفني"], w: 8, q: [
       { t: ["Who handles IT problems, and is there an agreed response time?", "مين بيحل مشاكل الـIT وفي زمن رد متفق عليه؟"],
         o: [[["A team or provider under a written agreement", "فريق أو شركة باتفاق مكتوب"], 100], [["An employee or technician when needed", "موظف أو فني عند الحاجة"], 50], [["Nobody specific", "مفيش حد محدد"], 0]],
         r: ["Define who owns IT support and an agreed response time, in writing.", "حدد مين مسؤول عن الدعم وزمن الرد، بشكل مكتوب."] },
-      { t: ["Is the network documented (diagram, IP plan, cabling labels, device list)?", "الشبكة موثّقة (رسم وخطة IP وترقيم الكابلات وقائمة الأجهزة)؟"],
-        o: [[["Yes, up to date", "أيوه ومتحدّثة"], 100], [["Partly or outdated", "جزئيًا أو قديمة"], 50], [["No", "لا"], 0]],
-        r: ["Document the network: topology, IP/VLAN plan, labeled patch panels and a device list with firmware versions.", "وثّق الشبكة: الطوبولوجي وخطة الـIP والـVLAN وترقيم الباتش بانل وقائمة الأجهزة بإصداراتها."] },
       { t: ["Is the network monitored (switches, firewall, servers, UPS)?", "في مراقبة للشبكة (السويتشات والفايروول والسيرفرات والـUPS)؟"],
         o: [[["Yes, with alerts", "أيوه بتنبيهات"], 100], [["We check manually", "بنفحص يدوي"], 40], [["No", "لا"], 0]],
         r: ["Add basic monitoring with alerts so you hear about a failing disk, link or UPS before users do.", "ركّب مراقبة أساسية بتنبيهات عشان تعرف بعطل هارد أو لينك أو UPS قبل المستخدمين."] }
-      ,{ t: ["Are security logs (firewall, directory, email) retained and reviewed?", "سجلات الأمان (الفايروول والدليل والإيميل) بتتحفظ وبتتراجع؟"],
-        o: [[["Retained 90+ days and reviewed or alerted", "محفوظة 90 يوم أو أكتر وبتتراجع أو بتنبّه"], 100], [["Retained, but nobody reviews them", "محفوظة بس محدش بيراجعها"], 40], [["No / not sure", "لا أو مش عارف"], 0]],
-        r: ["Keep firewall, sign-in and email logs for at least 90 days and review alerts, so an incident can be investigated.", "احتفظ بسجلات الفايروول وتسجيل الدخول والإيميل 90 يوم على الأقل وراجع التنبيهات عشان أي حادثة تتحقق."] }
     ] },
     { k: ["Physical security and CCTV", "الأمان الفعلي والكاميرات"], w: 6, q: [
       { t: ["Are the server/network room and cabinets locked, with limited access?", "غرفة السيرفر والشبكة والدواليب مقفولة وبدخول محدود؟"],
         o: [[["Locked, access limited and logged", "مقفولة والدخول محدود ومسجّل"], 100], [["Locked, anyone with a key", "مقفولة ومفتاحها مع ناس كتير"], 50], [["Open / shared space", "مفتوحة أو في مكان مشترك"], 0]],
         r: ["Lock the network cabinet or room and limit who holds keys.", "اقفل غرفة أو دولاب الشبكة وحدّد مين معاه المفتاح."] },
-      { t: ["Does the company have CCTV?", "الشركة فيها كاميرات مراقبة؟"],
-        o: [[["Yes, recording", "أيوه وبتسجّل"], 100], [["Yes, but not recording or not working", "أيوه بس مش بتسجّل أو متعطلة"], 20], [["No CCTV", "مفيش كاميرات"], "na", "skip"]],
-        r: ["Make sure every camera records and check it regularly.", "اتأكد إن كل الكاميرات بتسجّل وراجعها بانتظام."] },
-      { t: ["How long is footage kept, and is the recorder password changed and kept off the open internet?", "التسجيل بيتحفظ قد إيه، وباسورد الجهاز متغيّر ومش مفتوح على الإنترنت؟"],
-        o: [[["30+ days, strong password, not exposed", "30 يوم أو أكتر وباسورد قوي ومش مفتوح"], 100], [["Short retention or default password", "مدة قصيرة أو باسورد افتراضي"], 40], [["Exposed to the internet / don't know", "مفتوح على الإنترنت أو مش عارف"], 0]],
-        r: ["Change default passwords, keep recordings for at least 30 days, and never expose the recorder directly to the internet.", "غيّر الباسوردات الافتراضية، احتفظ بالتسجيل 30 يوم على الأقل، وماتفتحش الجهاز مباشرة على الإنترنت."] }
+      { t: ["Does the company have CCTV that records, with footage kept 30+ days and the recorder secured (password changed, not exposed to the internet)?", "في كاميرات مراقبة بتسجّل، والتسجيل بيتحفظ 30 يوم أو أكتر، وجهاز التسجيل مأمّن (باسورد متغيّر ومش مفتوح على الإنترنت)؟"],
+        o: [[["Yes, recording, 30+ days, recorder secured", "أيوه، بتسجّل 30 يوم أو أكتر والجهاز مأمّن"], 100], [["Recording, but short retention or default password", "بتسجّل بس مدة قصيرة أو باسورد افتراضي"], 40], [["Not recording / exposed / don't know", "مش بتسجّل أو مفتوحة أو مش عارف"], 0], [["No CCTV", "مفيش كاميرات"], "na", "skip"]],
+        r: ["Make sure every camera records, keep footage at least 30 days, change default passwords and never expose the recorder to the internet.", "اتأكد إن كل الكاميرات بتسجّل، احتفظ بالتسجيل 30 يوم على الأقل، غيّر الباسوردات الافتراضية وماتفتحش الجهاز على الإنترنت."] }
     ] }
   ];
+
 
   var root = document.getElementById("rdx");
   if (!root) return;
@@ -350,3 +303,4 @@
   document.getElementById("rdx-start").onclick = function () { idx = 0; renderQ(); show("rdx-quiz"); };
   renderForm();
 })();
+
