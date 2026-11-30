@@ -132,3 +132,10 @@
   s.textContent = ".navbar .nav-link{font-size:16px!important;padding-top:8px!important;padding-bottom:8px!important}.navbar .navbar-brand img{height:42px!important;width:auto}.navbar .navbar-brand{padding-top:4px;padding-bottom:4px}";
   document.head.appendChild(s);
 })();
+
+// Menu: spread the items evenly across the space between the logo and the phone block (desktop only).
+(function () {
+  var s = document.createElement("style");
+  s.textContent = "@media (min-width:992px){.navbar .navbar-collapse>.navbar-nav{width:100%;justify-content:space-evenly;margin-left:0!important;margin-right:0!important}.navbar .nav-link{padding-left:8px!important;padding-right:8px!important}}";
+  document.head.appendChild(s);
+})();
