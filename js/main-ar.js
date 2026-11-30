@@ -139,3 +139,18 @@
   s.textContent = "@media (min-width:992px){.navbar .navbar-collapse>.navbar-nav{width:100%;justify-content:space-evenly;margin-left:0!important;margin-right:0!important}.navbar .nav-link{padding-left:8px!important;padding-right:8px!important}}";
   document.head.appendChild(s);
 })();
+
+// Top bar: location icon next to the social icons, linking to the company location on Google Maps.
+(function () {
+  var box = document.querySelector(".top-link");
+  if (!box || box.querySelector(".mk-loc")) return;
+  var a = document.createElement("a");
+  a.className = "mk-loc bg-light nav-fill btn btn-sm-square rounded-circle me-2";
+  a.href = "https://www.google.com/maps/search/?api=1&query=15th+of+May+City+Cairo+Egypt";
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.title = "Location";
+  a.setAttribute("aria-label", "MKsync location on Google Maps");
+  a.innerHTML = '<i class="fas fa-map-marker-alt text-primary"></i>';
+  box.appendChild(a);
+})();
