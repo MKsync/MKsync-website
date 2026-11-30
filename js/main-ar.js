@@ -118,3 +118,10 @@
     nav.appendChild(a);
 })();
 
+
+// Keep the main menu on one line (IT Assessment link) on common desktop widths.
+(function () {
+  var s = document.createElement("style");
+  s.textContent = ".navbar .nav-link{white-space:nowrap}@media (min-width:992px) and (max-width:1399px){.navbar .nav-link{padding-left:5px!important;padding-right:5px!important}}";
+  document.head.appendChild(s);
+})();
