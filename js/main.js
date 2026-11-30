@@ -160,3 +160,10 @@
   var fb = box.querySelectorAll('a[href*="facebook.com/MKsync.Solutions"]');
   for (var i = 1; i < fb.length; i++) fb[i].remove();
 })();
+
+// Location links: point every old city-level Google Maps link to the exact office page.
+(function () {
+  var url = "https://www.google.com/maps/place/MKsync+Solutions/@29.817601,31.3698449,17z/data=!3m1!4b1!4m6!3m5!1s0x145833001816a3d5:0x7c7fc4cea7f1b3d0!8m2!3d29.817601!4d31.3724198!16s%2Fg%2F11zd0yfpv1?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D";
+  var links = document.querySelectorAll('a[href*="google.com/maps/search"]');
+  for (var i = 0; i < links.length; i++) links[i].href = url;
+})();
