@@ -502,3 +502,36 @@ hr {
 .article-body th,.article-body td{border:1px solid rgba(255,255,255,.2);padding:.65rem .8rem;text-align:start}
 .article-body th{background:rgba(255,255,255,.07)}
 a.services-item{text-decoration:none;color:inherit}
+
+/* Mobile hero fix: stacked buttons, smaller buttons and slider dots */
+@media (max-width: 767.98px) {
+  .carousel-caption .carousel-content {
+    padding-bottom: 34px;
+  }
+  .carousel-caption .carousel-content > a,
+  .carousel-caption .carousel-content > a.me-2,
+  .carousel-caption .carousel-content > a.ms-2 {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px !important;
+  }
+  .carousel-caption .carousel-content > a button {
+    min-width: 190px;
+    padding: 8px 20px !important;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  #carouselId .carousel-indicators {
+    bottom: 6px;
+    margin-bottom: 0;
+    z-index: 3;
+  }
+  #carouselId .carousel-indicators li,
+  #carouselId .carousel-indicators [data-bs-target] {
+    width: 8px !important;
+    height: 8px !important;
+    margin: 0 4px !important;
+    border-radius: 50% !important;
+    border: 0 !important;
+  }
+}
