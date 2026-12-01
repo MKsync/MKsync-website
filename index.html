@@ -221,6 +221,7 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
                         </a>
 
                         <a href="/it-readiness" class="nav-item nav-link">IT Index</a>
+                        <a href="news.html" class="nav-item nav-link">News</a>
 
 
                     </div>
@@ -278,6 +279,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
 
     </div>
     <!-- Navbar End -->
+
+    <!-- Tech News Ticker Start -->
+    <div class="container-fluid news-ticker py-1">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3 py-1">
+                <span class="ticker-label"><i class="fas fa-bolt me-1"></i>Latest</span>
+                <div class="flex-grow-1 overflow-hidden" id="newsTicker">
+                    <span class="ticker-item active"><a class="ticker-link" href="news.html#cisa-kev">CISA flags two actively exploited flaws; attackers pivot to Check Point servers</a></span>
+                    <span class="ticker-item"><a class="ticker-link" href="news.html#fortinet-reinvent">Fortinet brings AI security and simpler cloud access to AWS</a></span>
+                    <span class="ticker-item"><a class="ticker-link" href="news.html#mksync-support-bot">MKsync Support: our AI assistant is now on WhatsApp</a></span>
+                </div>
+                <a href="news.html" class="text-nowrap small d-none d-md-inline">All news <i class="fas fa-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+    <script>(function(){var items=document.querySelectorAll('#newsTicker .ticker-item');if(items.length<2)return;var i=0;setInterval(function(){items[i].classList.remove('active');i=(i+1)%items.length;items[i].classList.add('active');},4000);})();</script>
+    <!-- Tech News Ticker End -->
+
 
     <!-- Support Bot Announcement Start -->
     <div class="container-fluid" style="background: var(--mks-surface); border-bottom: 1px solid var(--mks-line);">
@@ -1079,6 +1098,58 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
 
 
     <!-- Services End -->
+
+    <!-- Tech News Start -->
+    <div class="container-fluid news-section py-5 mb-5" id="tech-news">
+        <div class="container">
+            <div class="text-center mx-auto pb-5 wow fadeIn" data-wow-delay=".3s" style="max-width: 700px;">
+                <h5 class="text-primary">Tech News</h5>
+                <p>Selected technology and cybersecurity stories that matter to your business, each confirmed by at least two trusted sources.</p>
+            </div>
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                    <div class="news-card bg-light p-4">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="news-tag news-tag-mksync">MKsync News</span>
+                            <small class="news-date">Dec 1, 2026</small>
+                        </div>
+                        <h4>MKsync Support: our AI assistant is now on WhatsApp</h4>
+                        <p>Instant IT help for your company, day and night, in Arabic or English. Start a chat and get your first answer in seconds.</p>
+                        <a href="news.html#mksync-support-bot" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".5s">
+                    <div class="news-card bg-light p-4">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                            <small class="news-date">Dec 1, 2026</small>
+                        </div>
+                        <h4>CISA flags two actively exploited flaws; attackers pivot to Check Point servers</h4>
+                        <p>A critical Rejetto HFS flaw and a TYPO3 flaw are being used in real attacks, and one actor moved from a hacked file server to Check Point management servers.</p>
+                        <a href="news.html#cisa-kev" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".7s">
+                    <div class="news-card bg-light p-4">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="news-tag news-tag-cloud">Cloud &amp; AI</span>
+                            <small class="news-date">Dec 1, 2026</small>
+                        </div>
+                        <h4>Fortinet brings AI security and simpler cloud access to AWS</h4>
+                        <p>FortiAIGate-as-a-Service for governing company AI, AI-powered attack detection for web apps, and direct FortiSASE integration with AWS networks.</p>
+                        <a href="news.html#fortinet-reinvent" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 wow fadeIn" data-wow-delay=".3s">
+                <a href="news.html" class="btn btn-primary rounded-pill py-3 px-5"><i class="fas fa-newspaper me-2"></i>View all tech news</a>
+            </div>
+        </div>
+    </div>
+    <!-- Tech News End -->
+
+
 
 
     <!-- Project Start -->
