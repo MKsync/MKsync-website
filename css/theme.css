@@ -505,6 +505,14 @@ a.services-item{text-decoration:none;color:inherit}
 
 /* Mobile hero fix: stacked buttons, smaller buttons and slider dots */
 @media (max-width: 767.98px) {
+  #carouselId .carousel-item,
+  #carouselId .carousel-item img {
+    min-height: 560px;
+  }
+  .carousel-item p {
+    margin-bottom: 20px;
+    font-size: 15px !important;
+  }
   .carousel-caption .carousel-content {
     padding-bottom: 34px;
   }
