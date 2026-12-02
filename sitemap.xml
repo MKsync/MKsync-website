@@ -34,4 +34,12 @@
   <url><loc>https://www.mksync-eg.com/ar/news</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.mksync-eg.com/it-readiness</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.mksync-eg.com/ar/it-readiness</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/service/it-support-cairo</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/ar/service/it-support-cairo</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/service/it-support-10th-of-ramadan</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/ar/service/it-support-10th-of-ramadan</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/service/it-support-6th-of-october</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/ar/service/it-support-6th-of-october</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/service/microsoft-365-renewal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/ar/service/microsoft-365-renewal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
