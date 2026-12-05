@@ -1,6 +1,17 @@
 name = "mksync"
+main = "worker.js"
 account_id = "7d26f6885c46ffd7b5f3acb1839a6e8f"
 compatibility_date = "2026-08-28"
 
 [assets]
 directory = "./"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "Store"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Store"]

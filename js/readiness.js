@@ -5,6 +5,7 @@
   "use strict";
   var AR = document.documentElement.lang === "ar", L = AR ? 1 : 0;
   var WA = "201037773039";
+  var BOT = "201505992372";
   var T = AR ? {
     start: "ابدأ التقييم", q: "سؤال", of: "من", next: "التالي", back: "السابق", seeRes: "كمّل لبياناتك", prof: "نبذة عن الشركة",
     formTitle: "قبل ما نعرض النتيجة", formSub: "اكتب بياناتك عشان يتجهز تقرير باسم شركتك.",
@@ -13,7 +14,7 @@
     consent2: "أوافق إن إجابات شركتي تدخل في إحصائيات مجمّعة من غير اسم ولا بيانات تعريف.",
     show: "اعرض النتيجة", req: "من فضلك اكمل الاسم ورقم الموبايل واسم الشركة والمجال، ووافق على التواصل.",
     badPhone: "رقم الموبايل غير صحيح.",
-    wa: "ابعت النتيجة لفريق MKsync على واتساب", pdf: "حمّل التقرير PDF", retry: "ابدأ من الأول",
+    wa: "ابعت نتيجتك لبوت MKsync على واتساب واعرف أهم 3 حاجات تصلحها", waTeam: "كلّم فريق MKsync", botMsg: "نتيجة مؤشر جاهزية IT: {s}/100", badge: "حمّل شارة النتيجة", li: "شارك على LinkedIn", liHint: "حمّل الشارة وانشرها مع الرابط. ", badgeLine: "مؤشر جاهزية IT", badgeFoot: "mksync-eg.com/ar/it-readiness", liText: "قِست جاهزية IT في شركتنا بمؤشر MKsync وطلعت درجتنا {s} من 100. جرّب شركتك في 4 دقايق:",board: "شوف متوسطات القطاعات", pdf: "حمّل التقرير PDF", retry: "ابدأ من الأول",
     note: "ده تقييم ذاتي مبني على إجاباتك، مش فحص فني لأنظمة الشركة. الفحص الفعلي بيحتاج زيارة ومراجعة.",
     prep: "تقرير مؤشر جاهزية IT", prepFor: "أُعد لـ", date: "التاريخ", area: "المحور", score: "الدرجة", findings: "ملاحظات وتوصيات",
     contact: "للتواصل", sectorL: "المجال", profile: "نبذة عن البيئة", allgood: "مفيش ملاحظات في الإجابات دي.",
@@ -32,7 +33,7 @@
     consent2: "I agree that my answers may be included in anonymous, aggregated statistics with no identifying details.",
     show: "Show my result", req: "Please fill in name, mobile, company and sector, and agree to be contacted.",
     badPhone: "Please enter a valid mobile number.",
-    wa: "Send the result to the MKsync team on WhatsApp", pdf: "Download the PDF report", retry: "Start again",
+    wa: "Send your score to the MKsync bot on WhatsApp and get your top 3 fixes", waTeam: "Talk to the MKsync team", botMsg: "My IT Readiness Index score: {s}/100", badge: "Download result badge", li: "Share on LinkedIn", liHint: "Download the badge and post it with the link. ", badgeLine: "IT Readiness Index", badgeFoot: "mksync-eg.com/it-readiness", liText: "We measured our IT readiness with the MKsync IT Readiness Index and scored {s} out of 100. Test your company in 4 minutes:", board: "See sector averages", pdf: "Download the PDF report", retry: "Start again",
     note: "This is a self-assessment based on your answers, not a technical audit of your systems. A real audit needs an on-site review.",
     prep: "IT Readiness Index report", prepFor: "Prepared for", date: "Date", area: "Area", score: "Score", findings: "Findings and recommendations",
     contact: "Contact", sectorL: "Sector", profile: "Environment profile", allgood: "No findings from these answers.",
@@ -241,6 +242,10 @@
     h += '</tbody></table><p class="rdx-note">' + T.note + '</p>' +
       '<div class="rdx-foot">MKsync Solutions · ' + T.contact + ": 01037773039 · mksync-eg.com</div></div>" +
       '<div class="rdx-actions"><a class="btn btn-primary" id="rdx-wa" target="_blank" rel="noopener">' + T.wa + '</a>' +
+      '<a class="btn btn-outline-light" id="rdx-team" target="_blank" rel="noopener">' + T.waTeam + '</a>' +
+      '<button class="btn btn-outline-light" id="rdx-badge" type="button">' + T.badge + '</button>' +
+      '<a class="btn btn-outline-light" id="rdx-li" target="_blank" rel="noopener">' + T.li + '</a>' +
+      '<a class="btn btn-outline-light" href="' + (AR ? "/ar/scoreboard" : "/scoreboard") + '">' + T.board + '</a>' +
       '<button class="btn btn-outline-light" id="rdx-pdf" type="button">' + T.pdf + '</button>' +
       '<button class="btn btn-outline-light" id="rdx-retry" type="button">' + T.retry + '</button></div>';
     document.getElementById("rdx-result").innerHTML = h;
@@ -249,11 +254,58 @@
     var m = T.msgHead + "\n" + T.msgCo + ": " + lead.company + "\n" + T.msgName + ": " + lead.name + "\n" + T.msgPh + ": " + lead.phone + "\n" + T.msgSec + ": " + lead.sector +
       "\n" + T.msgEmp + ": " + (info("emp") || "-") + "\n" + T.msgScore + ": " + result.total + "/100 (" + result.label + ")\n" + T.msgWeak + ": " + (weak.join("، ") || "-") +
       (extra ? "\n" + extra : "") + "\n[readiness-index" + (lead.stats ? ";stats-ok" : "") + "]";
-    document.getElementById("rdx-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+    document.getElementById("rdx-team").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+    // Bot hand-off: score, level, sector and weak areas only (no name, phone or company name).
+    var mb = T.botMsg.replace("{s}", result.total);
+    document.getElementById("rdx-wa").href = "https://wa.me/" + BOT + "?text=" + encodeURIComponent(mb);
+    document.getElementById("rdx-li").href = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(T.liText.replace("{s}", result.total) + " https://www.mksync-eg.com" + (AR ? "/ar/it-readiness" : "/it-readiness"));
+    document.getElementById("rdx-badge").onclick = function () { makeBadge(); };
     document.getElementById("rdx-pdf").onclick = function () { window.print(); };
     document.getElementById("rdx-retry").onclick = function () { ans = {}; idx = 0; renderQ(); show("rdx-quiz"); };
     sendLead(prof, weak);
+    storeStat();
     show("rdx-result");
+  }
+
+  function storeStat() {
+    if (!lead.stats) return;
+    var si = T.sectors.indexOf(lead.sector);
+    if (si < 0) return;
+    try { fetch("/api/result", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ sector: si, score: result.total, statsOk: true }) }); } catch (e) {}
+  }
+
+  function makeBadge() {
+    var FF = AR ? '"Cairo","Segoe UI",Tahoma,Arial,sans-serif' : '"Saira","Inter","Segoe UI",Arial,sans-serif';
+    var go = function () {
+      var W = 1080, c = document.createElement("canvas"); c.width = W; c.height = W;
+      var x = c.getContext("2d");
+      x.fillStyle = "#0F1013"; x.fillRect(0, 0, W, W);
+      x.fillStyle = "#17181C"; x.fillRect(60, 60, W - 120, W - 120);
+      x.fillStyle = "#FFD42A"; x.fillRect(60, 60, W - 120, 10);
+      x.textAlign = "center"; x.direction = AR ? "rtl" : "ltr";
+      x.fillStyle = "#C7CCD8"; x.font = "600 46px " + FF; x.fillText(T.badgeLine, W / 2, 330);
+      var cx = W / 2, cy = 560, r = 190, pct = result.total / 100;
+      x.lineWidth = 34; x.lineCap = "round";
+      x.strokeStyle = "#2A2C33"; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+      x.strokeStyle = "#FFD42A"; x.beginPath(); x.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(pct, 0.01)); x.stroke();
+      x.direction = "ltr"; x.fillStyle = "#F4F5F7"; x.font = "700 150px Saira,Inter,Arial,sans-serif"; x.fillText(String(result.total), cx, cy + 40);
+      x.fillStyle = "#C7CCD8"; x.font = "500 44px Saira,Inter,Arial,sans-serif"; x.fillText("/ 100", cx, cy + 100);
+      x.direction = AR ? "rtl" : "ltr";
+      x.fillStyle = "#FFD42A"; x.font = "700 70px " + FF; x.fillText(result.label, cx, 860);
+      var logo = new Image();
+      logo.onload = function () {
+        var lw = 300, lh = lw * logo.naturalHeight / logo.naturalWidth;
+        x.drawImage(logo, cx - lw / 2, 105, lw, lh);
+        x.direction = "ltr"; x.fillStyle = "#C7CCD8"; x.font = "500 36px Saira,Inter,Arial,sans-serif"; x.fillText(T.badgeFoot, cx, 975);
+        c.toBlob(function (b) {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "mksync-it-readiness-" + result.total + ".png";
+          document.body.appendChild(a); a.click(); a.remove();
+        }, "image/png");
+      };
+      logo.onerror = function () { x.direction = "ltr"; x.fillStyle = "#C7CCD8"; x.font = "500 36px Saira,Inter,Arial,sans-serif"; x.fillText(T.badgeFoot, cx, 975); };
+      logo.src = "/img/mksync-logo.png";
+    };
+    if (document.fonts && document.fonts.load) { Promise.all([document.fonts.load("700 70px " + FF, result.label), document.fonts.load("700 150px Saira", "0123456789")]).then(go, go); } else { go(); }
   }
 
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwWHWdpTHQG0KXUw2gla1gb95dpA5117LVStRIY0gdspBqpAbyOltYmlntc1BOxViup/exec";
