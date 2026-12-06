@@ -298,7 +298,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 5, 2026.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 6, 2026.</p>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="copilot-releak">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cloud">Cloud &amp; AI</span>
+                        <small class="news-date">December 5, 2026</small>
+                    </div>
+                    <h2>Microsoft patches three zero-click data leaks in Copilot, all opened by a single email</h2>
+                    <p>Researchers at Cato AI Labs published three ways to make Microsoft 365 Copilot collect confidential information and send it to an attacker's server with almost no action from the user. A malicious email carried the instruction; when the employee asked Copilot to handle their inbox, it followed it. Copilot's protections against prompt injection did not stop the attack, because the instruction was written as a routine business requirement rather than a direct command.</p>
+                    <p>The data left through three routes: an image link that Copilot built and Bing fetched (CVE-2026-124115), documents Copilot generated containing links that Microsoft's own background services opened (CVE-2026-124132), and Copilot's code interpreter, which was made to reach the internet past its sandbox (CVE-2026-78501). Microsoft has fixed all three on its side, and the researchers found no evidence they were used against real customers.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> an assistant that reads your email and files works with your permissions, so one poisoned email is enough to turn it into the leak. Keep Copilot patched, restrict which sites and mailboxes it can reach, and tell your team that an email is untrusted content even when the assistant reads it for them.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Infosecurity Magazine</a>
+                        <a href="https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>TechRadar</a>
+                    </div>
+                    <p class="mt-3 mb-0"><a href="/service/microsoft-365" class="text-primary fw-bold">Related: Microsoft 365 for your business <i class="fas fa-arrow-right ms-1"></i></a></p>
+                </article>
 
                 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="cisa-kev-azure-ping">
                     <div class="d-flex align-items-center justify-content-between gap-2">
