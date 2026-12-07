@@ -298,7 +298,25 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 6, 2026.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 7, 2026.</p>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="egypt-sinai-cable">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cloud">Infrastructure</span>
+                        <small class="news-date">December 6, 2026</small>
+                    </div>
+                    <h2>Telecom Egypt lands a new 200 km cable in Sinai and aims to double the data passing through Egypt</h2>
+                    <p>Telecom Egypt landed a 200 km submarine cable between Sharm El-Sheikh and Ras Ghareb across the Gulf of Suez, the first landing at its new Sharm El-Sheikh landing station, the Ministry of Communications and Information Technology said. Telecom Egypt owns the cable outright, and it gives an alternative route through the Gulf of Suez if other cables linking east and west are cut.</p>
+                    <p>Chief executive Tamer El Mahdy told Asharq Business (Bloomberg) that the company wants to more than double its international capacity, from about 330 Tbps today to more than 600 Tbps within two years, and to raise the number of international cables crossing Egypt from 15 to 21, with four new landing stations and four new terrestrial routes added to the 12 in place. He said about 90% of data traffic from Asia and Africa to Europe already crosses the company's international network. A second cable, Sharm El-Sheikh to Taba and also about 200 km, is expected in the fourth quarter of 2027.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> this is about latency and resilience, not cable counts. More routes landing in Egypt means fewer single points of failure between your office and the cloud, and the ministry's plan to attract data centres is what makes hosting in Egypt a real option rather than a compromise. If your provider cannot tell you which routes your connection takes, that is the question to put to them.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://www.forbesmiddleeast.com/ar/industry/telecommunications/telecom-egypt-extends-new-cable-across-sinai" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Forbes Middle East</a>
+                        <a href="https://asharqbusiness.com/technology/159253/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Asharq Business (Bloomberg)</a>
+                        <a href="https://www.youm7.com/story/2026/12/6/%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%D9%8B%D8%A7-%D9%84%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9-%D9%83%D8%A7%D8%A8%D9%84-%D8%A8%D8%AD%D8%B1%D9%8A-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%8A%D8%B6%D8%B9-%D8%B3%D9%8A%D9%86%D8%A7%D8%A1-%D8%B9%D9%84%D9%89-%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9/7644785" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Youm7</a>
+                    </div>
+                    <p class="mt-3 mb-0"><a href="/service/network-infrastructure" class="text-primary fw-bold">Related: network infrastructure for your business <i class="fas fa-arrow-right ms-1"></i></a></p>
+                </article>
 
                 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="copilot-releak">
                     <div class="d-flex align-items-center justify-content-between gap-2">
@@ -313,6 +331,23 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
                         <small class="text-secondary d-block mb-2">Sources:</small>
                         <a href="https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Infosecurity Magazine</a>
                         <a href="https://www.techradar.com/pro/security/hackers-build-zero-click-attacks-in-microsoft-copilot-new-releak-campaign-looks-to-steal-data-from-victims" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>TechRadar</a>
+                    </div>
+                    <p class="mt-3 mb-0"><a href="/service/microsoft-365" class="text-primary fw-bold">Related: Microsoft 365 for your business <i class="fas fa-arrow-right ms-1"></i></a></p>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="entra-device-code-phishing">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                        <small class="news-date">December 4, 2026</small>
+                    </div>
+                    <h2>Attackers planted 468 rogue devices in Microsoft 365 tenants by getting staff to enter a sign-in code</h2>
+                    <p>Huntress tracked a device code phishing campaign that registered 468 attacker-controlled Windows devices in the Microsoft Entra ID tenants of 305 organisations during November, tied to 326 user identities. The lure posed as a protected non-disclosure agreement. The victim entered the code on Microsoft's real device login page, so the sign-in and its multi-factor step were genuine, and the attacker's waiting session received tokens for the account.</p>
+                    <p>From there a script redeemed the tokens from a different IP address and registered a device in the tenant, and the resulting primary refresh token was used for single sign-on into Office, OneDrive, SharePoint and Exchange. Because the sign-in was real and the device registered, the access survived a password change: Huntress says the rogue device has to be deleted to remove it. All the devices reported Windows build 10.0.19041.928, the default build hardcoded in the open-source ROADtools kit, and every name began with "MH-" followed by 16 hexadecimal characters, which is what admins can search for in their own logs.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> the device code flow exists for smart TVs and printers, and almost no office needs it. Block it in Conditional Access unless you have a real case for it, then audit device registrations for that build and naming pattern and delete anything you cannot explain. Tell your team the whole attack is one line of social engineering: nobody from IT needs you to type a code into a Microsoft page on their behalf.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://www.huntress.com/blog/device-code-phishing-m365-registrations" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Huntress</a>
+                        <a href="https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Help Net Security</a>
                     </div>
                     <p class="mt-3 mb-0"><a href="/service/microsoft-365" class="text-primary fw-bold">Related: Microsoft 365 for your business <i class="fas fa-arrow-right ms-1"></i></a></p>
                 </article>
