@@ -300,7 +300,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 7 ديسمبر 2026.</p>
+                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 8 ديسمبر 2026.</p>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="exchange-owa-zero-day">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">أمن سيبراني</span>
+                        <small class="news-date">7 ديسمبر 2026</small>
+                    </div>
+                    <h2>مايكروسوفت تحصّن Exchange Server من ثغرة بيستخدمها المهاجمين فعلاً على Outlook Web Access</h2>
+                    <p>أعلنت مايكروسوفت يوم 6 ديسمبر عن ثغرة CVE-2026-145693 في Outlook Web Access في Exchange Server. إيميل متصمم بطريقة معينة، لما المستخدم يفتحه في OWA وتتحقق شروط تفاعل معينة، بيسمح للمهاجم ينفّذ جافاسكريبت في جلسة المتصفح بتاعته، ومايكروسوفت بتقول إن الاستغلال اتشاف فعلاً. الثغرة بتأثر على Exchange Server Subscription Edition بأي مستوى تحديث، وExchange Online مش متأثر، وExchange 2016 و2019 خرجوا من الدعم ومايكروسوفت بتعتبرهم معرّضين بشكل دائم.</p>
+                    <p>مفيش تحديث أمني دائم لحد دلوقتي. التحصين هو نفسه اللي استخدمته مايكروسوفت مع CVE-2026-42897 في مايو 2026 وبيتفعّل تاني: خدمة Exchange Emergency Mitigation بتطبّقه أوتوماتيك على السيرفرات اللي على إصدار يونيو 2026 أو أحدث، والبيئات المعزولة تقدر تشغّل سكريبت EOMT بـ-CVE "CVE-2026-145693". والتحصين ليه آثار جانبية لحد ما الإصلاح ينزل، منها طباعة تقويم OWA، والصور داخل الإيميل، والتقويمات المنشورة، وتنبيهات فحص OWACalendar.Proxy. وحسب Shadowserver فيه حوالي 5000 سيرفر Exchange مكشوف على الإنترنت لسه معرّض للثغرة الأقدم.</p>
+                    <div class="news-why"><strong class="text-primary">إيه اللي يهم شركتك؟</strong> لو بتشغّل Exchange على سيرفراتك، دي حاجة تتعمل النهاردة مش الأسبوع الجاي: اتأكد إن التحصين مطبّق من EEMS أو EOMT، ولو لسه على Exchange 2016 أو 2019 اعتبر السيرفر مكشوف بشكل دائم وخطط للانتقال لـExchange SE أو Exchange Online. سيرفر الميل هو طريق استرجاع كل حساباتك، وعشان كده المهاجمين بيرجعوا لـOWA.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Microsoft Exchange Team</a>
+                        <a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>BleepingComputer</a>
+                    </div>
+                    <p class="mt-3 mb-0"><a href="/ar/service/microsoft-365" class="text-primary fw-bold">خدمات ذات صلة: Microsoft 365 لشركتك <i class="fas fa-arrow-left ms-1"></i></a></p>
+                </article>
 
                 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="egypt-sinai-cable">
                     <div class="d-flex align-items-center justify-content-between gap-2">

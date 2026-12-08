@@ -298,7 +298,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 7, 2026.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 8, 2026.</p>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="exchange-owa-zero-day">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                        <small class="news-date">December 7, 2026</small>
+                    </div>
+                    <h2>Microsoft is mitigating an Exchange Server zero-day that attackers are already using against Outlook Web Access</h2>
+                    <p>Microsoft disclosed CVE-2026-145693 on December 6: a spoofing flaw in Exchange Server's Outlook Web Access. A specially crafted email, opened in OWA with certain interaction conditions met, lets an attacker run JavaScript in the user's browser session, and Microsoft says exploitation has been detected. It affects Exchange Server Subscription Edition at any update level. Exchange Online is not affected, and Exchange 2016 and 2019 are out of support, which Microsoft describes as permanently vulnerable.</p>
+                    <p>There is no permanent security update yet. The mitigation is the same one Microsoft used for CVE-2026-42897 in May 2026, now re-enabled: the Exchange Emergency Mitigation Service applies it automatically on servers running a June 2026 or newer build, and disconnected or air-gapped environments can run the EOMT script with -CVE "CVE-2026-145693". It has side effects until the fix lands, including OWA calendar printing, inline images, published calendars and alerts from the OWACalendar.Proxy health set. Shadowserver is tracking close to 5,000 internet-exposed Exchange servers still vulnerable to the older flaw.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> if you run Exchange on your own servers, this is a today item, not a this-week item. Confirm the mitigation is applied through EEMS or EOMT, and if you are still on Exchange 2016 or 2019, treat that server as permanently exposed and plan the move to Exchange SE or Exchange Online. The mail server is the recovery path for every other account you own, which is exactly why attackers keep coming back to OWA.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Microsoft Exchange Team</a>
+                        <a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>BleepingComputer</a>
+                    </div>
+                    <p class="mt-3 mb-0"><a href="/service/microsoft-365" class="text-primary fw-bold">Related: Microsoft 365 for your business <i class="fas fa-arrow-right ms-1"></i></a></p>
+                </article>
 
                 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="egypt-sinai-cable">
                     <div class="d-flex align-items-center justify-content-between gap-2">
