@@ -300,7 +300,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 9 ديسمبر 2026.</p>
+                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 10 ديسمبر 2026.</p>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-aspnet-rce">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">أمن سيبراني</span>
+                        <small class="news-date">9 ديسمبر 2026</small>
+                    </div>
+                    <h2>ثغرة خطيرة في ASP.NET اسمها NemesIIS اتستغلت في ساعات وضربت أكتر من 1400 مؤسسة</h2>
+                    <p>تحديثات مايكروسوفت الشهرية في ديسمبر صلّحت CVE-2026-142748، ثغرة تنفيذ كود عن بعد بدرجة 9.8 في ASP.NET الكلاسيكي على سيرفرات IIS اللي شغالة على .NET Framework، ومن غير تسجيل دخول ومن غير أي تفاعل من المستخدم. طلب واحد متصمم على تطبيق ASP.NET بيدعم الـruntime compilation كفاية. الثغرة لقيتها وبلّغت عنها Searchlight Cyber باستخدام موديلات OpenAI وسمّتها NemesIIS. و.NET 5+ و.NET Core مش متأثرين، لكن تطبيقات وأطر تانية مبنية على نفس مسار ASP.NET ممكن تكون متأثرة.</p>
+                    <p>Huntress قالت لـThe Register إنها شافت 1579 سيرفر IIS متأثر في 1437 مؤسسة خلال 36 ساعة من الإعلان، ونشاط بعد الاختراق شمل webshells، وتعدين XMRig، وأداة GodPotato للتصعيد، وسرقة مفاتيح AWS، وCobalt Strike. وCISA وNCSC في بريطانيا حذّروا من الثغرة، وCISA حددت للجهات الفيدرالية الأمريكية مهلة لحد السبت. وPrevidian اللي سجّلت 126 محاولة استغلال من 16 عنوان في أول ساعات، بتقول إن أجهزتها مأكدتش اختراق ناجح، وده بيقول إن المسح بدأ بسرعة أكتر ما بيقول إن المشكلة متحاوية.</p>
+                    <div class="news-why"><strong class="text-primary">إيه اللي يهم شركتك؟</strong> أي سيرفر ويندوز مستضيف موقع أو تطبيق داخلي داخل في الموضوع، والاستغلال مش محتاج غير لينك متصمم، فدي حاجة تتحدّث النهاردة مش الأسبوع الجاي. حدّث .NET Framework على كل جهاز IIS، وبعدها دوّر على webshells ومهام مجدولة جديدة، لأن الاختراق هنا بيدي المهاجم نفس صلاحيات تطبيق الويب، وغالبًا معاها مفاتيح السحابة بتاعته.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>The Register</a>
+                        <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>The Hacker News</a>
+                    </div>
+                    <p class="mt-3 mb-0"><a href="/ar/service/cybersecurity" class="text-primary fw-bold">خدمات ذات صلة: خدمات الأمن السيبراني لشركتك <i class="fas fa-arrow-left ms-1"></i></a></p>
+                </article>
 
                 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="teamviewer-rce-2026-125690">
                     <div class="d-flex align-items-center justify-content-between gap-2">
