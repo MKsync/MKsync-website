@@ -14,7 +14,7 @@
     consent2: "أوافق إن إجابات شركتي تدخل في إحصائيات مجمّعة من غير اسم ولا بيانات تعريف.",
     show: "اعرض النتيجة", req: "من فضلك اكمل الاسم ورقم الموبايل واسم الشركة والمجال، ووافق على التواصل.",
     badPhone: "رقم الموبايل غير صحيح.",
-    wa: "كمّل مع البوت على واتساب", waTeam: "كلّم فريق MKsync", botMsg: "أهلاً بوت MKsync. خلصت مؤشر جاهزية IT على mksync-eg.com.\nالدرجة: {s}/100 ({l})\nالمجال: {sec}\nأضعف المحاور: {w}\nعايز تمشيني على أهم 3 حاجات أصلحها في المحاور دي، خطوة خطوة.", botTitle: "الخطوة الجاية: البوت يمشيك على الإصلاحات", botLead: "بوت MKsync على واتساب بيستلم درجتك وأضعف المحاور عندك، وبعدها يمشيك على أهم 3 حاجات تصلحها خطوة خطوة. بيتفتح مع النتيجة؛ ولو مفتحش، اضغط الزرار.", badge: "حمّل شارة النتيجة", li: "شارك على LinkedIn", liHint: "حمّل الشارة وانشرها مع الرابط. ", badgeLine: "مؤشر جاهزية IT", badgeFoot: "mksync-eg.com/ar/it-readiness", liText: "قِست جاهزية IT في شركتنا بمؤشر MKsync وطلعت درجتنا {s} من 100. جرّب شركتك في 4 دقايق:",board: "شوف متوسطات القطاعات", pdf: "حمّل التقرير PDF", retry: "ابدأ من الأول",
+    wa: "كمّل مع البوت على واتساب", waTeam: "كلّم فريق MKsync", botMsg: "عندي نتيجة تقييم جاهزية IT: قطاع {sec}، النتيجة {s}/100 — عايز أعرف أبدأ منين.", botTitle: "الخطوة الجاية: البوت يمشيك على الإصلاحات", botLead: "بوت MKsync على واتساب بيستلم درجتك والمجال، وبعدها يقولك تبدأ منين. بيتفتح مع النتيجة؛ ولو مفتحش، اضغط الزرار.", badge: "حمّل شارة النتيجة", li: "شارك على LinkedIn", liHint: "حمّل الشارة وانشرها مع الرابط. ", badgeLine: "مؤشر جاهزية IT", badgeFoot: "mksync-eg.com/ar/it-readiness", liText: "قِست جاهزية IT في شركتنا بمؤشر MKsync وطلعت درجتنا {s} من 100. جرّب شركتك في 4 دقايق:",board: "شوف متوسطات القطاعات", pdf: "حمّل التقرير PDF", retry: "ابدأ من الأول",
     note: "ده تقييم ذاتي مبني على إجاباتك، مش فحص فني لأنظمة الشركة. الفحص الفعلي بيحتاج زيارة ومراجعة.",
     prep: "تقرير مؤشر جاهزية IT", prepFor: "أُعد لـ", date: "التاريخ", area: "المحور", score: "الدرجة", findings: "ملاحظات وتوصيات",
     contact: "للتواصل", sectorL: "المجال", profile: "نبذة عن البيئة", allgood: "مفيش ملاحظات في الإجابات دي.",
@@ -33,7 +33,7 @@
     consent2: "I agree that my answers may be included in anonymous, aggregated statistics with no identifying details.",
     show: "Show my result", req: "Please fill in name, mobile, company and sector, and agree to be contacted.",
     badPhone: "Please enter a valid mobile number.",
-    wa: "Continue with the bot on WhatsApp", waTeam: "Talk to the MKsync team", botMsg: "Hi MKsync bot. I just finished the IT Readiness Index on mksync-eg.com.\nScore: {s}/100 ({l})\nSector: {sec}\nWeakest areas: {w}\nPlease walk me through the top 3 fixes for these areas, step by step.", botTitle: "Your next step: let the bot walk you through the fixes", botLead: "The MKsync bot on WhatsApp gets your score and your weakest areas, then takes you through the top 3 fixes step by step. It opens with your result; if it did not, tap the button.", badge: "Download result badge", li: "Share on LinkedIn", liHint: "Download the badge and post it with the link. ", badgeLine: "IT Readiness Index", badgeFoot: "mksync-eg.com/it-readiness", liText: "We measured our IT readiness with the MKsync IT Readiness Index and scored {s} out of 100. Test your company in 4 minutes:", board: "See sector averages", pdf: "Download the PDF report", retry: "Start again",
+    wa: "Continue with the bot on WhatsApp", waTeam: "Talk to the MKsync team", botMsg: "Hi MKsync bot. I have an IT Readiness Index result: sector {sec}, score {s}/100. Where should I start?", botTitle: "Your next step: let the bot walk you through the fixes", botLead: "The MKsync bot on WhatsApp gets your score and sector, then tells you where to start. It opens with your result; if it did not, tap the button.", badge: "Download result badge", li: "Share on LinkedIn", liHint: "Download the badge and post it with the link. ", badgeLine: "IT Readiness Index", badgeFoot: "mksync-eg.com/it-readiness", liText: "We measured our IT readiness with the MKsync IT Readiness Index and scored {s} out of 100. Test your company in 4 minutes:", board: "See sector averages", pdf: "Download the PDF report", retry: "Start again",
     note: "This is a self-assessment based on your answers, not a technical audit of your systems. A real audit needs an on-site review.",
     prep: "IT Readiness Index report", prepFor: "Prepared for", date: "Date", area: "Area", score: "Score", findings: "Findings and recommendations",
     contact: "Contact", sectorL: "Sector", profile: "Environment profile", allgood: "No findings from these answers.",
@@ -241,8 +241,7 @@
     });
     var weakA = result.areas.filter(function (a) { return a.pct != null && a.pct < 60; }).sort(function (a, b) { return a.pct - b.pct; }).slice(0, 3);
     var weak = weakA.map(function (a) { return a.k; });
-    var weakTxt = weakA.map(function (a) { return a.k + " (" + Math.round(a.pct) + "%)"; }).join(AR ? "، " : ", ") || (AR ? "مفيش محور ضعيف" : "none");
-    var botUrl = "https://wa.me/" + BOT + "?text=" + encodeURIComponent(T.botMsg.replace("{s}", result.total).replace("{l}", result.label).replace("{sec}", lead.sector).replace("{w}", weakTxt));
+    var botUrl = "https://wa.me/" + BOT + "?text=" + encodeURIComponent(T.botMsg.replace("{s}", result.total).replace("{sec}", lead.sector));
     h += '</tbody></table><p class="rdx-note">' + T.note + '</p>' +
       '<div class="rdx-foot">MKsync Solutions · ' + T.contact + ": 01037773039 · mksync-eg.com</div></div>" +
       '<div class="rdx-bot"><div class="rdx-bot-copy"><div class="rdx-bot-t">' + T.botTitle + '</div><p>' + T.botLead + '</p></div>' +
@@ -260,7 +259,7 @@
       "\n" + T.msgEmp + ": " + (info("emp") || "-") + "\n" + T.msgScore + ": " + result.total + "/100 (" + result.label + ")\n" + T.msgWeak + ": " + (weak.join("، ") || "-") +
       (extra ? "\n" + extra : "") + "\n[readiness-index" + (lead.stats ? ";stats-ok" : "") + "]";
     document.getElementById("rdx-team").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
-    // Bot hand-off carries score, level, sector and weakest areas only (no name, phone or company name).
+    // Bot hand-off carries score and sector only; the named weaknesses stay on the page and in the team email.
     document.getElementById("rdx-li").href = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(T.liText.replace("{s}", result.total) + " https://www.mksync-eg.com" + (AR ? "/ar/it-readiness" : "/it-readiness"));
     document.getElementById("rdx-badge").onclick = function () { makeBadge(); };
     document.getElementById("rdx-pdf").onclick = function () { window.print(); };
