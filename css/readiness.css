@@ -73,3 +73,10 @@
 .sb-soon-row b{color:var(--mks-yellow)}
 .sb-note{color:var(--mks-silver);font-size:.9rem;margin-top:22px;line-height:1.7}
 @media(max-width:600px){.sb-row{grid-template-columns:1fr 44px}.sb-name{grid-column:1 / 3}.sb-bar{grid-column:1}.sb-soon-row{grid-column:1 / 3}}
+
+/* Bot hand-off panel on the result page */
+.rdx-bot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:18px;padding:20px 22px;border:1px solid rgba(255,212,42,.35);border-radius:14px;background:#17181C}
+.rdx-bot-copy{flex:1 1 320px}
+.rdx-bot-t{font-weight:700;color:var(--mks-heading);font-size:1.05rem;margin-bottom:4px}
+.rdx-bot p{margin:0;color:var(--mks-silver);font-size:.92rem}
+.rdx-bot .btn{flex:0 0 auto}

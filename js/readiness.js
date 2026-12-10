@@ -14,7 +14,7 @@
     consent2: "أوافق إن إجابات شركتي تدخل في إحصائيات مجمّعة من غير اسم ولا بيانات تعريف.",
     show: "اعرض النتيجة", req: "من فضلك اكمل الاسم ورقم الموبايل واسم الشركة والمجال، ووافق على التواصل.",
     badPhone: "رقم الموبايل غير صحيح.",
-    wa: "ابعت نتيجتك لبوت MKsync على واتساب واعرف أهم 3 حاجات تصلحها", waTeam: "كلّم فريق MKsync", botMsg: "نتيجة مؤشر جاهزية IT: {s}/100", badge: "حمّل شارة النتيجة", li: "شارك على LinkedIn", liHint: "حمّل الشارة وانشرها مع الرابط. ", badgeLine: "مؤشر جاهزية IT", badgeFoot: "mksync-eg.com/ar/it-readiness", liText: "قِست جاهزية IT في شركتنا بمؤشر MKsync وطلعت درجتنا {s} من 100. جرّب شركتك في 4 دقايق:",board: "شوف متوسطات القطاعات", pdf: "حمّل التقرير PDF", retry: "ابدأ من الأول",
+    wa: "كمّل مع البوت على واتساب", waTeam: "كلّم فريق MKsync", botMsg: "أهلاً بوت MKsync. خلصت مؤشر جاهزية IT على mksync-eg.com.\nالدرجة: {s}/100 ({l})\nالمجال: {sec}\nأضعف المحاور: {w}\nعايز تمشيني على أهم 3 حاجات أصلحها في المحاور دي، خطوة خطوة.", botTitle: "الخطوة الجاية: البوت يمشيك على الإصلاحات", botLead: "بوت MKsync على واتساب بيستلم درجتك وأضعف المحاور عندك، وبعدها يمشيك على أهم 3 حاجات تصلحها خطوة خطوة. بيتفتح مع النتيجة؛ ولو مفتحش، اضغط الزرار.", badge: "حمّل شارة النتيجة", li: "شارك على LinkedIn", liHint: "حمّل الشارة وانشرها مع الرابط. ", badgeLine: "مؤشر جاهزية IT", badgeFoot: "mksync-eg.com/ar/it-readiness", liText: "قِست جاهزية IT في شركتنا بمؤشر MKsync وطلعت درجتنا {s} من 100. جرّب شركتك في 4 دقايق:",board: "شوف متوسطات القطاعات", pdf: "حمّل التقرير PDF", retry: "ابدأ من الأول",
     note: "ده تقييم ذاتي مبني على إجاباتك، مش فحص فني لأنظمة الشركة. الفحص الفعلي بيحتاج زيارة ومراجعة.",
     prep: "تقرير مؤشر جاهزية IT", prepFor: "أُعد لـ", date: "التاريخ", area: "المحور", score: "الدرجة", findings: "ملاحظات وتوصيات",
     contact: "للتواصل", sectorL: "المجال", profile: "نبذة عن البيئة", allgood: "مفيش ملاحظات في الإجابات دي.",
@@ -33,7 +33,7 @@
     consent2: "I agree that my answers may be included in anonymous, aggregated statistics with no identifying details.",
     show: "Show my result", req: "Please fill in name, mobile, company and sector, and agree to be contacted.",
     badPhone: "Please enter a valid mobile number.",
-    wa: "Send your score to the MKsync bot on WhatsApp and get your top 3 fixes", waTeam: "Talk to the MKsync team", botMsg: "My IT Readiness Index score: {s}/100", badge: "Download result badge", li: "Share on LinkedIn", liHint: "Download the badge and post it with the link. ", badgeLine: "IT Readiness Index", badgeFoot: "mksync-eg.com/it-readiness", liText: "We measured our IT readiness with the MKsync IT Readiness Index and scored {s} out of 100. Test your company in 4 minutes:", board: "See sector averages", pdf: "Download the PDF report", retry: "Start again",
+    wa: "Continue with the bot on WhatsApp", waTeam: "Talk to the MKsync team", botMsg: "Hi MKsync bot. I just finished the IT Readiness Index on mksync-eg.com.\nScore: {s}/100 ({l})\nSector: {sec}\nWeakest areas: {w}\nPlease walk me through the top 3 fixes for these areas, step by step.", botTitle: "Your next step: let the bot walk you through the fixes", botLead: "The MKsync bot on WhatsApp gets your score and your weakest areas, then takes you through the top 3 fixes step by step. It opens with your result; if it did not, tap the button.", badge: "Download result badge", li: "Share on LinkedIn", liHint: "Download the badge and post it with the link. ", badgeLine: "IT Readiness Index", badgeFoot: "mksync-eg.com/it-readiness", liText: "We measured our IT readiness with the MKsync IT Readiness Index and scored {s} out of 100. Test your company in 4 minutes:", board: "See sector averages", pdf: "Download the PDF report", retry: "Start again",
     note: "This is a self-assessment based on your answers, not a technical audit of your systems. A real audit needs an on-site review.",
     prep: "IT Readiness Index report", prepFor: "Prepared for", date: "Date", area: "Area", score: "Score", findings: "Findings and recommendations",
     contact: "Contact", sectorL: "Sector", profile: "Environment profile", allgood: "No findings from these answers.",
@@ -146,7 +146,7 @@
 
   var root = document.getElementById("rdx");
   if (!root) return;
-  var ans = {}, idx = 0, lead = {}, result = null;
+  var ans = {}, idx = 0, lead = {}, result = null, autoBot = false;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function show(id) { ["rdx-intro", "rdx-quiz", "rdx-form", "rdx-result"].forEach(function (x) { document.getElementById(x).hidden = x !== id; }); window.scrollTo({ top: root.offsetTop - 20, behavior: "smooth" }); }
 
@@ -239,9 +239,15 @@
       h += '<tr><td>' + esc(a.k) + '</td><td class="sc ' + c + '">' + (p == null ? "–" : p + "%") + '</td><td>' +
         (a.finds.length ? "<ul>" + a.finds.map(function (f) { return "<li>" + esc(f.q.r[L]) + "</li>"; }).join("") + "</ul>" : T.allgood) + '</td></tr>';
     });
+    var weakA = result.areas.filter(function (a) { return a.pct != null && a.pct < 60; }).sort(function (a, b) { return a.pct - b.pct; }).slice(0, 3);
+    var weak = weakA.map(function (a) { return a.k; });
+    var weakTxt = weakA.map(function (a) { return a.k + " (" + Math.round(a.pct) + "%)"; }).join(AR ? "، " : ", ") || (AR ? "مفيش محور ضعيف" : "none");
+    var botUrl = "https://wa.me/" + BOT + "?text=" + encodeURIComponent(T.botMsg.replace("{s}", result.total).replace("{l}", result.label).replace("{sec}", lead.sector).replace("{w}", weakTxt));
     h += '</tbody></table><p class="rdx-note">' + T.note + '</p>' +
       '<div class="rdx-foot">MKsync Solutions · ' + T.contact + ": 01037773039 · mksync-eg.com</div></div>" +
-      '<div class="rdx-actions"><a class="btn btn-primary" id="rdx-wa" target="_blank" rel="noopener">' + T.wa + '</a>' +
+      '<div class="rdx-bot"><div class="rdx-bot-copy"><div class="rdx-bot-t">' + T.botTitle + '</div><p>' + T.botLead + '</p></div>' +
+      '<a class="btn btn-primary" id="rdx-wa" target="_blank" rel="noopener" href="' + botUrl + '">' + T.wa + '</a></div>' +
+      '<div class="rdx-actions">' +
       '<a class="btn btn-outline-light" id="rdx-team" target="_blank" rel="noopener">' + T.waTeam + '</a>' +
       '<button class="btn btn-outline-light" id="rdx-badge" type="button">' + T.badge + '</button>' +
       '<a class="btn btn-outline-light" id="rdx-li" target="_blank" rel="noopener">' + T.li + '</a>' +
@@ -249,21 +255,20 @@
       '<button class="btn btn-outline-light" id="rdx-pdf" type="button">' + T.pdf + '</button>' +
       '<button class="btn btn-outline-light" id="rdx-retry" type="button">' + T.retry + '</button></div>';
     document.getElementById("rdx-result").innerHTML = h;
-    var weak = result.areas.filter(function (a) { return a.pct != null && a.pct < 60; }).sort(function (a, b) { return a.pct - b.pct; }).slice(0, 3).map(function (a) { return a.k; });
     var extra = [info("fw") && ("Firewall: " + info("fw")), info("av") && ("AV: " + info("av")), info("bk") && ("Backup: " + info("bk"))].filter(Boolean).join(" | ");
     var m = T.msgHead + "\n" + T.msgCo + ": " + lead.company + "\n" + T.msgName + ": " + lead.name + "\n" + T.msgPh + ": " + lead.phone + "\n" + T.msgSec + ": " + lead.sector +
       "\n" + T.msgEmp + ": " + (info("emp") || "-") + "\n" + T.msgScore + ": " + result.total + "/100 (" + result.label + ")\n" + T.msgWeak + ": " + (weak.join("، ") || "-") +
       (extra ? "\n" + extra : "") + "\n[readiness-index" + (lead.stats ? ";stats-ok" : "") + "]";
     document.getElementById("rdx-team").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
-    // Bot hand-off: score, level, sector and weak areas only (no name, phone or company name).
-    var mb = T.botMsg.replace("{s}", result.total);
-    document.getElementById("rdx-wa").href = "https://wa.me/" + BOT + "?text=" + encodeURIComponent(mb);
+    // Bot hand-off carries score, level, sector and weakest areas only (no name, phone or company name).
     document.getElementById("rdx-li").href = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(T.liText.replace("{s}", result.total) + " https://www.mksync-eg.com" + (AR ? "/ar/it-readiness" : "/it-readiness"));
     document.getElementById("rdx-badge").onclick = function () { makeBadge(); };
     document.getElementById("rdx-pdf").onclick = function () { window.print(); };
     document.getElementById("rdx-retry").onclick = function () { ans = {}; idx = 0; renderQ(); show("rdx-quiz"); };
     sendLead(prof, weak);
     storeStat();
+    // Hand the visitor straight to the bot once per page load; the visible button is the fallback if the tab is blocked.
+    if (!autoBot) { autoBot = true; try { window.open(botUrl, "_blank"); } catch (e) {} }
     show("rdx-result");
   }
 
