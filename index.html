@@ -288,10 +288,10 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
             <div class="d-flex align-items-center gap-3 py-1">
                 <span class="ticker-label"><i class="fas fa-bolt me-1"></i>Latest</span>
                 <div class="flex-grow-1 overflow-hidden" id="newsTicker">
-                    <span class="ticker-item active"><a class="ticker-link" href="/news#nemesiis-aspnet-rce">NemesIIS: a critical ASP.NET flaw exploited within hours, 1,400+ organizations hit</a></span>
+                                        <span class="ticker-item active"><a class="ticker-link" href="/news#iis-cve-2026-105519">Microsoft ships an emergency patch for a second IIS zero-day, found while chasing NemesIIS</a></span>
+                    <span class="ticker-item"><a class="ticker-link" href="/news#fortimanager-auth-bypass-2026-147577">Fortinet: a 9.6-severity FortiManager bypass is being exploited, upgrade to 8.0.3 or 7.6.9</a></span>
+                    <span class="ticker-item"><a class="ticker-link" href="/news#nemesiis-aspnet-rce">NemesIIS: a critical ASP.NET flaw exploited within hours, 1,400+ organizations hit</a></span>
                     <span class="ticker-item"><a class="ticker-link" href="/news#teamviewer-rce-2026-125690">TeamViewer patches a maximum-severity flaw in its remote clients</a></span>
-                    <span class="ticker-item"><a class="ticker-link" href="/news#exchange-owa-zero-day">Microsoft mitigates an Exchange Server zero-day exploited against Outlook Web Access</a></span>
-                    <span class="ticker-item"><a class="ticker-link" href="/news#egypt-sinai-cable">Telecom Egypt lands a 200 km cable in Sinai as it aims to double data through Egypt</a></span>
 
                 </div>
                 <a href="/news" class="text-nowrap small d-none d-md-inline">All news <i class="fas fa-arrow-right ms-1"></i></a>
@@ -1139,6 +1139,28 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
                     <div class="news-card bg-light p-4">
                         <div class="d-flex align-items-center justify-content-between gap-2">
                             <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                            <small class="news-date">Dec 10, 2026</small>
+                        </div>
+                        <h4>Microsoft ships an emergency patch for a second IIS zero-day</h4>
+                        <p>Found while investigating NemesIIS. An unauthenticated attacker can bypass access controls on any IIS server, and patching internet-facing ones comes first.</p>
+                        <a href="/news#iis-cve-2026-105519" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                    <div class="news-card bg-light p-4">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                            <small class="news-date">Dec 10, 2026</small>
+                        </div>
+                        <h4>Fortinet: a 9.6-severity FortiManager bypass is under attack</h4>
+                        <p>The flaw sits in the admin interface of the box that pushes policy to every FortiGate. Upgrade to 8.0.3 or 7.6.9, or lock admin access to known IPs.</p>
+                        <a href="/news#fortimanager-auth-bypass-2026-147577" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                    <div class="news-card bg-light p-4">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="news-tag news-tag-cyber">Cybersecurity</span>
                             <small class="news-date">Dec 9, 2026</small>
                         </div>
                         <h4>NemesIIS: a critical ASP.NET flaw exploited within hours</h4>
@@ -1146,29 +1168,6 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
                         <a href="/news#nemesiis-aspnet-rce" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
-                    <div class="news-card bg-light p-4">
-                        <div class="d-flex align-items-center justify-content-between gap-2">
-                            <span class="news-tag news-tag-cyber">Cybersecurity</span>
-                            <small class="news-date">Dec 8, 2026</small>
-                        </div>
-                        <h4>TeamViewer patches a 10-out-of-10 flaw in its remote clients</h4>
-                        <p>An unauthenticated attacker could run code on a PC with no click from the user. Fixed builds are out, and thousands of companies are still unpatched.</p>
-                        <a href="/news#teamviewer-rce-2026-125690" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
-                    <div class="news-card bg-light p-4">
-                        <div class="d-flex align-items-center justify-content-between gap-2">
-                            <span class="news-tag news-tag-cyber">Cybersecurity</span>
-                            <small class="news-date">Dec 7, 2026</small>
-                        </div>
-                        <h4>Microsoft mitigates an Exchange Server zero-day exploited against OWA</h4>
-                        <p>A crafted email runs JavaScript in the webmail session, and there is no patch yet. Exchange SE needs the mitigation applied today.</p>
-                        <a href="/news#exchange-owa-zero-day" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
-                    </div>
-                </div>
-
             </div>
             <div class="text-center mt-5 wow fadeIn" data-wow-delay=".3s">
                 <a href="/news" class="btn btn-primary rounded-pill py-3 px-5"><i class="fas fa-newspaper me-2"></i>View all tech news</a>

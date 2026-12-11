@@ -300,7 +300,57 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 10 ديسمبر 2026.</p>
+                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 11 ديسمبر 2026.</p>
+
+                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="iis-cve-2026-105519">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">أمن سيبراني</span>
+                        <small class="news-date">10 ديسمبر 2026</small>
+                    </div>
+                    <h2>مايكروسوفت نزّلت تحديث طارئ لثغرة تانية في IIS لقيتها وهي بتحقق في NemesIIS</h2>
+                    <p>مايكروسوفت أصدرت تحديث أمني خارج الجدول الشهري لثغرة CVE-2026-105519 بدرجة خطورة حرجة في Internet Information Services، سيرفر الويب اللي بيشتغل على ويندوز وويندوز سيرفر. الشركة حاطة لها تقييم 8.1 وبتوصفها إنها خلل في تحليل مسارات الملفات (path equivalence) بيسمح لمهاجم من غير تسجيل دخول إنه يتخطى قيود الوصول في التطبيق بطلبات شبكة متصممة، ومن غير أي تفاعل من المستخدم. وحسب إعداد التطبيق، ده ممكن يكشف بيانات حساسة، أو يوصّل لوظائف إدارية محمية، أو يسبب تعطيل خدمة، أو يوصّل لتنفيذ كود عن بعد. ومايكروسوفت بتقول إن الثغرة ظهرت وهي بتحقق في CVE-2026-142748، ثغرة NemesIIS في ASP.NET اللي نزلت في تحديثات الثلاثاء، وإنها قدّمت التحديث خارج الجدول لأن الثغرة معلنة ومستغلة فعلًا.</p>
+                    <p>التحديث بيغطي ويندوز 11، وويندوز 10 من 1607 لحد 22H2، وويندوز سيرفر 2022 و2025، بما فيهم إصدارات الـhotpatch، ومايكروسوفت بتطلب البدء بسيرفرات IIS المكشوفة على الإنترنت وأي سيرفر شغال عليه تطبيق مهم للشغل. وفي تفصيلتين أهم من التحديث نفسه: أدوات الحدود زي جدار حماية التطبيقات (WAF) حل مؤقت مش إصلاح، والسيرفر اللي اتخترق فعلًا محتاج تدوير مفاتيح ASP.NET machine keys، لأن المهاجم يقدر يفضل داخل بمفتاح مسروق حتى بعد تثبيت التحديث. ومايكروسوفت نزّلت كشف في Defender لأنماط الاستغلال، منها الـweb shells وسلوك عملية IIS.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> ثغرتين في IIS في أسبوع واحد، والاتنين بيوصلهم من الإنترنت من غير تسجيل دخول، معناه إن كل جهاز ويندوز بينشر موقع أو تطبيق داخلي بقى بند يتنفذ الأول مش بند يتأجل. حدّث السيرفرات، وبعدها دوّر على web shells ودوّر مفاتيح الأجهزة اللي كانت مكشوفة، واعتبر قاعدة الفايروول اللي ضفتها فرصة للتنفس مش الحل.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Microsoft MSRC</a>
+                        <a href="https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>BleepingComputer</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">شركتك معرّضة للحاجة دي؟</h5>
+                        <p class="text-white mb-3" style="opacity:.85">اعمل تقييم جاهزية الـIT، حوالي 4 دقايق، وخد درجة من 100 مع أهم الحاجات اللي محتاجة تتصلح لشركة بحجم شركتك. أو اطلب عرض سعر من MKsync النهاردة.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/ar/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">اختبر جاهزية IT</a>
+                            <a href="https://wa.me/201037773039?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20MKsync%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AF%D8%B9%D9%85%20%D9%81%D9%86%D9%8A%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">اطلب عرض سعر</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/ar/service/cybersecurity" class="text-primary fw-bold">خدمات ذات صلة: حلول الأمن السيبراني لشركتك <i class="fas fa-arrow-left ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="fortimanager-auth-bypass-2026-147577">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">أمن سيبراني</span>
+                        <small class="news-date">10 ديسمبر 2026</small>
+                    </div>
+                    <h2>فورتينت: ثغرة بدرجة 9.6 في FortiManager اتستغلت فعلًا في هجمات حقيقية</h2>
+                    <p>فورتينت نزّلت تحذير لثغرة CVE-2026-147577، خلل في التحقق من الهوية (improper authentication) في واجهة الإدارة في FortiManager وFortiAnalyzer. مهاجم من غير تسجيل دخول يقدر ينفّذ كود أو أوامر غير مصرّح بها بطلبات HTTP أو HTTPS متصممة، وفورتينت بتقول إن الثغرة اتلقطت وهي مستغلة فعلًا على أجهزة FortiManager، مش مجرد احتمال نظري. التحذير فيه أربع عناوين IP للمهاجمين وملف بيتحط على الأجهزة المخترقة اسمه /tmp/a_auth_keys.bak كعلامات على اختراق، ويتأكد منها بأمر "diagnose system filesystem list tmp". الإصدارات المتأثرة 7.6.8 و8.0.1 لحد 8.0.2 بما فيهم نسخ الكلاود، و7.4 و7.2 مش متأثرين، والإصلاح في 7.6.9 و8.0.3 أو أحدث. ووكالة CISA ضافت الثغرة لكatalog الثغرات المستغلة في نفس اليوم بمهلة 13 ديسمبر للجهات الفيدرالية الأمريكية، ومفيش باتش افتراضي.</p>
+                    <p>ولو الترقية لازم تستنى، حل فورتينت المؤقت هو إنك تقفل الباب مش تتابعه: سياسات local-in تسمح بعناوين IP الإدارة بس، وtrusted hosts على كل حساب إداري، أو إيقاف الوصول الإداري بـHTTP وHTTPS خالص. درجة الخطورة 9.6، وده بيحطها في نفس درجة ثغرة فايروول أو VPN: اللي يدخل هنا بيوصل للوحة الإدارة اللي بتدفع السياسات لكل أجهزة FortiGate عندك.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> FortiManager هو الجهاز اللي شايل إعدادات وسياسات كل أجهزة FortiGate عندك، فثغرة في واجهة الإدارة معناها مش جهاز واحد في الخطر، لكن كل فرع ورا الفايروولات دي. اتأكد الأول إذا كانت واجهة الإدارة متاحة من الإنترنت أصلًا، واعمل فحص علامة الاختراق، وبعدها اترقّى لـ8.0.3 أو 7.6.9، أو حدّد وصول الإدارة على عناوين معروفة النهاردة لو الترقية محتاجة جدولة.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-290" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Fortinet PSIRT</a>
+                        <a href="https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>BleepingComputer</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">شركتك معرّضة للحاجة دي؟</h5>
+                        <p class="text-white mb-3" style="opacity:.85">اعمل تقييم جاهزية الـIT، حوالي 4 دقايق، وخد درجة من 100 مع أهم الحاجات اللي محتاجة تتصلح لشركة بحجم شركتك. أو اطلب عرض سعر من MKsync النهاردة.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/ar/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">اختبر جاهزية IT</a>
+                            <a href="https://wa.me/201037773039?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20MKsync%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AF%D8%B9%D9%85%20%D9%81%D9%86%D9%8A%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">اطلب عرض سعر</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/ar/service/network-infrastructure" class="text-primary fw-bold">خدمات ذات صلة: تأسيس الشبكات والفايروول <i class="fas fa-arrow-left ms-1"></i></a></p>
+                    </div>
+                </article>
 
                 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-aspnet-rce">
                     <div class="d-flex align-items-center justify-content-between gap-2">

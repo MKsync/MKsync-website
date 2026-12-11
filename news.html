@@ -298,7 +298,57 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 10, 2026.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 11, 2026.</p>
+
+                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="iis-cve-2026-105519">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                        <small class="news-date">December 10, 2026</small>
+                    </div>
+                    <h2>Microsoft shipped an emergency patch for a second IIS zero-day it found while chasing NemesIIS</h2>
+                    <p>Microsoft released an out-of-band security update for CVE-2026-105519, a Critical-rated flaw in Internet Information Services, the web server that runs on Windows and Windows Server. Microsoft rates it 8.1 and describes it as an improper path-equivalence resolution weakness that lets an unauthenticated attacker bypass application access restrictions with crafted network requests, with no user interaction. Depending on how the application is configured, that can expose sensitive information, reach protected administrative functionality, cause a denial of service, or lead to remote code execution. Microsoft says the flaw turned up while its engineers were investigating CVE-2026-142748, the NemesIIS ASP.NET bug from this week's Patch Tuesday, and that it moved the update out of the normal schedule because the flaw is public and already being exploited.</p>
+                    <p>The update covers Windows 11, Windows 10 from 1607 to 22H2, Windows Server 2022 and Windows Server 2025, including the hotpatch builds, and Microsoft asks customers to start with internet-facing IIS servers and anything hosting a business-critical application. Two details matter more than the patch itself: perimeter controls such as a web application firewall are an interim mitigation only, not a fix, and a server that was already compromised needs its ASP.NET machine keys rotated, because attackers can keep access with a stolen key after the update is installed. Microsoft shipped Defender detections for the exploitation, including web shell and IIS worker process behaviour.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> two IIS flaws in one week, both reachable from the internet with no login, means every Windows machine that publishes a website or an internal app is now a patch-first item, not a patch-someday item. Patch the servers, then look for web shells and rotate machine keys on anything that was exposed, and treat the firewall rule you added as breathing room rather than as the fix.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Microsoft MSRC</a>
+                        <a href="https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>BleepingComputer</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">Is your business exposed to this?</h5>
+                        <p class="text-white mb-3" style="opacity:.85">Run the IT readiness assessment, about 4 minutes, and get a score out of 100 with the fixes that matter for a company your size. Or ask MKsync for a quote today.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">Test your IT readiness</a>
+                            <a href="https://wa.me/201037773039?text=Hello%20MKsync%2C%20I%27d%20like%20an%20IT%20support%20quote%20for%20my%20company." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">Request a quote</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/service/cybersecurity" class="text-primary fw-bold">Related: cybersecurity services for your business <i class="fas fa-arrow-right ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="fortimanager-auth-bypass-2026-147577">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                        <small class="news-date">December 10, 2026</small>
+                    </div>
+                    <h2>Fortinet says a 9.6-severity bypass in FortiManager is already being exploited in the wild</h2>
+                    <p>Fortinet published an advisory for CVE-2026-147577, an improper authentication flaw in the administrative interface of FortiManager and FortiAnalyzer. An unauthenticated attacker can run unauthorised code or commands through crafted HTTP or HTTPS requests, and Fortinet says the flaw was found being exploited in the wild on FortiManager, not just theoretically. The advisory lists four attacker IP addresses and a file dropped on compromised devices, /tmp/a_auth_keys.bak, as indicators of compromise, checkable with the command "diagnose system filesystem list tmp". Affected versions are 7.6.8 and 8.0.1 through 8.0.2, including the cloud editions; 7.4 and 7.2 are not affected; fixes are in 7.6.9 and 8.0.3 and later. CISA added it to its exploited-vulnerabilities catalogue the same day, with a 13 December deadline for US federal agencies, and there is no virtual patch.</p>
+                    <p>Where an upgrade has to wait, Fortinet's workaround is to close the door rather than watch it: local-in policies that whitelist only the IP addresses your administrators connect from, trusted hosts on every admin account, or HTTP and HTTPS administrative access switched off entirely. The severity score is 9.6, which puts it in the same class as a firewall or VPN hole: whoever gets in here reaches the management console that pushes policy to every FortiGate you run.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> FortiManager is the box that holds the configuration and policies of your whole FortiGate estate, so an admin-interface bypass is not one device at risk, it is every site behind those firewalls. Check whether your management interface is reachable from the internet at all, apply the indicator-of-compromise check, then upgrade to 8.0.3 or 7.6.9, or restrict admin access to known IP addresses today if the upgrade has to be scheduled.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-290" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Fortinet PSIRT</a>
+                        <a href="https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>BleepingComputer</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">Is your business exposed to this?</h5>
+                        <p class="text-white mb-3" style="opacity:.85">Run the IT readiness assessment, about 4 minutes, and get a score out of 100 with the fixes that matter for a company your size. Or ask MKsync for a quote today.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">Test your IT readiness</a>
+                            <a href="https://wa.me/201037773039?text=Hello%20MKsync%2C%20I%27d%20like%20an%20IT%20support%20quote%20for%20my%20company." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">Request a quote</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/service/network-infrastructure" class="text-primary fw-bold">Related: network and firewall services <i class="fas fa-arrow-right ms-1"></i></a></p>
+                    </div>
+                </article>
 
                 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-aspnet-rce">
                     <div class="d-flex align-items-center justify-content-between gap-2">
