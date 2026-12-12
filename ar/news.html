@@ -300,9 +300,59 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 11 ديسمبر 2026.</p>
+                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 12 ديسمبر 2026.</p>
 
-                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="iis-cve-2026-105519">
+                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="f5-bigip-apm-rce-2026-145717">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">أمن سيبراني</span>
+                        <small class="news-date">11 ديسمبر 2026</small>
+                    </div>
+                    <h2>F5: ثغرة صفرية في وحدة إدارة الوصول بتسمح لمهاجم ينفّذ كود على BIG-IP من غير تسجيل دخول</h2>
+                    <p>F5 نزّلت hotfixes لثغرة CVE-2026-145717، حقن كود في BIG-IP Access Policy Manager، الوحدة اللي بتدير جلسات الدخول عن بعد وسطح المكتب الافتراضي. لما يكون APM مفعّل وعندك VDI profile متظبط، مهاجم من غير تسجيل دخول ويقدر يوصل لسيرفر افتراضي شغال بالبروفايل ده يقدر يخلي نواة TMM في BIG-IP تنفّذ كود هو اللي كتبه. مفيش حساب ومفيش أي تفاعل من مستخدم، وF5 حاطة لها تقييم 9.8. المتأثر بس الأجهزة اللي APM مفعّل عليها وفيها VDI profile؛ باقي وحدات BIG-IP وBIG-IQ وF5OS وNGINX وF5 Distributed Cloud مش متأثرة. ومفيش إصدار جديد كامل لحد الآن، بس hotfixes هندسية مربوطة بالإصدار اللي عندك، وF5 بتقول إن الثغرة اتستغلت فعلًا ونزّلت مؤشرات من أجهزة مخترقة.</p>
+                    <p>وكالة CISA ضافت الثغرة لقائمة الثغرات المستغلة يوم 9 ديسمبر بمهلة 12 ديسمبر للجهات الفيدرالية، والمركز الهولندي NCSC حاططها بدرجة عالية. وShadowserver بتعدّ أكتر من 14600 جهاز BIG-IP APM متاح على الإنترنت، من غير ما تحدد كام منهم اتحدّث. وفي ثغرة تانية لـF5 رقم CVE-2026-144435 في AI Guardrails وAI Red Team اتستغلت هي كمان قبل الإصلاح، لكن دي محتاجة مهاجم عنده صلاحية أدمن أصلًا. وفي حالة ثغرة APM، فحوصات F5 نفسها هي: تغيير في /etc/bigstart/scripts وتحديدًا wocplugin وwocplugin.startup.pre، وسطر في لوج LTM فيه iControlPortal.cgi بيشغّل wocplugin جنب دخول SOAP من غير مستخدم على الـloopback، وأخطاء Tcl في لوج LTM، وانهيار TMM بعنوان خطأ 0x4. وF5 بتحذّر إن أي مفاتيح أو شهادات أو بيانات دخول على جهاز BIG-IP اتخترق لازم تتعامل على إنها مكشوفة.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> BIG-IP APM هو باب الدخول عن بعد في شركات كتير، فثغرة فيه معناها إن الباب ده متاح من الإنترنت بطبيعته. لو عندك BIG-IP بـAPM، ركّب الـhotfix الخاص بإصدارك، واعمل فحوصات المؤشرات، وغيّر بيانات الدخول والشهادات لو في أي حاجة مش طبيعية. ولو مش متأكد إذا كان في VDI profile متظبط ولا لأ، دي حاجة مسؤول الشبكة عندك يجاوبها في دقايق، وهي اللي بتحدد إذا كان الموضوع مستعجل ولا لأ.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>BleepingComputer</a>
+                        <a href="https://kudelskisecurity.com/research/f5-big-ip-apm-vdi-eval-injection-leading-to-unauthenticated-rce" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Kudelski Security</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">شركتك معرّضة للحاجة دي؟</h5>
+                        <p class="text-white mb-3" style="opacity:.85">اعمل تقييم جاهزية الـIT، حوالي 4 دقايق، وخد درجة من 100 مع أهم الحاجات اللي محتاجة تتصلح لشركة بحجم شركتك. أو اطلب عرض سعر من MKsync النهاردة.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/ar/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">اختبر جاهزية IT</a>
+                            <a href="https://wa.me/201037773039?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20MKsync%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AF%D8%B9%D9%85%20%D9%81%D9%86%D9%8A%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">اطلب عرض سعر</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/ar/service/network-infrastructure" class="text-primary fw-bold">خدمات ذات صلة: تأسيس الشبكات والفايروول <i class="fas fa-arrow-left ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="exchange-connector-spoofing-adv260002">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cloud">مايكروسوفت 365</span>
+                        <small class="news-date">10 ديسمبر 2026</small>
+                    </div>
+                    <h2>مايكروسوفت قفلت طريق كان بيسمح لمهاجمين يبعتوا إيميل باسم دومينك ويعدّي SPF وDMARC</h2>
+                    <p>مايكروسوفت نزّلت تحذير ADV260002 بعد ما باحثين لقوا إن أي حد عنده تينانت مايكروسوفت 365 بتاعه يقدر يظبط inbound connectors بطريقة تخلي Enhanced Filtering for Connectors يتعامل مع الإيميل على إنه جاي من نظام شرعي قبل كده. الإيميل بعدها بيطلع من سيرفرات مايكروسوفت نفسها بعنوان مرسل على دومين المهاجم مش مالكه، وفي إعدادات معينة للـconnectors بيعدّي SPF وDMARC عند الشركة المستلمة. ومايكروسوفت بتقول إنها نزّلت قاعدة حجب عالمية في Defender for Office 365 خلت الإيميل المطابق للنمط ده يفشل في التحقق عند المستلم، واتخذت إجراءات ضد التينانتس اللي استخدمت في النشاط، ومفيش دليل على وصول غير مصرّح بيه لتينانتس أو ميل بوكسات أو بيانات العملاء. والتقنية بلّغ عنها Shaked Biner وYuval Barkan من Guardio، والعملاء مش محتاجين يغيّروا حاجة عشان تاخد الحماية.</p>
+                    <p>الجزء المهم في التعامل مع الحادث إن الإيميل المزوّر مش بيظهر في سجلات الإرسال بتاعة الشركة اللي اتنتحل اسمها، لأنه ما اتبعتش من التينانت بتاعها أصلًا، فلو عملت message trace عندك مش هتلاقي حاجة. ومايكروسوفت كمان بتقول ما تقفلش Enhanced Filtering رد على الموضوع، لأنه هو اللي مخلي مرور الإيميل عبر بوابات خارجية وخدمات أرشفة وسيرفرات محلية شغال صح. والدفاع بيفضل زي ما هو عند صاحب الدومين: توقيع DKIM لكل إيميل خارج على كل دومين وsubdomain بما فيهم اللي بيتبعت من سيرفرات محلية أو مزودين تانيين، وسجل DMARC لكل دومين، وأول ما المرسلين الشرعيين يعدّوا حوّل السياسة لـquarantine أو reject، واقرا تقارير الـaggregate وشوف مين بيبعت باسمك ومش عارفه.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> الـphishing اللي بيعدّي هو اللي نجح في التحقق، وده كان طريق يخلي الإيميل المزوّر يبان شرعي عند المستلم. اتأكد إن سياسة DMARC عندك مش واقفة على p=none، وإن DKIM بيوقّع كل مصادر الإرسال بتاعتك بما فيهم أي تطبيق أو خدمة mailing بتستخدمها، وبص في تقارير الـaggregate على دومينات وخدمات بتبعت باسمك ومش عارفها.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Microsoft MSRC</a>
+                        <a href="https://www.thefivenines.com/security/microsoft-mitigates-exchange-online-email-spoofing-technique" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Five Nines</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">شركتك معرّضة للحاجة دي؟</h5>
+                        <p class="text-white mb-3" style="opacity:.85">اعمل تقييم جاهزية الـIT، حوالي 4 دقايق، وخد درجة من 100 مع أهم الحاجات اللي محتاجة تتصلح لشركة بحجم شركتك. أو اطلب عرض سعر من MKsync النهاردة.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/ar/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">اختبر جاهزية IT</a>
+                            <a href="https://wa.me/201037773039?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20MKsync%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AF%D8%B9%D9%85%20%D9%81%D9%86%D9%8A%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">اطلب عرض سعر</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/ar/service/microsoft-365" class="text-primary fw-bold">خدمات ذات صلة: خدمات مايكروسوفت 365 <i class="fas fa-arrow-left ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="iis-cve-2026-105519">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <span class="news-tag news-tag-cyber">أمن سيبراني</span>
                         <small class="news-date">10 ديسمبر 2026</small>

@@ -298,9 +298,59 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 11, 2026.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 12, 2026.</p>
 
-                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="iis-cve-2026-105519">
+                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="f5-bigip-apm-rce-2026-145717">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                        <small class="news-date">December 11, 2026</small>
+                    </div>
+                    <h2>F5 says a zero-day in its access manager lets an attacker run code on BIG-IP with no login</h2>
+                    <p>F5 released engineering hotfixes for CVE-2026-145717, a code injection flaw in BIG-IP Access Policy Manager, the module that brokers remote desktop and virtual desktop sessions. When APM is provisioned and a VDI profile is configured, an unauthenticated attacker who can reach a virtual server that uses that profile can make the BIG-IP Traffic Management Microkernel run code the attacker supplies. No account and no interaction from a user are needed, and F5 scores it 9.8. Only systems with APM provisioned and a VDI profile are affected; the other BIG-IP modules, BIG-IQ, F5OS, NGINX and F5 Distributed Cloud are not. There is no point release yet, only hotfixes mapped to your current build, and F5 says the flaw has already been exploited, with indicators taken from compromised devices.</p>
+                    <p>CISA added the CVE to its exploited list on 9 December with a federal due date of 12 December, and the Dutch NCSC rates it high. Shadowserver counts more than 14,600 BIG-IP APM instances reachable from the internet, without saying how many are already patched. A second F5 flaw, CVE-2026-144435 in AI Guardrails and AI Red Team, was also exploited before it was fixed, but that one needs an attacker who already holds admin access. For the APM flaw, F5's own checks are a change under /etc/bigstart/scripts, particularly wocplugin and wocplugin.startup.pre, an LTM log line where iControlPortal.cgi starts wocplugin next to an empty-user loopback SOAP entry, Tcl errors in the LTM log, and TMM crashes with fault address 0x4. F5 warns that keys, certificates and credentials on a compromised BIG-IP have to be treated as exposed.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> BIG-IP APM is the front door for remote access in a lot of companies, so a flaw here is reachable from the internet by design. If you run BIG-IP with APM, apply the hotfix for your build, run F5's indicator checks, and rotate credentials and certificates if anything looks wrong. If you are not sure whether a VDI profile is configured, that is a question your network admin can answer in minutes, and it decides whether this is urgent or not.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>BleepingComputer</a>
+                        <a href="https://kudelskisecurity.com/research/f5-big-ip-apm-vdi-eval-injection-leading-to-unauthenticated-rce" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Kudelski Security</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">Is your business exposed to this?</h5>
+                        <p class="text-white mb-3" style="opacity:.85">Run the IT readiness assessment, about 4 minutes, and get a score out of 100 with the fixes that matter for a company your size. Or ask MKsync for a quote today.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">Test your IT readiness</a>
+                            <a href="https://wa.me/201037773039?text=Hello%20MKsync%2C%20I%27d%20like%20an%20IT%20support%20quote%20for%20my%20company." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">Request a quote</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/service/network-infrastructure" class="text-primary fw-bold">Related: network and firewall services <i class="fas fa-arrow-right ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="exchange-connector-spoofing-adv260002">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cloud">Microsoft 365</span>
+                        <small class="news-date">December 10, 2026</small>
+                    </div>
+                    <h2>Microsoft closed a path that let attackers send mail as your domain and still pass SPF and DMARC</h2>
+                    <p>Microsoft published advisory ADV260002 after researchers found that someone who controls their own Microsoft 365 tenant could configure inbound connectors in a way that made Enhanced Filtering for Connectors treat their mail as if it had arrived from a legitimate upstream system. The mail then left through Microsoft's own outbound infrastructure with a From address on a domain the attacker does not own, and under certain connector setups it passed SPF and DMARC at the receiving organisation. Microsoft says it has deployed a containment rule worldwide in Defender for Office 365 so that mail matching the pattern now fails authentication at the receiving system, that it has taken action against the attacker tenants it identified, and that it found no evidence of unauthorised access to customer tenants, mailboxes or data. The technique was reported by Shaked Biner and Yuval Barkan of Guardio through coordinated disclosure, and customers do not need to change anything to get the protection.</p>
+                    <p>The part that matters for incident response is that the spoofed mail does not appear in the impersonated organisation's own Microsoft 365 sending logs, because it was never sent from that tenant, so a message trace on your side finds nothing. Microsoft also says customers should not switch Enhanced Filtering off in response, since it is what keeps third-party gateways, archiving services and on-premises mail flowing correctly. The defence stays where it always was, with the domain owner: sign every outbound message with DKIM for each domain and subdomain including mail sent from on-premises servers or other providers, publish a DMARC record per domain, and once legitimate senders pass, move the policy to quarantine or reject and read the aggregate reports for senders you do not recognise.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> the phishing that gets through is the phishing that passed authentication, and this was a way to make forged mail look legitimate to the receiving side. Check that your own DMARC policy is not sitting at p=none, that DKIM is actually signing all of your sending sources including any application or mailing service you use, and look at your aggregate reports for domains and services sending as you that you do not recognise.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Microsoft MSRC</a>
+                        <a href="https://www.thefivenines.com/security/microsoft-mitigates-exchange-online-email-spoofing-technique" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Five Nines</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">Is your business exposed to this?</h5>
+                        <p class="text-white mb-3" style="opacity:.85">Run the IT readiness assessment, about 4 minutes, and get a score out of 100 with the fixes that matter for a company your size. Or ask MKsync for a quote today.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">Test your IT readiness</a>
+                            <a href="https://wa.me/201037773039?text=Hello%20MKsync%2C%20I%27d%20like%20an%20IT%20support%20quote%20for%20my%20company." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">Request a quote</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/service/microsoft-365" class="text-primary fw-bold">Related: Microsoft 365 services <i class="fas fa-arrow-right ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="iis-cve-2026-105519">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <span class="news-tag news-tag-cyber">Cybersecurity</span>
                         <small class="news-date">December 10, 2026</small>
