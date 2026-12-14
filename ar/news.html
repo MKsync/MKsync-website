@@ -300,9 +300,34 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 13 ديسمبر 2026.</p>
+                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 14 ديسمبر 2026.</p>
 
-                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="egypt-quantum-strategy-2027-2030">
+                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-ransomware-2026">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">أمن سيبراني</span>
+                        <small class="news-date">13 ديسمبر 2026</small>
+                    </div>
+                    <h2>NemesIIS بقى بينتهي بفدية، وسيرفرات اتحدّثت بس ما اتعملهاش ريستارت اتضربت برضه</h2>
+                    <p>سوفوس بتقول إن خدمة الـMDR بتاعتها تعاملت مع حادثتين فدية منفصلتين بدأت من NemesIIS، ثغرة ASP.NET اللي نزلت في تحديثات مايكروسوفت الشهر ده، والاتنين استخدموا مشفّرات وloaders وبنية تحتية مختلفة، يعني أكتر من عملية واحدة بتستخدم الثغرة كباب دخول. بين 8 و13 ديسمبر، سوفوس حققت في نشاط NemesIIS على أكتر من 1600 سيرفر IIS عند أكتر من 1200 عميل، وعدد الحالات عندها طلع من أقل من عشر في اليوم لأكتر من 600 يوم 10 ديسمبر. أغلب النشاط ده بيوقف عند الاستطلاع أو التعدين أو سرقة مفاتيح ASP.NET، لكن حالتين كمّلوا: واحدة شفّرت سيرفر بعد حوالي 22 ساعة من أول محاولة استغلال بمشفّر Weaxor وعطّلت وكلاء الباك أب عن طريق Image File Execution Options، والتانية شغّلت مشفّر .NET في الذاكرة عن طريق MSBuild.exe الموقّع من مايكروسوفت، وقفت خدمات SQL Server وMySQL وشفّرت ملفات قواعد البيانات والباك أب الأول. وكمان Cynet قالت إنها لقطت فدية Mallox بتوصل عن طريق نفس الثغرة.</p>
+                    <p>التفصيل اللي يستاهل قراءة تانية هو سبب وصول المهاجمين للسيرفرات. في الحادثة الأولى، ولا سيرفر من 12 سيرفر IIS عند الشركة كان الإصلاح شغال عليه فعلًا: تلاتة على Windows Server 2012 R2 اللي مش بياخد إصلاح أصلًا، وسبعة عندهم تحديث ديسمبر بس ما اتعملهمش ريستارت، واتنين ما نزّلوش التحديث. وتسعة من الـ12 كانوا متاحين من الإنترنت. والسيرفرات اللي اتعملها ريستارت الاستغلال وقف عليها. والحادثة التانية كانت على Windows Server 2019، نظام مدعوم، بس بـSystem.Web.dll قديم. ونصيحة سوفوس هي الليستة اللي تهم: حدّث كل سيرفر IIS سواء طلع عليه تنبيه أو لأ، واتأكد من الريستارت ومن إن كل حزم .NET بتاعة ديسمبر متثبتة، وبعدها دوّر مفاتيح ASP.NET وبيانات دخول الـapplication pool والخدمات والأسرار اللي في web.config، وخلّي نسخة باك أب أوفلاين أو immutable، واتعامل مع أي إصابة تعدين بس على إنها مقدمة محتملة لفدية مش مشكلة صغيرة.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> سيرفر الويب اللي شايل فورم أو إنترانت أو تطبيق قديم هو نفسه الجهاز اللي ممكن يشيل مشاركات الملفات وبيانات دخول قاعدة البيانات، واللي بيحصل هنا بيورّي إن القفلة من «حد دخل» لـ«ملفات مشفّرة وباك أب متعطّل» ممكن تكون يوم واحد. حدّث، واعمل ريستارت، ودوّر المفاتيح، وخلّي نسخة باك أب واحدة على الأقل مش قابلة للوصول من السيرفر ده خالص.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Sophos</a>
+                        <a href="https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Cynet</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">شركتك معرّضة للحاجة دي؟</h5>
+                        <p class="text-white mb-3" style="opacity:.85">اعمل تقييم جاهزية الـIT، حوالي 4 دقايق، وخد درجة من 100 مع أهم الحاجات اللي محتاجة تتصلح لشركة بحجم شركتك. أو اطلب عرض سعر من MKsync النهاردة.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/ar/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">اختبر جاهزية IT</a>
+                            <a href="https://wa.me/201037773039?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20MKsync%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AF%D8%B9%D9%85%20%D9%81%D9%86%D9%8A%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">اطلب عرض سعر</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/ar/service/cybersecurity" class="text-primary fw-bold">خدمات ذات صلة: حلول الأمن السيبراني لشركتك <i class="fas fa-arrow-left ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="egypt-quantum-strategy-2027-2030">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <span class="news-tag news-tag-cyber">أمن سيبراني</span>
                         <small class="news-date">11 ديسمبر 2026</small>

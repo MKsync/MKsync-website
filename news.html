@@ -298,9 +298,34 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 13, 2026.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 14, 2026.</p>
 
-                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="egypt-quantum-strategy-2027-2030">
+                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-ransomware-2026">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                        <small class="news-date">December 13, 2026</small>
+                    </div>
+                    <h2>NemesIIS is now ending in ransomware, and servers patched but not restarted were still hit</h2>
+                    <p>Sophos says its managed detection service handled two separate ransomware incidents that started with NemesIIS, the ASP.NET flaw from this month's Microsoft updates, and that the two used different encryptors, loaders and infrastructure, so more than one operation is already using the flaw as a way in. Between 8 and 13 December, Sophos investigated NemesIIS activity on more than 1,600 IIS servers at more than 1,200 customers, and its case volume went from fewer than ten a day to more than 600 on 10 December. Most of that activity stops at reconnaissance, cryptomining or stealing ASP.NET machine keys, but two cases went further: one encrypted a server about 22 hours after the first exploit request, using the Weaxor encryptor, disabling backup agents through Image File Execution Options on the way in, and the other ran a .NET encryptor in memory through a signed MSBuild.exe, stopping SQL Server and MySQL and encrypting database files and backups first. Cynet also reported catching Mallox ransomware delivered through the same flaw.</p>
+                    <p>The detail worth reading twice is why the servers were reachable. In the first incident none of the organisation's 12 IIS servers had the fix actually in effect: three ran Windows Server 2012 R2, which gets no fix at all, seven had the December update installed but had not restarted, and two had not installed it. Nine of the 12 were reachable from the internet. Where servers restarted, the exploitation stopped. The second incident ran Windows Server 2019, a supported system, with an older System.Web.dll. Sophos's advice is the checklist that matters: patch every IIS server whether or not it has raised an alert, confirm the restart and that every December .NET package is installed, then rotate ASP.NET machine keys, application-pool and service credentials and secrets in web.config, keep backups offline or immutable, and treat a miner-only hit as a possible ransomware precursor rather than a small problem.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> the web server that hosts a form, an intranet or an old application is the same machine that can hold your file shares and database credentials, and this shows the jump from "someone got a shell" to "files encrypted and backups disabled" can be a single day. Patch, reboot, rotate the keys, and make sure one backup copy cannot be reached from that server at all.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Sophos</a>
+                        <a href="https://www.cynet.com/blog/nemesiis-turns-to-ransomware-cynet-catches-mallox-in-the-wild/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Cynet</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">Is your business exposed to this?</h5>
+                        <p class="text-white mb-3" style="opacity:.85">Run the IT readiness assessment, about 4 minutes, and get a score out of 100 with the fixes that matter for a company your size. Or ask MKsync for a quote today.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">Test your IT readiness</a>
+                            <a href="https://wa.me/201037773039?text=Hello%20MKsync%2C%20I%27d%20like%20an%20IT%20support%20quote%20for%20my%20company." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">Request a quote</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/service/cybersecurity" class="text-primary fw-bold">Related: cybersecurity services for your business <i class="fas fa-arrow-right ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="egypt-quantum-strategy-2027-2030">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <span class="news-tag news-tag-cyber">Cybersecurity</span>
                         <small class="news-date">December 11, 2026</small>
