@@ -302,7 +302,33 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
             <div class="container" style="max-width: 900px;">
                 <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 14 ديسمبر 2026.</p>
 
-                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-ransomware-2026">
+                                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="azure-storage-outage-2026-12-14">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cloud">سحابة</span>
+                        <small class="news-date">14 ديسمبر 2026</small>
+                    </div>
+                    <h2>عطل في Azure Storage وقّف أجهزة افتراضية وقواعد بيانات في مناطق متعددة أكتر من 11 ساعة</h2>
+                    <p>سجل حالة Azure من مايكروسوفت بيقول إنه من حوالي 17:20 UTC يوم 13 ديسمبر لحد 04:30 UTC يوم 14 ديسمبر 2026، جزء من البنية التحتية لـAzure Storage وقع في مناطق متعددة. عمليات التخزين فشلت، والزمن زاد، والخدمات اللي مبنية على التخزين ده وقعت معاه: الأجهزة الافتراضية وAzure SQL Database وCosmos DB وKey Vault. من أول تأثير لحد الاحتواء الحادثة استمرت أكتر من 11 ساعة.</p>
+                    <p>السبب مكانش هجوم. مايكروسوفت رجّعت الأعطال للـHost Agent (RDAgent)، المكوّن اللي بيدير السيرفرات اللي شغالة Azure Storage، لأنه كان بيقفل أو مش بيقدر يشتغل فالسيرفرات بقت مش قادرة تخدم طلبات التخزين. الشركة لقت مؤشرات على تلف في الذاكرة (memory corruption) جوه الـagent، ووقفت النشاط اللي كان بيشغّل الأعطال، ووقفت النشر وهي شغالة على الموضوع. وبتقول إن مفيش دليل على حادث أمني، والتغيير المحدد اللي ورا تلف الذاكرة لسه تحت التحقيق. الاستعادة كانت متقطعة: الساعة 00:28 UTC كان اترجع حوالي 97.8% من عقد التخزين المتأثرة بالاستعادة الأوتوماتيكية، والإجراء المجرَّب وصل لباقي البنية التحتية الساعة 04:30 UTC. العملاء اللي على تخزين geo-redundant كان ممكن يطلبوا failover لمنطقة زوجية، بس مايكروسوفت حذّرت إن كذا منطقة زوجية كانت متأثرة كمان، وإن الـfailover غير المخطط ممكن يضيّع بيانات لأن النسخ بين المناطق مش متزامن.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> السحابة مش نسخة احتياطية. طبقة واحدة جوه منصة مزوّد واحد وقّعت أجهزة وقواعد بيانات في مناطق كتير لمعظم يوم شغل، والشركات اللي فضلت شغالة هي اللي بياناتها مش كلها في مكان واحد، واللي عارفة نسختها التانية في أنهي منطقة، واللي تنبيهاتها بتوصل لحد بجد. الليستة العملية قصيرة: سيب نسخة باك أب واحدة على الأقل بره منصة المزوّد أو عند مزوّد تاني، واختبر إنك تقدر ترجعها، وفعّل تنبيهات صحة الخدمة على موبايل حد مش على إيميل محدش بيقراه، واكتب أنهي أنظمة تقدر تشتغل يوم من غير السحابة.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://azure.status.microsoft/en-us/status/history/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Microsoft Azure status history</a>
+                        <a href="https://www.itpro.com/workplace-technology/microsoft/microsoft-outage-what-we-know-so-far-as-agent-memory-corruption-sparks-lengthy-azure-storage-disruption" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>IT Pro</a>
+                        <a href="https://petri.com/microsoft-azure-storage-outage-vms-databases/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Petri</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">شركتك تقدر تشتغل يوم من غير السحابة؟</h5>
+                        <p class="text-white mb-3" style="opacity:.85">اعمل تقييم جاهزية الـIT، حوالي 4 دقايق، وخد درجة من 100 مع أهم الحاجات اللي محتاجة تتصلح لشركة بحجم شركتك. أو اطلب عرض سعر من MKsync للباك أب والاستعادة النهاردة.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/ar/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">اختبر جاهزية IT</a>
+                            <a href="https://wa.me/201037773039?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20MKsync%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%84%D8%A8%D8%A7%D9%83%20%D8%A3%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D8%A7%D8%AF%D8%A9." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">اطلب عرض سعر</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/ar/service/network-infrastructure" class="text-primary fw-bold">خدمات ذات صلة: سيرفرات وتخزين وباك أب مش في مكان واحد <i class="fas fa-arrow-left ms-1"></i></a></p>
+                    </div>
+                </article>
+
+<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-ransomware-2026">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <span class="news-tag news-tag-cyber">أمن سيبراني</span>
                         <small class="news-date">13 ديسمبر 2026</small>
