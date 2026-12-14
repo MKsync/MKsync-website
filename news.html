@@ -300,7 +300,33 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
             <div class="container" style="max-width: 900px;">
                 <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 14, 2026.</p>
 
-                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-ransomware-2026">
+                                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="azure-storage-outage-2026-12-14">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cloud">Cloud</span>
+                        <small class="news-date">December 14, 2026</small>
+                    </div>
+                    <h2>An Azure Storage failure took down VMs and databases across regions for more than 11 hours</h2>
+                    <p>Microsoft's Azure status history says that from about 17:20 UTC on 13 December to 04:30 UTC on 14 December 2026, a subset of Azure Storage infrastructure failed across multiple regions. Storage operations failed, latency rose, and the services built on that storage went with it, including virtual machines, virtual machine scale sets, Azure SQL Database, Cosmos DB and Key Vault. From first impact to mitigation the incident ran more than 11 hours.</p>
+                    <p>The cause was not an attack. Microsoft traced the failures to the Host Agent (RDAgent), the component that manages the servers behind Azure Storage, which was terminating or failing to start and leaving servers unable to serve storage requests. The company found indications of memory corruption inside that agent, stopped the activity that triggered the failures, and paused deployments while it worked. It says it found no evidence of a cybersecurity event, and the specific change behind the memory corruption is still under investigation. Recovery was uneven: at 00:28 UTC about 97.8% of affected storage nodes had been restored by automated recovery, and the validated procedure reached the remaining infrastructure at 04:30 UTC. Customers on geo-redundant storage could request a customer-managed failover to a paired region, but Microsoft warned that several paired regions were affected too and that an unplanned failover can lose data, because replication between regions is not synchronous.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> the cloud is not a backup. One layer inside a single provider's platform took out virtual machines and databases in many regions for most of a working day, and the companies that kept working were the ones whose data did not all sit in one place, who knew which region their second copy was in, and whose alerts reached a person. The practical list is short: keep at least one backup copy outside your provider's platform or with a second provider, test that you can restore it, turn on service-health alerts that land on a phone instead of an inbox nobody reads, and write down which systems can run for a day without the cloud.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://azure.status.microsoft/en-us/status/history/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Microsoft Azure status history</a>
+                        <a href="https://www.itpro.com/workplace-technology/microsoft/microsoft-outage-what-we-know-so-far-as-agent-memory-corruption-sparks-lengthy-azure-storage-disruption" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>IT Pro</a>
+                        <a href="https://petri.com/microsoft-azure-storage-outage-vms-databases/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Petri</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">Would your company survive a day without the cloud?</h5>
+                        <p class="text-white mb-3" style="opacity:.85">Run the IT readiness assessment, about 4 minutes, and get a score out of 100 with the fixes that matter for a company your size. Or ask MKsync for a quote on backup and recovery today.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">Test your IT readiness</a>
+                            <a href="https://wa.me/201037773039?text=Hello%20MKsync%2C%20I%27d%20like%20a%20quote%20for%20backup%20and%20recovery." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">Request a quote</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/service/network-infrastructure" class="text-primary fw-bold">Related: servers, storage and backup that do not sit in one place <i class="fas fa-arrow-right ms-1"></i></a></p>
+                    </div>
+                </article>
+
+<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-ransomware-2026">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <span class="news-tag news-tag-cyber">Cybersecurity</span>
                         <small class="news-date">December 13, 2026</small>
