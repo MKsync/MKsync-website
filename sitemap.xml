@@ -53,4 +53,10 @@
   <url><loc>https://www.mksync-eg.com/ar/partner/sophos</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.mksync-eg.com/partner/kaspersky</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.mksync-eg.com/ar/partner/kaspersky</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/service/it-support-new-cairo</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/ar/service/it-support-new-cairo</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/service/it-support-sheikh-zayed</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/ar/service/it-support-sheikh-zayed</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/service/it-support-giza</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/ar/service/it-support-giza</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
