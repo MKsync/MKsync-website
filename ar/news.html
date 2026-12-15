@@ -301,6 +301,8 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
                 <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 15 ديسمبر 2026.</p>
+                <p class="text-center mb-4"><a href="/ar/blog/it-support-contract" class="text-primary fw-bold">دليل جديد: إيه اللي لازم يكون في عقد دعم IT وإيه اللي الشركات بتنساه <i class="fas fa-arrow-left ms-1"></i></a></p>
+                
 
                                                                                                                 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="m365-front-door-outage-2026-12-15">
                     <div class="d-flex align-items-center justify-content-between gap-2">
@@ -327,31 +329,6 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
                     </div>
                 </article>
 
-<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="mitel-micollab-exploited-2026">
-                    <div class="d-flex align-items-center justify-content-between gap-2">
-                        <span class="news-tag news-tag-cyber">أمن سيبراني</span>
-                        <small class="news-date">14 ديسمبر 2026</small>
-                    </div>
-                    <h2>Mitel بتقول إن MiCollab بيتستغل فعلًا ومفيش تحديث لسه، بس سكريبت تحصين</h2>
-                    <p>Mitel بلّغت عملاءها إن ثغرات في MiCollab وMiVoice Business Solution Virtual Instance بتتستغل فعلًا، وإن مفيش تحديث أمني ليها لحد الآن. التحذير MISA-2026-0015 صدر أول مرة 2 ديسمبر واتعدّل 10 ديسمبر، وحاطط درجة خطورة إجمالية حرجة، وبيقول إن الإصلاحات تحت التطوير، من غير ما يوصف الثغرات أو يقول الاستغلال بدأ إمتى أو تأثيره إيه. المتأثر MiCollab 10.3 (10.3.0.18) وأقدم، وMiVB SVI R2.1.0.9 وأقدم. ولحد ما التحديثات تنزل، الحل الوحيد سكريبت تحصين وإرشادات إعداد من قاعدة معارف Mitel، وMitel نفسها بتحذّر إنه بيأثر على الخدمة، يعني الموضوع مقايضة بين التعرض للتأثير وبين تعطيل الخدمات دي. ونسخة معدّلة من السكريبت نزلت 10 ديسمبر.</p>
-                    <p>البحث اللي نزل مع التحذير بيوضح إن الموضوع مش مشكلة جهاز صغير. Lupovis بتقول إن فريق تاني، غير اللي ضرب في نوفمبر واللي حط خمس ثغرات MiCollab على قائمة CISA، بيوصل لتنفيذ كود عن طريق مسار رفع الملفات في وحدة الصوت والفيديو والمؤتمرات، وبيقرا الأسرار المخزنة على السيرفر، وبعدها بيجرب أكواد دخول مستخدمي MiCollab على Active Directory، وبعده toolkit جاهز للاستيلاء على الدومين وسرقة الباك أب: أدوات استغلال من نوع Zerologon وPetitPotam وDFSCoerce، وPwnKit للـroot، ونفق Chisel، وتلات أدوات لقراءة ملفات Veeam. وكمان شافت محاولات رفع web shells على HTTP عادي يوم 13 ديسمبر، يعني قفل بورت 443 لوحده مش كفاية. والفحوصات اللي تستاهل تشغيلها: ملفات .php أو .sh أو .log أو .out جديدة تحت /home/e-smith/awc/slides، وعملية Chisel، وعلى الدومين كنترولر طلبات Kerberos من غير pre-authentication ودفعات LDAP binds جاية من عنوان سيرفر MiCollab.</p>
-                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> سيرفر تليفونات واجتماعات من غير تحديث وبيوصل لـActive Directory معناه طريق للدومين، وأكواد الدخول اللي الناس بتستخدمها على النظام هي الكوبري. لو بتستخدم MiCollab، خلّي وحدة المؤتمرات مش متاحة من الإنترنت على 80 و443 الاتنين، وطبّق سكريبت التحصين وتحديثات نوفمبر للخمس ثغرات، ولو كان متاح على الإنترنت في أي وقت من أول نوفمبر اعتبره مخترق: غيّر كلمات سر الدومين في الحالات اللي ممكن يكون الكود بيتطابق فيها، وغيّر حساب الدليل اللي MiCollab بيستخدمه، وخلّي السيرفر ده بعيد عن نظام الباك أب بتاعك.</div>
-                    <div class="news-sources">
-                        <small class="text-secondary d-block mb-2">المصادر:</small>
-                        <a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>The Hacker News</a>
-                        <a href="https://protect.computer/news/2026-12-14-mitel-micollab-unpatched-exploited/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Protect.Computer</a>
-                    </div>
-                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
-                        <h5 class="text-white mb-2">شركتك معرّضة للحاجة دي؟</h5>
-                        <p class="text-white mb-3" style="opacity:.85">اعمل تقييم جاهزية الـIT، حوالي 4 دقايق، وخد درجة من 100 مع أهم الحاجات اللي محتاجة تتصلح لشركة بحجم شركتك. أو اطلب عرض سعر من MKsync النهاردة.</p>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a href="/ar/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">اختبر جاهزية IT</a>
-                            <a href="https://wa.me/201037773039?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20MKsync%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AF%D8%B9%D9%85%20%D9%81%D9%86%D9%8A%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">اطلب عرض سعر</a>
-                        </div>
-                        <p class="mb-0 mt-3 small"><a href="/ar/service/cybersecurity" class="text-primary fw-bold">خدمات ذات صلة: حلول الأمن السيبراني لشركتك <i class="fas fa-arrow-left ms-1"></i></a></p>
-                    </div>
-                </article>
-
 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="azure-storage-outage-2026-12-14">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <span class="news-tag news-tag-cloud">سحابة</span>
@@ -375,6 +352,31 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
                             <a href="https://wa.me/201037773039?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20MKsync%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%84%D8%A8%D8%A7%D9%83%20%D8%A3%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D8%A7%D8%AF%D8%A9." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">اطلب عرض سعر</a>
                         </div>
                         <p class="mb-0 mt-3 small"><a href="/ar/service/network-infrastructure" class="text-primary fw-bold">خدمات ذات صلة: سيرفرات وتخزين وباك أب مش في مكان واحد <i class="fas fa-arrow-left ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="mitel-micollab-exploited-2026">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">أمن سيبراني</span>
+                        <small class="news-date">14 ديسمبر 2026</small>
+                    </div>
+                    <h2>Mitel بتقول إن MiCollab بيتستغل فعلًا ومفيش تحديث لسه، بس سكريبت تحصين</h2>
+                    <p>Mitel بلّغت عملاءها إن ثغرات في MiCollab وMiVoice Business Solution Virtual Instance بتتستغل فعلًا، وإن مفيش تحديث أمني ليها لحد الآن. التحذير MISA-2026-0015 صدر أول مرة 2 ديسمبر واتعدّل 10 ديسمبر، وحاطط درجة خطورة إجمالية حرجة، وبيقول إن الإصلاحات تحت التطوير، من غير ما يوصف الثغرات أو يقول الاستغلال بدأ إمتى أو تأثيره إيه. المتأثر MiCollab 10.3 (10.3.0.18) وأقدم، وMiVB SVI R2.1.0.9 وأقدم. ولحد ما التحديثات تنزل، الحل الوحيد سكريبت تحصين وإرشادات إعداد من قاعدة معارف Mitel، وMitel نفسها بتحذّر إنه بيأثر على الخدمة، يعني الموضوع مقايضة بين التعرض للتأثير وبين تعطيل الخدمات دي. ونسخة معدّلة من السكريبت نزلت 10 ديسمبر.</p>
+                    <p>البحث اللي نزل مع التحذير بيوضح إن الموضوع مش مشكلة جهاز صغير. Lupovis بتقول إن فريق تاني، غير اللي ضرب في نوفمبر واللي حط خمس ثغرات MiCollab على قائمة CISA، بيوصل لتنفيذ كود عن طريق مسار رفع الملفات في وحدة الصوت والفيديو والمؤتمرات، وبيقرا الأسرار المخزنة على السيرفر، وبعدها بيجرب أكواد دخول مستخدمي MiCollab على Active Directory، وبعده toolkit جاهز للاستيلاء على الدومين وسرقة الباك أب: أدوات استغلال من نوع Zerologon وPetitPotam وDFSCoerce، وPwnKit للـroot، ونفق Chisel، وتلات أدوات لقراءة ملفات Veeam. وكمان شافت محاولات رفع web shells على HTTP عادي يوم 13 ديسمبر، يعني قفل بورت 443 لوحده مش كفاية. والفحوصات اللي تستاهل تشغيلها: ملفات .php أو .sh أو .log أو .out جديدة تحت /home/e-smith/awc/slides، وعملية Chisel، وعلى الدومين كنترولر طلبات Kerberos من غير pre-authentication ودفعات LDAP binds جاية من عنوان سيرفر MiCollab.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> سيرفر تليفونات واجتماعات من غير تحديث وبيوصل لـActive Directory معناه طريق للدومين، وأكواد الدخول اللي الناس بتستخدمها على النظام هي الكوبري. لو بتستخدم MiCollab، خلّي وحدة المؤتمرات مش متاحة من الإنترنت على 80 و443 الاتنين، وطبّق سكريبت التحصين وتحديثات نوفمبر للخمس ثغرات، ولو كان متاح على الإنترنت في أي وقت من أول نوفمبر اعتبره مخترق: غيّر كلمات سر الدومين في الحالات اللي ممكن يكون الكود بيتطابق فيها، وغيّر حساب الدليل اللي MiCollab بيستخدمه، وخلّي السيرفر ده بعيد عن نظام الباك أب بتاعك.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>The Hacker News</a>
+                        <a href="https://protect.computer/news/2026-12-14-mitel-micollab-unpatched-exploited/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Protect.Computer</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">شركتك معرّضة للحاجة دي؟</h5>
+                        <p class="text-white mb-3" style="opacity:.85">اعمل تقييم جاهزية الـIT، حوالي 4 دقايق، وخد درجة من 100 مع أهم الحاجات اللي محتاجة تتصلح لشركة بحجم شركتك. أو اطلب عرض سعر من MKsync النهاردة.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/ar/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">اختبر جاهزية IT</a>
+                            <a href="https://wa.me/201037773039?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20MKsync%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AF%D8%B9%D9%85%20%D9%81%D9%86%D9%8A%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">اطلب عرض سعر</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/ar/service/cybersecurity" class="text-primary fw-bold">خدمات ذات صلة: حلول الأمن السيبراني لشركتك <i class="fas fa-arrow-left ms-1"></i></a></p>
                     </div>
                 </article>
 
