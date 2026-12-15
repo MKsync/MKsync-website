@@ -298,7 +298,7 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 14, 2026.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 15, 2026.</p>
 
                                                                                                                 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="m365-front-door-outage-2026-12-15">
                     <div class="d-flex align-items-center justify-content-between gap-2">
@@ -351,7 +351,32 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
                     </div>
                 </article>
 
-<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-ransomware-2026">
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="mitel-micollab-exploited-2026">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="news-tag news-tag-cyber">Cybersecurity</span>
+                        <small class="news-date">December 14, 2026</small>
+                    </div>
+                    <h2>Mitel says MiCollab is being exploited and there is still no patch, only a hardening script</h2>
+                    <p>Mitel told customers that flaws in MiCollab and MiVoice Business Solution Virtual Instance are being actively exploited, and that it has no security update for them yet. The advisory, MISA-2026-0015, was first issued on 2 December and revised on 10 December, rates the overall severity as critical and says the fixes are in development, without describing the flaws, saying when exploitation started or what the impact has been. Affected are MiCollab 10.3 (10.3.0.18) and earlier and MiVB SVI R2.1.0.9 and earlier. Until updates ship, the only remedy is a hardening script and configuration guidance from Mitel's knowledge base, which Mitel itself warns is service-impacting, so the trade is between exposure and the disruption of locking the services down. A revised script went out on 10 December.</p>
+                    <p>The research published alongside it explains why this is not a small appliance problem. Lupovis says a second crew, separate from the November intrusions that put five MiCollab flaws on CISA's exploited list, gets code execution through the Audio, Web and Video Conferencing upload path, reads the secrets the server holds, then tries MiCollab users' passcodes against Active Directory, with a toolkit built for domain takeover and backup theft: Zerologon, PetitPotam and DFSCoerce style coercion, PwnKit for root, a Chisel tunnel and three tools for reading Veeam backup files. It also saw web-shell upload attempts over plain HTTP on 13 December, so closing port 443 alone is not enough. The checks worth running are new .php, .sh, .log or .out files under /home/e-smith/awc/slides, a Chisel process, and on the domain controllers Kerberos requests without pre-authentication plus bursts of LDAP binds from the MiCollab address.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> an unpatched phone and conferencing server that reaches Active Directory is a route to the domain, and the passcodes people use on the system are the bridge. If you run MiCollab, make the conferencing component unreachable from the internet on both 80 and 443, apply the hardening script and the November patches for the five flaws, and if it was exposed at any point since early November, treat it as compromised: reset domain passwords where a passcode could match, rotate the directory account MiCollab uses, and keep that server away from your backup system.</div>
+                    <div class="news-sources">
+                        <small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>The Hacker News</a>
+                        <a href="https://protect.computer/news/2026-12-14-mitel-micollab-unpatched-exploited/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Protect.Computer</a>
+                    </div>
+                    <div class="news-cta" style="background:#17181C;border:1px solid rgba(255,212,42,.35);border-radius:14px;padding:22px;margin-top:26px">
+                        <h5 class="text-white mb-2">Is your business exposed to this?</h5>
+                        <p class="text-white mb-3" style="opacity:.85">Run the IT readiness assessment, about 4 minutes, and get a score out of 100 with the fixes that matter for a company your size. Or ask MKsync for a quote today.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="/it-readiness" class="btn btn-primary rounded-pill px-4 py-2">Test your IT readiness</a>
+                            <a href="https://wa.me/201037773039?text=Hello%20MKsync%2C%20I%27d%20like%20an%20IT%20support%20quote%20for%20my%20company." class="btn btn-outline-light rounded-pill px-4 py-2" target="_blank" rel="noopener">Request a quote</a>
+                        </div>
+                        <p class="mb-0 mt-3 small"><a href="/service/cybersecurity" class="text-primary fw-bold">Related: cybersecurity services for your business <i class="fas fa-arrow-right ms-1"></i></a></p>
+                    </div>
+                </article>
+
+                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="nemesiis-ransomware-2026">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <span class="news-tag news-tag-cyber">Cybersecurity</span>
                         <small class="news-date">December 13, 2026</small>
