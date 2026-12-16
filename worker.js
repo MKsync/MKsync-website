@@ -70,6 +70,13 @@ export default {
       if (!/^\d{4}-\d{2}$/.test(month)) month = cairoNow().month;
       return json(await stub.board(month), 200, { "cache-control": "public, max-age=300" });
     }
-    return json({ ok: false }, 404);
+    if (url.pathname.startsWith("/api/")) return json({ ok: false }, 404);
+    // Human visitors get the site's own 404 page, never a raw JSON body.
+    const notFoundPath = url.pathname.startsWith("/ar/") ? "/ar/404.html" : "/404.html";
+    const page = await env.ASSETS.fetch(new URL(notFoundPath, url.origin).toString());
+    return new Response(page.body, {
+      status: 404,
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+    });
   },
 };
