@@ -174,12 +174,20 @@
   var path = window.location.pathname.toLowerCase().replace(/\/+$/, "").replace(/\.html$/, "").replace(/^\/ar(?=\/|$)/, "");
   var source = path === "/service/it-support-10th-of-ramadan" ? "ramadan" :
     path === "/service/it-support-cairo" ? "cairo" : path === "/news" ? "news" : "site";
-  document.querySelectorAll('a[href^="https://wa.me/201037773039"]').forEach(function (a) {
+  function applyWhatsAppSourceLabels() {
+    document.querySelectorAll('a[href^="https://wa.me/201037773039"]').forEach(function (a) {
     var href = new URL(a.href);
     // Keep other recipients and functional hand-offs (readiness results) intact.
     if (href.hostname !== "wa.me" || href.pathname.replace(/\/$/, "") !== "/201037773039" || a.id === "rdx-team") return;
     var label = source === "site" && a.closest("#tech-news") ? "news" : source;
     a.setAttribute("href", urls[label]);
-    a.setAttribute("data-mks-wa-source", label);
-  });
+      a.setAttribute("data-mks-wa-source", label);
+    });
+  }
+  // Some templates declare their floating WhatsApp button after this script.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyWhatsAppSourceLabels, {once: true});
+  } else {
+    applyWhatsAppSourceLabels();
+  }
 })();
