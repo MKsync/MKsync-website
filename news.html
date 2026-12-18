@@ -298,11 +298,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 17, 2026.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 18, 2026.</p>
                 <p class="text-center mb-4"><a href="/blog/it-support-contract" class="text-primary fw-bold">New guide: what belongs in an IT support contract, and what companies leave out <i class="fas fa-arrow-right ms-1"></i></a></p>
                 
 
-                                                                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="azure-storage-follow-up-2026-12-17">
+                                                                                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="iis2bleed-keys-2026-12-18">
+                    <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 18, 2026</small></div>
+                    <h2>Microsoft says the IIS2Bleed flaw is being exploited, and patching does not undo stolen keys</h2>
+                    <p>Microsoft patched CVE-2026-145705 on 8 December: an out-of-bounds read in the Windows HTTP.sys driver, rated 7.5 and Important, that lets an unprivileged attacker read heap memory from a privileged process on an IIS server. On 16 December Microsoft said it has reliable evidence the flaw is being exploited.</p>
+                    <p>What comes out of that memory is the part that matters: ASP.NET machineKey encryption and validation keys, backup files, database connection strings and passwords, from applications such as SharePoint and Outlook on the Web on an on-premises Exchange server. CISA added the flaw to its known-exploited list and told US federal agencies to patch by Saturday. Etherscan said its web servers were breached on 9 December with IIS2Bleed and NemesIIS.</p>
+                    <p>The step most companies will skip: patching does not invalidate keys that were already stolen. Microsoft's Exchange team published a script, Reset-ExchangeAspNetKeys.ps1, to rotate the ASP.NET keys Exchange web applications use. Microsoft says it is written and tested for Exchange Server Subscription Edition RTM and CU1, and that it warns on Exchange 2016 and 2019, which are out of support. Where patching cannot happen at once, the interim advice is to disable HTTP/2 and HTTP/3 in http.sys.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> if a server you rely on runs IIS or on-premises Exchange, whether it sits in your office or at a hosting provider, this is a three-step job and not one: apply the December updates, rotate the ASP.NET keys afterwards, then read the IIS and Exchange logs for requests that should not be there. A server past its support date has no fix path, so the honest answer for those is a migration plan, not another patch.</div>
+                    <div class="news-sources"><small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener">Microsoft Security Update Guide: CVE-2026-145705</a>
+                        <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/" target="_blank" rel="noopener">BleepingComputer</a>
+                    </div>
+                    <p class="mb-0 mt-3"><a href="/service/cybersecurity">Server patching and hardening: our cybersecurity service</a></p>
+                </article>
+<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="azure-storage-follow-up-2026-12-17">
                     <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cloud">Cloud</span><small class="news-date">December 17, 2026</small></div>
                     <h2>Microsoft says an internal security scan triggered the Azure Storage outage</h2>
                     <p>In its preliminary review of the December 13–14 incident, Microsoft said an internal security scan triggered an existing defect in server management software. Some servers went offline as a safeguard, making a subset of stored data temporarily unavailable. Microsoft said the impact had ended and that similar scans will start with a limited rollout.</p>
@@ -1192,4 +1205,4 @@ class="btn-light nav-fill btn btn-square rounded-circle me-2">
 
 </body>
 
-</html>
+    </html>
