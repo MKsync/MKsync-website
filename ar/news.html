@@ -300,11 +300,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 17 ديسمبر 2026.</p>
+                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 18 ديسمبر 2026.</p>
                 <p class="text-center mb-4"><a href="/ar/blog/it-support-contract" class="text-primary fw-bold">دليل جديد: إيه اللي لازم يكون في عقد دعم IT وإيه اللي الشركات بتنساه <i class="fas fa-arrow-left ms-1"></i></a></p>
                 
 
-                                                                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="azure-storage-follow-up-2026-12-17">
+                                                                                                                                                <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="iis2bleed-keys-2026-12-18">
+                    <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن سيبراني</span><small class="news-date">18 ديسمبر 2026</small></div>
+                    <h2>مايكروسوفت: ثغرة IIS2Bleed بتتستغل فعلاً، والباتش لوحده مش بيرجّع المفاتيح المسروقة</h2>
+                    <p>مايكروسوفت أصدرت تحديث لثغرة CVE-2026-145705 يوم 8 ديسمبر: قراءة خارج حدود الذاكرة في درايفر HTTP.sys في ويندوز، بتقييم 7.5 ودرجة «مهم»، وبتسمح لمهاجم من غير صلاحيات يقرا ذاكرة عملية شغالة بصلاحيات عالية على سيرفر IIS. ويوم 16 ديسمبر قالت مايكروسوفت إن عندها دليل موثوق إن الثغرة بتتستغل فعلاً.</p>
+                    <p>اللي بيطلع من الذاكرة دي هو المهم: مفاتيح ASP.NET (machineKey) للتشفير والتحقق، وملفات نسخ احتياطي، وبيانات اتصال قواعد البيانات وكلمات مرورها، من تطبيقات زي SharePoint وOutlook على الويب على سيرفر Exchange محلي. وكالة الأمن السيبراني الأمريكية (CISA) ضافت الثغرة لقائمة الثغرات المستغلة المعروفة وأمرت الجهات الفيدرالية بالتحديث قبل السبت. وEtherscan قالت إن سيرفراتها اتخترقت يوم 9 ديسمبر بثغرتي IIS2Bleed وNemesIIS.</p>
+                    <p>الخطوة اللي أغلب الشركات هتنساها: التحديث مش بيلغي المفاتيح اللي اتسرقت خلاص. فريق Exchange في مايكروسوفت نشر سكربت Reset-ExchangeAspNetKeys.ps1 لتغيير مفاتيح ASP.NET اللي تطبيقات Exchange بتستخدمها. مايكروسوفت بتقول إنه مكتوب ومتجرّب على Exchange Server Subscription Edition RTM وCU1، وبيطلع تحذير على Exchange 2016 و2019 لأنهم خارج الدعم. ولو التحديث مش هيحصل فورًا، النصيحة المؤقتة إنك تقفل HTTP/2 وHTTP/3 في http.sys.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> لو فيه سيرفر بتعتمد عليه شغال IIS أو Exchange محلي، سواء في مكتبك أو عند شركة استضافة، فالموضوع تلات خطوات مش خطوة: ركّب تحديثات ديسمبر، وبعدها غيّر مفاتيح ASP.NET، وبعدها راجع لوجات IIS وExchange على أي طلبات مش المفروض تكون موجودة. والسيرفر اللي خرج من الدعم مفيش له حل غير خطة ترحيل، مش باتش كمان.</div>
+                    <div class="news-sources"><small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener">دليل تحديثات مايكروسوفت: CVE-2026-145705</a>
+                        <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/" target="_blank" rel="noopener">BleepingComputer</a>
+                    </div>
+                    <p class="mb-0 mt-3"><a href="/ar/service/cybersecurity">تأمين وتحديث السيرفرات: خدمة الأمن السيبراني</a></p>
+                </article>
+<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="azure-storage-follow-up-2026-12-17">
                     <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cloud">خدمات سحابية</span><small class="news-date">17 ديسمبر 2026</small></div>
                     <h2>مايكروسوفت توضّح سبب عطل Azure Storage: فحص أمني كشف عيب برمجي</h2>
                     <p>في تقرير أولي بعد حادث 13 و14 ديسمبر، قالت مايكروسوفت إن فحصًا أمنيًا داخليًا فعّل عيبًا برمجيًا موجودًا في مكوّن إدارة الخوادم. بعض الخوادم خرجت من الخدمة كإجراء لحماية بيانات العملاء، وجزء من بيانات التخزين بقى غير متاح مؤقتًا. مايكروسوفت قالت إن أثر الحادث انتهى وإنها هتبدأ الفحوصات المماثلة تدريجيًا، على نطاق محدود الأول.</p>
@@ -1192,4 +1205,4 @@ class="btn-light nav-fill btn btn-square rounded-circle me-2">
 
 </body>
 
-</html>
+    </html>
