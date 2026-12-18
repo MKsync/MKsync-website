@@ -191,3 +191,11 @@
   var links = document.querySelectorAll('a[href*="google.com/maps/search"]');
   for (var i = 0; i < links.length; i++) links[i].href = url;
 })();
+
+// Load the "ask our engineer" block, kept in its own file so it can be updated alone.
+(function () {
+  var s = document.createElement("script");
+  s.src = "/js/ask-engineer.js";
+  s.async = true;
+  document.head.appendChild(s);
+})();
