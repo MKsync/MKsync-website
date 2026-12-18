@@ -1,3 +1,11 @@
+
+// Load the "ask our engineer" block, kept in its own file so it can be updated alone.
+(function () {
+  var s = document.createElement("script");
+  s.src = "/js/ask-engineer.js";
+  s.async = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
 // Lead-source labels for the company's human WhatsApp number; analytics-free.
 (function () {
   var urls = {"site": "https://wa.me/201037773039?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9", "ramadan": "https://wa.me/201037773039?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1+%D8%B9%D9%86+%D8%AF%D8%B9%D9%85+IT+%D9%81%D9%8A+%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1+%D9%85%D9%86+%D8%B1%D9%85%D8%B6%D8%A7%D9%86", "cairo": "https://wa.me/201037773039?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1+%D8%B9%D9%86+%D8%AF%D8%B9%D9%85+IT+%D9%81%D9%8A+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9", "news": "https://wa.me/201037773039?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1+%D9%85%D9%86+%D8%B5%D9%81%D8%AD%D8%A9+%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1"};
@@ -192,12 +200,4 @@
   var url = "https://www.google.com/maps/place/MKsync+Solutions/@29.817601,31.3698449,17z/data=!3m1!4b1!4m6!3m5!1s0x145833001816a3d5:0x7c7fc4cea7f1b3d0!8m2!3d29.817601!4d31.3724198!16s%2Fg%2F11zd0yfpv1?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D";
   var links = document.querySelectorAll('a[href*="google.com/maps/search"]');
   for (var i = 0; i < links.length; i++) links[i].href = url;
-})();
-
-// Load the "ask our engineer" block, kept in its own file so it can be updated alone.
-(function () {
-  var s = document.createElement("script");
-  s.src = "/js/ask-engineer.js";
-  s.async = true;
-  document.head.appendChild(s);
 })();
