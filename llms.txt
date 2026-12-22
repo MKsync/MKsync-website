@@ -1,0 +1,27 @@
+# MKsync Solutions
+
+> MKsync Solutions is an Egyptian IT company based in 15th of May City, Cairo. We provide managed IT support and IT outsourcing, network infrastructure (switching, routing, Wi-Fi, structured cabling), cybersecurity (firewalls, endpoint protection, email security), Microsoft 365 licensing and migration, servers and backup, CCTV and access control, and business email hosting. IT support contracts start from 3,000 EGP per month. Phone: 01037773039. Website: https://www.mksync-eg.com
+
+## Services
+- [IT outsourcing](https://www.mksync-eg.com/service/it-outsourcing): a dedicated MKsync engineer placed inside the client company, supervised by MKsync, so the client gets a working IT department without recruiting or managing staff.
+- [Network infrastructure](https://www.mksync-eg.com/service/network-infrastructure): structured cabling and fiber, network and Wi-Fi design, server rooms and racks, switching and routing.
+- [Microsoft 365](https://www.mksync-eg.com/service/microsoft-365): licensing, migration, email security (SPF, DKIM, DMARC) and renewal.
+- [Cybersecurity](https://www.mksync-eg.com/service/cybersecurity): firewalls (Fortinet, Sophos), endpoint protection, backup, log review and hardening.
+- [CCTV and intercom](https://www.mksync-eg.com/service/cctv-intercom): cameras, access control and intercom installation.
+- [Support packages](https://www.mksync-eg.com/service): IT support contracts from 3,000 EGP per month, priced by the number of devices, servers and on-site visits.
+
+## Company
+- [About MKsync](https://www.mksync-eg.com/about)
+- [Contact](https://www.mksync-eg.com/contact)
+- [Tech news](https://www.mksync-eg.com/news)
+- [IT readiness index](https://www.mksync-eg.com/it-readiness)
+
+## Arabic
+- [الرئيسية](https://www.mksync-eg.com/ar/)
+- [الخدمات](https://www.mksync-eg.com/ar/service)
+- [تعهيد تقنية المعلومات](https://www.mksync-eg.com/ar/service/it-outsourcing)
+- [الشبكات](https://www.mksync-eg.com/ar/service/network-infrastructure)
+- [مايكروسوفت 365](https://www.mksync-eg.com/ar/service/microsoft-365)
+- [الأمن السيبراني](https://www.mksync-eg.com/ar/service/cybersecurity)
+- [الأخبار](https://www.mksync-eg.com/ar/news)
+- [اتصل بنا](https://www.mksync-eg.com/ar/contact)
