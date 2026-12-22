@@ -202,33 +202,53 @@
   for (var i = 0; i < links.length; i++) links[i].href = url;
 })();
 
-// Services dropdown in the header (IT outsourcing first, then networks).
+// Header services dropdown (IT outsourcing first, then networks).
 (function () {
   function init() {
     var links = document.querySelectorAll('a.nav-link[href="/ar/service"], a.nav-item[href="/ar/service"]');
     if (!links.length) return;
-    var css = document.createElement('style');
-    css.textContent = ".mk-dd{position:relative;display:inline-flex;align-items:center}\n.mk-dd>a.nav-link{display:inline-flex;align-items:center;gap:6px}\n.mk-dd .mk-caret{font-size:9px;opacity:.75;margin-left:4px}\n.mk-dd-menu{position:absolute;top:100%;left:0;min-width:260px;background:#0d0d0d;border:1px solid #FFD42A;border-radius:10px;padding:8px 0;display:none;z-index:2000;box-shadow:0 10px 24px rgba(0,0,0,.45)}\n.mk-dd:hover .mk-dd-menu,.mk-dd:focus-within .mk-dd-menu{display:block}\n.mk-dd-menu a{display:block;padding:9px 18px;color:#fff;text-decoration:none;font-size:15px;white-space:nowrap}\n.mk-dd-menu a:hover,.mk-dd-menu a:focus{background:#FFD42A;color:#000}\n.mk-dd-menu a.mk-first{font-weight:700}\n";
-    document.head.appendChild(css);
+    var st = document.createElement('style');
+    st.textContent = "\n.mk-caret{font-size:9px;opacity:.75;margin-left:5px}\n.mk-dd-menu{position:fixed;min-width:262px;max-width:92vw;background:#0d0d0d;border:1px solid #FFD42A;border-radius:10px;padding:8px 0;display:none;z-index:2147483000;box-shadow:0 12px 28px rgba(0,0,0,.5)}\n.mk-dd-menu a{display:block;padding:9px 18px;color:#fff;text-decoration:none;font-size:15px;line-height:1.35;white-space:nowrap}\n.mk-dd-menu a:hover,.mk-dd-menu a:focus{background:#FFD42A;color:#000}\n.mk-dd-menu a.mk-first{font-weight:700}\n";
+    document.head.appendChild(st);
     var items = [["/ar/service/it-outsourcing", "تعهيد وصيانة IT"], ["/ar/service/network-infrastructure", "البنية التحتية للشبكات"], ["/ar/service/microsoft-365", "Microsoft 365"], ["/ar/service/cybersecurity", "الأمن السيبراني"], ["/ar/service/cctv-intercom", "كاميرات وانتركم"], ["/ar/service/public-address", "نداء عام وصوتيات"]];
     for (var i = 0; i < links.length; i++) {
-      var nav = links[i];
-      if (nav.parentNode && String(nav.parentNode.className).indexOf('mk-dd') > -1) continue;
-      var wrap = document.createElement('div');
-      wrap.className = 'mk-dd';
-      nav.parentNode.insertBefore(wrap, nav);
-      wrap.appendChild(nav);
-      nav.insertAdjacentHTML('beforeend', '<span class="mk-caret">\u25BC</span>');
-      var menu = document.createElement('div');
-      menu.className = 'mk-dd-menu';
-      for (var j = 0; j < items.length; j++) {
-        var a = document.createElement('a');
-        a.href = items[j][0];
-        a.textContent = items[j][1];
-        if (j === 0) a.className = 'mk-first';
-        menu.appendChild(a);
-      }
-      wrap.appendChild(menu);
+      (function (nav) {
+        if (nav.getAttribute('data-mk-dd')) return;
+        nav.setAttribute('data-mk-dd', '1');
+        nav.insertAdjacentHTML('beforeend', '<span class="mk-caret">\u25BC</span>');
+        var menu = document.createElement('div');
+        menu.className = 'mk-dd-menu';
+        if (String(nav.getAttribute('href')).indexOf('/ar/') === 0) menu.setAttribute('dir', 'rtl');
+        for (var j = 0; j < items.length; j++) {
+          var a = document.createElement('a');
+          a.href = items[j][0];
+          a.textContent = items[j][1];
+          if (j === 0) a.className = 'mk-first';
+          menu.appendChild(a);
+        }
+        document.body.appendChild(menu);
+        var t = null;
+        function place() {
+          var r = nav.getBoundingClientRect();
+          var w = menu.offsetWidth || 262;
+          var left = Math.min(r.left, window.innerWidth - w - 12);
+          menu.style.left = Math.max(8, Math.round(left)) + 'px';
+          menu.style.top = Math.round(r.bottom + 6) + 'px';
+        }
+        function open() { if (t) { clearTimeout(t); t = null; } place(); menu.style.display = 'block'; }
+        function close() { menu.style.display = 'none'; }
+        function later() { if (t) clearTimeout(t); t = setTimeout(close, 180); }
+        nav.addEventListener('mouseenter', open);
+        nav.addEventListener('mouseleave', later);
+        menu.addEventListener('mouseenter', open);
+        menu.addEventListener('mouseleave', later);
+        nav.addEventListener('focus', open);
+        document.addEventListener('click', function (e) {
+          if (e.target !== nav && !nav.contains(e.target) && !menu.contains(e.target)) close();
+        });
+        window.addEventListener('scroll', close, { passive: true });
+        window.addEventListener('resize', close);
+      })(links[i]);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
