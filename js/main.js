@@ -199,3 +199,35 @@
   var links = document.querySelectorAll('a[href*="google.com/maps/search"]');
   for (var i = 0; i < links.length; i++) links[i].href = url;
 })();
+
+// Services dropdown in the header (order: IT outsourcing first, then networks).
+(function () {
+  function init() {
+    var links = document.querySelectorAll('a.nav-link[href="/service"], a.nav-item[href="/service"]');
+    if (!links.length) return;
+    var css = document.createElement('style');
+    css.textContent = '\n.mk-dd{position:relative;display:inline-flex;align-items:center}\n.mk-dd>a.nav-link{display:inline-flex;align-items:center;gap:6px}\n.mk-dd .mk-caret{font-size:10px;opacity:.7}\n.mk-dd-menu{position:absolute;top:100%;left:0;min-width:250px;background:#0d0d0d;border:1px solid #FFD42A;border-radius:10px;padding:8px 0;display:none;z-index:2000;box-shadow:0 10px 24px rgba(0,0,0,.45)}\n.mk-dd:hover .mk-dd-menu,.mk-dd:focus-within .mk-dd-menu{display:block}\n.mk-dd-menu a{display:block;padding:9px 18px;color:#fff;text-decoration:none;font-size:15px;white-space:nowrap}\n.mk-dd-menu a:hover,.mk-dd-menu a:focus{background:#FFD42A;color:#000}\n.mk-dd-menu a.mk-first{font-weight:600}\n';
+    document.head.appendChild(css);
+    var items = [('/service/it-outsourcing', 'IT Outsourcing'), ('/service/network-infrastructure', 'Network Infrastructure'), ('/service/microsoft-365', 'Microsoft 365'), ('/service/cybersecurity', 'Cybersecurity'), ('/service/cctv-intercom', 'CCTV & Intercom'), ('/service/public-address', 'Public Address')];
+    for (var i = 0; i < links.length; i++) {
+      var nav = links[i];
+      if (nav.parentNode && nav.parentNode.className.indexOf('mk-dd') > -1) continue;
+      var wrap = document.createElement('div');
+      wrap.className = 'mk-dd';
+      nav.parentNode.insertBefore(wrap, nav);
+      wrap.appendChild(nav);
+      nav.insertAdjacentHTML('beforeend', '<span class="mk-caret">\u25BC</span>');
+      var menu = document.createElement('div');
+      menu.className = 'mk-dd-menu';
+      for (var j = 0; j < items.length; j++) {
+        var a = document.createElement('a');
+        a.href = items[j][0];
+        a.textContent = items[j][1];
+        if (j === 0) a.className = 'mk-first';
+        menu.appendChild(a);
+      }
+      wrap.appendChild(menu);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
