@@ -19,7 +19,7 @@
 ## Arabic
 - [الرئيسية](https://www.mksync-eg.com/ar/)
 - [الخدمات](https://www.mksync-eg.com/ar/service)
-- [تعهيد تقنية المعلومات](https://www.mksync-eg.com/ar/service/it-outsourcing)
+- [إدارة IT](https://www.mksync-eg.com/ar/service/it-outsourcing)
 - [الشبكات](https://www.mksync-eg.com/ar/service/network-infrastructure)
 - [مايكروسوفت 365](https://www.mksync-eg.com/ar/service/microsoft-365)
 - [الأمن السيبراني](https://www.mksync-eg.com/ar/service/cybersecurity)
