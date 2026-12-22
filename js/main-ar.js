@@ -210,7 +210,7 @@
     var st = document.createElement('style');
     st.textContent = "\n.mk-caret{font-size:9px;opacity:.75;margin-left:5px}\n.mk-dd-menu{position:fixed;min-width:262px;max-width:92vw;background:#0d0d0d;border:1px solid #FFD42A;border-radius:10px;padding:8px 0;display:none;z-index:2147483000;box-shadow:0 12px 28px rgba(0,0,0,.5)}\n.mk-dd-menu a{display:block;padding:9px 18px;color:#fff;text-decoration:none;font-size:15px;line-height:1.35;white-space:nowrap}\n.mk-dd-menu a:hover,.mk-dd-menu a:focus{background:#FFD42A;color:#000}\n.mk-dd-menu a.mk-first{font-weight:700}\n";
     document.head.appendChild(st);
-    var items = [["/ar/service/it-outsourcing", "تعهيد وصيانة IT"], ["/ar/service/network-infrastructure", "البنية التحتية للشبكات"], ["/ar/service/microsoft-365", "Microsoft 365"], ["/ar/service/cybersecurity", "الأمن السيبراني"], ["/ar/service/cctv-intercom", "كاميرات وانتركم"], ["/ar/service/public-address", "نداء عام وصوتيات"]];
+    var items = [["/ar/service/it-outsourcing", "إدارة IT"], ["/ar/service/network-infrastructure", "البنية التحتية للشبكات"], ["/ar/service/microsoft-365", "Microsoft 365"], ["/ar/service/cybersecurity", "الأمن السيبراني"], ["/ar/service/cctv-intercom", "كاميرات وانتركم"], ["/ar/service/public-address", "نداء عام وصوتيات"]];
     for (var i = 0; i < links.length; i++) {
       (function (nav) {
         if (nav.getAttribute('data-mk-dd')) return;
