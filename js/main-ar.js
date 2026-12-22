@@ -202,18 +202,18 @@
   for (var i = 0; i < links.length; i++) links[i].href = url;
 })();
 
-// Services dropdown in the header (order: IT outsourcing first, then networks).
+// Services dropdown in the header (IT outsourcing first, then networks).
 (function () {
   function init() {
     var links = document.querySelectorAll('a.nav-link[href="/ar/service"], a.nav-item[href="/ar/service"]');
     if (!links.length) return;
     var css = document.createElement('style');
-    css.textContent = '\n.mk-dd{position:relative;display:inline-flex;align-items:center}\n.mk-dd>a.nav-link{display:inline-flex;align-items:center;gap:6px}\n.mk-dd .mk-caret{font-size:10px;opacity:.7}\n.mk-dd-menu{position:absolute;top:100%;left:0;min-width:250px;background:#0d0d0d;border:1px solid #FFD42A;border-radius:10px;padding:8px 0;display:none;z-index:2000;box-shadow:0 10px 24px rgba(0,0,0,.45)}\n.mk-dd:hover .mk-dd-menu,.mk-dd:focus-within .mk-dd-menu{display:block}\n.mk-dd-menu a{display:block;padding:9px 18px;color:#fff;text-decoration:none;font-size:15px;white-space:nowrap}\n.mk-dd-menu a:hover,.mk-dd-menu a:focus{background:#FFD42A;color:#000}\n.mk-dd-menu a.mk-first{font-weight:600}\n';
+    css.textContent = ".mk-dd{position:relative;display:inline-flex;align-items:center}\n.mk-dd>a.nav-link{display:inline-flex;align-items:center;gap:6px}\n.mk-dd .mk-caret{font-size:9px;opacity:.75;margin-left:4px}\n.mk-dd-menu{position:absolute;top:100%;left:0;min-width:260px;background:#0d0d0d;border:1px solid #FFD42A;border-radius:10px;padding:8px 0;display:none;z-index:2000;box-shadow:0 10px 24px rgba(0,0,0,.45)}\n.mk-dd:hover .mk-dd-menu,.mk-dd:focus-within .mk-dd-menu{display:block}\n.mk-dd-menu a{display:block;padding:9px 18px;color:#fff;text-decoration:none;font-size:15px;white-space:nowrap}\n.mk-dd-menu a:hover,.mk-dd-menu a:focus{background:#FFD42A;color:#000}\n.mk-dd-menu a.mk-first{font-weight:700}\n";
     document.head.appendChild(css);
-    var items = [('/ar/service/it-outsourcing', 'تعهيد وصيانة IT'), ('/ar/service/network-infrastructure', 'البنية التحتية للشبكات'), ('/ar/service/microsoft-365', 'Microsoft 365'), ('/ar/service/cybersecurity', 'الأمن السيبراني'), ('/ar/service/cctv-intercom', 'كاميرات وانتركم'), ('/ar/service/public-address', 'نداء عام وصوتيات')];
+    var items = [["/ar/service/it-outsourcing", "تعهيد وصيانة IT"], ["/ar/service/network-infrastructure", "البنية التحتية للشبكات"], ["/ar/service/microsoft-365", "Microsoft 365"], ["/ar/service/cybersecurity", "الأمن السيبراني"], ["/ar/service/cctv-intercom", "كاميرات وانتركم"], ["/ar/service/public-address", "نداء عام وصوتيات"]];
     for (var i = 0; i < links.length; i++) {
       var nav = links[i];
-      if (nav.parentNode && nav.parentNode.className.indexOf('mk-dd') > -1) continue;
+      if (nav.parentNode && String(nav.parentNode.className).indexOf('mk-dd') > -1) continue;
       var wrap = document.createElement('div');
       wrap.className = 'mk-dd';
       nav.parentNode.insertBefore(wrap, nav);
