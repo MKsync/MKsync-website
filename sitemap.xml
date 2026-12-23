@@ -65,4 +65,6 @@
   <url><loc>https://www.mksync-eg.com/ar/service/it-support-giza</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.mksync-eg.com/blog/it-support-contract</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.mksync-eg.com/ar/blog/it-support-contract</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.mksync-eg.com/careers</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mksync-eg.com/ar/careers</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
