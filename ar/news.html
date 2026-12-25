@@ -760,10 +760,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 24 ديسمبر 2026.</p>
+                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 25 ديسمبر 2026.</p>
                 <p class="text-center mb-4"><a href="/ar/blog/it-support-contract" class="text-primary fw-bold">دليل جديد: إيه اللي لازم يكون في عقد دعم IT وإيه اللي الشركات بتنساه <i class="fas fa-arrow-left ms-1"></i></a></p>
                 
 
+<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="smb-nonce-reuse-2026-12-25">
+                    <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">25 ديسمبر 2026</small></div>
+                    <h2>مايكروسوفت لسه مفيش تحديث أمني لثغرة في SMB بتسمح بانتحال توقيع الملفات المشتركة</h2>
+                    <p>مايكروسوفت نشرت تنبيه ADV260003 يوم 23 ديسمبر عن ثغرة عالية الخطورة في SMB 3.1.1 برقم CVE-2026-126983. لما الجلسة بتتفق على توقيع AES-GMAC، البروتوكول بيعيد استخدام الـnonce في session binds، فأي حد يقدر يعترض الترافيك ده يزوّر طلبات SMB موقّعة ويقرا أو يعدّل أو يمسح أي ملف المستخدم المسجّل بيوصله — من غير أي حساب على السيرفر.</p>
+                    <p>الأنظمة اللي مش بتتفاوض على توقيع AES-GMAC مش متأثرة. مايكروسوفت حددت Windows 23H2 أو أحدث، وWindows Server 2022 و2025، وقالت إن التحديثات تحت التنفيذ. فريق Samba اللي بلّغ عن الثغرة أصدر 4.25.3 و4.24.10 و4.23.14 للينكس.</p>
+                    <p>لحد ما التحديث ينزل، مايكروسوفت اقترحت 3 حلول مؤقتة: إجبار تشفير SMB (الأجهزة الأقدم من SMB 3.0 مش هتوصل)، أو شيل AES-GMAC من ترتيب خوارزميات التوقيع (أداء توقيع أقل)، أو إيقاف SMB Multichannel (فقد كبير في الأداء وبيوقف SMB Direct). أي نظام شغّال SMB over RDMA مينفعش معاه غير الحل الأول، وإجباره على AES-CMAC ممكن يعمل شاشة زرقاء 0x27. وكمان مايكروسوفت بتنصح بقصر منفذ TCP 445 على شبكات موثوقة — ده بيقلل التعرض بس مش بيسدّ الثغرة.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> الملفات المشتركة هي مكان بيانات الحسابات والموارد البشرية والمشاريع فعليًا، والهجوم مش محتاج أكتر من إن المهاجم يبقى على الشبكة بين جهازين بيثقوا في بعض. الشبكات المسطحة والواي فاي للضيوف اللي بتوصل لشبكة السيرفرات هي بالظبط المكان ده. قبل ما تختار حل، اعمل حصر: مين بيتفاوض على AES-GMAC، ومين شغال SMB over RDMA — طبّق الحل الأول على أجهزة RDMA، والأول أو التاني على الباقي، وقصر 445 على الفايروول، ونزّل تحديث مايكروسوفت أول ما ينزل وابص على كل حل مؤقت لو لسه محتاجه.</div>
+                    <div class="news-sources"><small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://msrc.microsoft.com/update-guide/en-US/advisory/ADV260003" target="_blank" rel="noopener">Microsoft MSRC ADV260003</a>
+                        <a href="https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/" target="_blank" rel="noopener">BleepingComputer</a>
+                        <a href="https://www.samba.org/samba/security/CVE-2026-126983.html" target="_blank" rel="noopener">Samba security advisory</a>
+                    </div>
+                    <p class="mb-0 mt-3"><a href="/ar/service/cybersecurity">تقسيم الشبكة ومراجعة الفايروول</a></p>
+                </article>
 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="m365-plans-video-2026-12-24">
     <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-mksync">فيديو</span><small class="news-date">24 ديسمبر 2026</small></div>
     <h2>فيديو جديد: كل خطط Microsoft 365 الثمانية، من Exchange Online Kiosk لحد E5، في دقيقتين</h2>
