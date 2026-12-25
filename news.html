@@ -758,10 +758,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 24, 2026.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: December 25, 2026.</p>
                 <p class="text-center mb-4"><a href="/blog/it-support-contract" class="text-primary fw-bold">New guide: what belongs in an IT support contract, and what companies leave out <i class="fas fa-arrow-right ms-1"></i></a></p>
                 
 
+<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="smb-nonce-reuse-2026-12-25">
+                    <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 25, 2026</small></div>
+                    <h2>Microsoft has no patch yet for an SMB signing flaw that lets attackers forge file-share signatures</h2>
+                    <p>Microsoft published advisory ADV260003 on 23 December for CVE-2026-126983, a high-severity flaw in SMB 3.1.1. When a session negotiates AES-GMAC signing, the protocol reuses nonces on session binds. An attacker who can intercept that traffic can forge validly signed SMB requests and responses, then read, modify or delete any file the signed-in user can reach - without an account on the server.</p>
+                    <p>Systems that do not negotiate AES-GMAC signing are not exposed. Microsoft lists Windows 23H2 or later clients, Windows Server 2022 and Windows Server 2025, and says security updates are in progress. The Samba team, which reported the flaw, already shipped 4.25.3, 4.24.10 and 4.23.14 for Linux.</p>
+                    <p>Until a patch arrives, Microsoft gives three interim options: enforce SMB encryption (clients without SMB 3.0 can no longer connect), remove AES-GMAC from the signing algorithm order (lower signing throughput), or disable SMB Multichannel (significant performance loss, and it turns off SMB Direct). For anything running SMB over RDMA only the first option applies, and forcing the AES-CMAC fallback on RDMA systems can trigger a 0x27 blue screen. Microsoft also recommends restricting TCP port 445 to trusted network segments, which lowers exposure but does not close the hole.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> file shares are where finance, HR and project data actually live, and the attack needs nothing more than a position on the network between two machines that trust each other. Flat office networks and guest Wi-Fi that reaches the server VLAN are exactly that position. Before you pick a mitigation, list which servers negotiate AES-GMAC and which use SMB over RDMA, then apply option 1 on the RDMA ones and 1 or 2 elsewhere. Restrict 445 at the firewall as well, and install Microsoft's update when it ships - then revisit whether each mitigation should stay.</div>
+                    <div class="news-sources"><small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://msrc.microsoft.com/update-guide/en-US/advisory/ADV260003" target="_blank" rel="noopener">Microsoft MSRC advisory ADV260003</a>
+                        <a href="https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/" target="_blank" rel="noopener">BleepingComputer</a>
+                        <a href="https://www.samba.org/samba/security/CVE-2026-126983.html" target="_blank" rel="noopener">Samba security advisory</a>
+                    </div>
+                    <p class="mb-0 mt-3"><a href="/service/cybersecurity">Network segmentation and firewall reviews</a></p>
+                </article>
 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="m365-plans-video-2026-12-24">
     <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-mksync">Video</span><small class="news-date">December 24, 2026</small></div>
     <h2>New video: all eight Microsoft 365 plans, from Exchange Online Kiosk to E5, explained in two minutes</h2>
