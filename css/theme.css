@@ -592,3 +592,6 @@ a.services-item{text-decoration:none;color:inherit}
     .navbar #phone-tada .fa-2x { font-size: 1.4em; }
     .navbar .lang-switch { padding: .3rem .6rem !important; font-size: .8rem; }
 }
+
+/* The "Engineering IT. Enabling Business." note keeps its line instead of collapsing. */
+.topbar #note { flex: 0 0 auto; white-space: nowrap; }
