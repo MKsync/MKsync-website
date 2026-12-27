@@ -597,3 +597,9 @@ a.services-item{text-decoration:none;color:inherit}
 .topbar #note { flex: 0 0 auto; white-space: nowrap; }
 .topbar #note small { white-space: nowrap; flex: 0 0 auto; }
 @media (max-width: 1399.98px) { .topbar #note { display: none !important; } }
+
+/* Slightly tighter nav links so the phone box keeps its gap at 1280. */
+@media (min-width: 1200px) {
+    .navbar .navbar-nav .nav-link { padding: .5rem .26rem; }
+    .navbar #phone-tada { margin-right: 1.1rem !important; }
+}
