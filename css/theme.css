@@ -595,3 +595,5 @@ a.services-item{text-decoration:none;color:inherit}
 
 /* The "Engineering IT. Enabling Business." note keeps its line instead of collapsing. */
 .topbar #note { flex: 0 0 auto; white-space: nowrap; }
+.topbar #note small { white-space: nowrap; flex: 0 0 auto; }
+@media (max-width: 1399.98px) { .topbar #note { display: none !important; } }
