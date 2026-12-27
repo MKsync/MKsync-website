@@ -1,0 +1,126 @@
+name: site-news-patch
+on:
+  push:
+    paths:
+      - '.github/workflows/site-news-patch.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply news patch
+        run: |
+          mkdir -p /tmp/pd2
+          cat > /tmp/pd2/insert.py <<'EOPY'
+          import sys, os, re
+
+          ROOT = sys.argv[1]
+
+          EN_ARTICLE = '''<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="snappi-bank-breach-2026-12-26">
+                              <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 26, 2026</small></div>
+                              <h2>A cyberattack on a Greek digital bank may have exposed the data of 20,737 customers</h2>
+                              <p>Snappi, a Greek digital bank, said it was hit by a cyberattack on Christmas Eve and that the personal data of 20,737 customers may have been exposed. The bank's notice, published on 25 December, says the data varies from customer to customer and may include full name, tax registration number, contact details, address and date of birth, along with account, transaction, loan and card details. In a small number of cases it also includes an ID or passport number, and in some cases information about third parties who transferred money to or from Snappi customers.</p>
+                              <p>Snappi says user names, passwords, PINs, card security codes and full card numbers in readable form were not affected, that its services stayed up, and that it has found no evidence customer funds were touched. It says it informed the regulator and the affected customers and is working with outside security experts. It has not published the cause of the incident.</p>
+                              <p><strong>Why it matters for a company like yours:</strong> the valuable part of this leak is the identity data - tax number, address, date of birth, ID or passport - not the card. That combination is what makes a convincing call to a finance team. Someone who knows a company's tax registration number, a supplier's invoice reference and a customer's name can sound like they belong there. And the third parties whose transfer details were caught up are customers of a bank, not its own staff, which is the same shape as your own vendor and customer list.</p>
+                              <p>Worth doing this week, while it is not your incident: write down the order of operations for the day a supplier or a bank tells you your data was in their breach. Which accounts get a password change and a fresh MFA enrolment first, who calls the bank or the supplier to confirm what actually left, and how customers hear it from you before they hear it from someone pretending to be you. Keep one rule that survives pressure: any change of bank details is confirmed by a phone call to a number you already had, never by the details in the message asking for the change.</p>
+                              <p class="news-sources"><strong>Sources:</strong> <a href="https://www.ekathimerini.com/economy/1325577/snappi-targeted-in-cyberattack-data-of-20737-customers-may-be-affected/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>eKathimerini</a> <a href="https://www.aa.com.tr/en/europe/cyberattack-on-greek-digital-bank-snappi-may-affect-over-20-700-customers/4171722" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Anadolu Agency</a></p>
+                          </article>
+
+          '''
+
+          AR_ARTICLE = '''<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="snappi-bank-breach-2026-12-26">
+                              <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">26 ديسمبر 2026</small></div>
+                              <h2>هجوم إلكتروني على بنك رقمي يوناني، وبيانات 20,737 عميل ممكن تكون اتكشفت</h2>
+                              <p>بنك <span dir="ltr">Snappi</span> الرقمي في اليونان قال إنه اتعرض لهجوم إلكتروني ليلة الكريسماس، وإن بيانات 20,737 عميل شخصية ممكن تكون اتكشفت. البيان اللي نشره البنك يوم 25 ديسمبر بيقول إن اللي اتأثر بيختلف من عميل للتاني، وممكن يكون فيه الاسم الكامل والرقم الضريبي وبيانات الاتصال والعنوان وتاريخ الميلاد، وكمان بيانات الحسابات والمعاملات والقروض والكروت. في حالات قليلة فيه كمان رقم بطاقة تحقيق شخصية أو جواز سفر، وفي حالات تانية بيانات أطراف تالتة حوّلوا فلوس لعملاء البنك أو منهم.</p>
+                              <p>البنك بيقول إن أسماء المستخدمين وكلمات السر والـ<span dir="ltr">PIN</span> وأكواد أمان الكروت وأرقام الكروت الكاملة في صورة مقروءة مكانتش من ضمن اللي اتأثر، وإن الخدمة فضلت شغالة ومفيش دليل إن فلوس العملاء اتلمست. وأكد إنه بلّغ الجهة الرقابية والعملاء المتأثرين وبيشتغل مع خبراء أمن مستقلين. سبب الهجوم لسه ما اتنشرش.</p>
+                              <p><strong>ليه ده يهم شركة زيك:</strong> الجزء الخطير في التسريب ده هو بيانات الهوية — الرقم الضريبي والعنوان وتاريخ الميلاد ورقم البطاقة أو الجواز — مش الكارت نفسه. الخلطة دي هي اللي بتخلي أي مكالمة لفريق الحسابات عندك مقنعة: حد عارف الرقم الضريبي للشركة ورقم فاتورة مورد واسم عميل هيبان إنه واحد منهم. وأطراف تالتة بيانات تحويلاتهم اتكشفت دي عملاء بنك، مش موظفينه، ونفس الشكل ده موجود في لستة الموردين والعملاء بتاعتك.</p>
+                              <p>اللي يستاهل تعمله الأسبوع ده، وانت لسه بره الحكاية: اكتب بالترتيب هتعمل إيه اليوم اللي مورد أو بنك يقولك بياناتك كانت في التسريب بتاعهم. أنهي حسابات تتغير كلمات سرها ويتعمل لها تسجيل جديد للتحقق بخطوتين الأول، ومين اللي يتصل بالبنك أو المورد يتأكد إيه اللي خرج فعلاً، وإزاي عملاءك يسمعوا منك قبل ما يسمعوا من حد بينتحل اسمك. وسيب قاعدة واحدة متتغيّرش تحت أي ضغط: أي تغيير في بيانات حساب بنكي يتأكد بمكالمة على رقم انت عارفه من قبل، مش بالأرقام اللي في الرسالة اللي طالبة التغيير.</p>
+                              <p class="news-sources"><strong>المصادر:</strong> <a href="https://www.ekathimerini.com/economy/1325577/snappi-targeted-in-cyberattack-data-of-20737-customers-may-be-affected/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>eKathimerini</a> <a href="https://www.aa.com.tr/en/europe/cyberattack-on-greek-digital-bank-snappi-may-affect-over-20-700-customers/4171722" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Anadolu Agency</a></p>
+                          </article>
+
+          '''
+
+          EN_TICKER_NEW = '<span class="ticker-item active"><a class="ticker-link" href="/news#snappi-bank-breach-2026-12-26">A Greek digital bank was hit on Christmas Eve and the data of 20,737 customers may be exposed</a></span>'
+          EN_TICKER_OLD = '<span class="ticker-item active"><a class="ticker-link" href="/news#csg-payment-outage-2026-12-26">'
+          EN_TICKER_OLD_NEW = '<span class="ticker-item"><a class="ticker-link" href="/news#csg-payment-outage-2026-12-26">'
+
+          AR_TICKER_NEW = '<span class="ticker-item active"><a class="ticker-link" href="/ar/news#snappi-bank-breach-2026-12-26">بنك رقمي يوناني اتضرب ليلة الكريسماس وبيانات 20,737 عميل ممكن تكون اتكشفت</a></span>'
+          AR_TICKER_OLD = '<span class="ticker-item active"><a class="ticker-link" href="/ar/news#csg-payment-outage-2026-12-26">'
+          AR_TICKER_OLD_NEW = '<span class="ticker-item"><a class="ticker-link" href="/ar/news#csg-payment-outage-2026-12-26">'
+
+          EN_CARD = '''                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                              <div class="news-card bg-light p-4">
+                                  <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 26, 2026</small></div>
+                                  <h4>A bank breach, 20,737 customers, and the data that makes a scam work</h4><p>Tax numbers, addresses and ID numbers may have leaked. What your finance team should do differently this week.</p>
+                                  <a href="/news#snappi-bank-breach-2026-12-26" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
+                              </div>
+                          </div>
+          '''
+
+          AR_CARD = '''                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                              <div class="news-card bg-light p-4">
+                                  <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">26 ديسمبر 2026</small></div>
+                                  <h4>بنك اتضرب، و20,737 عميل، والبيانات اللي بتخلي النصب ينجح</h4><p>أرقام ضريبية وعناوين وأرقام هوية ممكن تكون خرجت. إيه اللي فريق الحسابات عندك يعمله الأسبوع ده.</p>
+                                  <a href="/ar/news#snappi-bank-breach-2026-12-26" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">اقرا المزيد</a>
+                              </div>
+                          </div>
+          '''
+
+          def rd(p): return open(p, encoding='utf-8').read()
+          def wr(p, s): open(p, 'w', encoding='utf-8').write(s)
+
+          # 1. news articles
+          for path, art, anchor in [
+              (os.path.join(ROOT, 'news.html'), EN_ARTICLE, 'id="csg-payment-outage-2026-12-26"'),
+              (os.path.join(ROOT, 'ar', 'news.html'), AR_ARTICLE, 'id="csg-payment-outage-2026-12-26"'),
+          ]:
+              h = rd(path)
+              if 'snappi-bank-breach-2026-12-26' in h:
+                  print('skip article', path); continue
+              i = h.find(anchor)
+              assert i != -1, 'anchor missing in ' + path
+              start = h.rfind('<article class="news-card', 0, i)
+              assert start != -1
+              h = h[:start] + art + h[start:]
+              wr(path, h)
+              print('article inserted', path)
+
+          # 2. homepage ticker + card
+          for path, tnew, told, toldnew, card, anchor in [
+              (os.path.join(ROOT, 'index.html'), EN_TICKER_NEW, EN_TICKER_OLD, EN_TICKER_OLD_NEW, EN_CARD, '<a href="/news#csg-payment-outage-2026-12-26"'),
+              (os.path.join(ROOT, 'ar', 'index.html'), AR_TICKER_NEW, AR_TICKER_OLD, AR_TICKER_OLD_NEW, AR_CARD, '<a href="/ar/news#csg-payment-outage-2026-12-26"'),
+          ]:
+              h = rd(path)
+              if 'snappi-bank-breach-2026-12-26' in h:
+                  print('skip index', path); continue
+              assert told in h, 'ticker anchor missing in ' + path
+              h = h.replace(told, tnew + '\n                    ' + toldnew, 1)
+              i = h.find(anchor)
+              assert i != -1, 'card anchor missing in ' + path
+              start = h.rfind('<div class="col-md-6 col-lg-4 wow fadeIn"', 0, i)
+              assert start != -1
+              h = h[:start] + card + h[start:]
+              wr(path, h)
+              print('ticker + card inserted', path)
+
+          # 3. last-updated lines
+          for path, old, new in [
+              (os.path.join(ROOT, 'news.html'), 'Last updated: December 26, 2026.', 'Last updated: December 27, 2026.'),
+              (os.path.join(ROOT, 'ar', 'news.html'), 'آخر تحديث: 26 ديسمبر 2026.', 'آخر تحديث: 27 ديسمبر 2026.'),
+          ]:
+              if not os.path.exists(path): continue
+              h = rd(path)
+              if old in h:
+                  wr(path, h.replace(old, new, 1)); print('updated date line', path)
+              else:
+                  print('date line not found', path)
+          EOPY
+          cd "$GITHUB_WORKSPACE"
+          python3 /tmp/pd2/insert.py .
+          git config user.name "MKsync Solutions"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Add daily news item: Snappi bank breach (EN/AR, cards, ticker)" || exit 0
+          git push
