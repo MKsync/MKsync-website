@@ -564,3 +564,31 @@ a.services-item{text-decoration:none;color:inherit}
 .news-why{background:var(--mks-surface-2);border-inline-start:3px solid var(--mks-yellow);padding:1rem 1.25rem;border-radius:.5rem;margin-top:.5rem}
 .news-sources{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--mks-line)}
 .news-sources a{display:inline-block;margin-inline-end:1.25rem;font-size:.92rem}
+
+/* ---------- Header fit: one clean line at 1024 / 1280 / 1440 ---------- */
+/* The top bar must never wrap the address or the email. */
+.topbar small { white-space: nowrap; }
+.topbar .top-info { flex: 0 0 auto; }
+
+/* The "Need IT Support?" box and the WhatsApp icon keep their width.
+   (The markup carries a misspelled flex-shirink-0 class, so the box used to be squeezed.) */
+.navbar .flex-shirink-0 { flex: 0 0 auto !important; }
+.navbar .flex-shirink-0 .flex-column { white-space: nowrap; }
+.navbar #phone-tada { flex: 0 0 auto; }
+
+/* No yellow bands beside the navbar: the yellow wrapper only shows outside the container. */
+.container-fluid.bg-primary:has(> .container > .navbar) { background: #0f1013 !important; }
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar .navbar-brand img { height: 36px; }
+    .navbar .navbar-nav .nav-link { padding: .5rem .3rem; font-size: .82rem; }
+}
+
+@media (min-width: 1200px) {
+    .navbar .navbar-brand img { height: 36px; }
+    .navbar .navbar-nav .nav-link { padding: .5rem .3rem; font-size: .82rem; }
+    .navbar .flex-shirink-0 .flex-column { font-size: .8rem; padding-right: .75rem !important; }
+    .navbar #phone-tada { font-size: .85rem; margin-right: .75rem !important; }
+    .navbar #phone-tada .fa-2x { font-size: 1.4em; }
+    .navbar .lang-switch { padding: .3rem .6rem !important; font-size: .8rem; }
+}
