@@ -1,0 +1,117 @@
+name: site-news-patch2
+on:
+  push:
+    paths:
+      - '.github/workflows/site-news-patch2.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply news patch
+        run: |
+          mkdir -p /tmp/pd3
+          cat > /tmp/pd3/insert.py <<'EOPY'
+          import sys, os
+
+          ROOT = sys.argv[1]
+          ID = "halo2shell-halopsa-2026-12-28"
+
+          EN_ARTICLE = '''<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="halo2shell-halopsa-2026-12-28">
+                              <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 28, 2026</small></div>
+                              <h2>A public exploit took HaloPSA, the ticketing platform many IT providers run on, offline worldwide</h2>
+                              <p>On 27 December the security researcher Sean Bales published an exploit chain he calls Halo2Shell that lets an attacker run code on HaloPSA servers without signing in. HaloPSA is the platform many managed service providers and internal IT teams use for support tickets, billing and client work, and its servers can hold the credentials used to reach customers' systems. Huntress, which reviewed the code, puts the public release at about 20:35 UTC; The Hacker News reported it the next morning with proof-of-concept code included.</p>
+                              <p>Halo Service Solutions took every hosted instance offline at 22:37 UTC as a precaution, patched the original flaw and stayed down overnight while it worked through further vulnerabilities it has since confirmed. No attacks had been reported at the time of those reports, but that reading covers the vendor's own firewall logs and one security firm's telemetry, not self-hosted servers at large. Customers running HaloPSA on their own servers had no fixed version available and were advised to block the affected endpoints at the firewall or take the server down.</p>
+                              <p><strong>Why it matters for a company like yours:</strong> this is not a story about a bank or a retailer. It is about the tool your IT provider uses to hold your tickets, and possibly the admin passwords to your servers, your firewall and your Microsoft 365 tenant. When that tool can be taken over without a login, the exposure does not stay inside your provider.</p>
+                              <p>Four questions worth asking your IT provider this week: do you run HaloPSA, and is it hosted by Halo or on your own server? If it is self-hosted, are the affected endpoints blocked at the firewall or is the service down? Which credentials for our systems are stored in it, and have they been changed since 27 December? And while the platform is down, who answers our tickets and where do the passwords live in the meantime?</p>
+                              <p class="news-sources"><strong>Sources:</strong> <a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Huntress</a> <a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>The Hacker News</a></p>
+                          </article>
+
+          '''
+
+          AR_ARTICLE = '''<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="halo2shell-halopsa-2026-12-28">
+                              <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">28 ديسمبر 2026</small></div>
+                              <h2>ثغرة منشورة علنًا وقّفت <span dir="ltr">HaloPSA</span>، النظام اللي بيشتغل عليه مزوّدو الدعم الفني، في العالم كله</h2>
+                              <p>يوم 27 ديسمبر نشر باحث الأمن <span dir="ltr">Sean Bales</span> سلسلة استغلال سمّاها <span dir="ltr">Halo2Shell</span> بتخلي المهاجم ينفّذ كود على سيرفرات <span dir="ltr">HaloPSA</span> من غير تسجيل دخول. النظام ده بيستخدمه مزوّدو الخدمات المُدارة وفرق الـ<span dir="ltr">IT</span> لتذاكر الدعم والفواتير وشغل العملاء، وسيرفراته ممكن تكون شايلة بيانات دخول بتوصل لسيستمز العملاء. شركة <span dir="ltr">Huntress</span> اللي راجعت الكود بتقول إن النشر العلني كان حوالي 20:35 بالتوقيت العالمي، و<span dir="ltr">The Hacker News</span> نشرت الخبر الصبح ومعه كود تجربة شغّال.</p>
+                              <p><span dir="ltr">Halo Service Solutions</span> وقّفت كل النسخ المستضافة عندها الساعة 22:37 بالتوقيت العالمي كإجراء احترازي، وصلّحت الثغرة الأصلية وفضلت واقفة طول الليل وهي بتراجع ثغرات تانية أكدتها بعد كده. مفيش هجمات اتسجلت وقت التقارير دي، بس القراءة دي مبنية على لوجات الفايروول بتاعة الشركة نفسها وبيانات شركة أمن واحدة، مش على السيرفرات اللي العملاء بيشغّلوها بنفسهم. والعملاء اللي شغالين على سيرفراتهم مكانش عندهم نسخة مصلّحة، والنصيحة كانت يقفلوا الـendpoints المتأثرة من الفايروول أو يوقّفوا السيرفر.</p>
+                              <p><strong>ليه ده يهم شركة زيك:</strong> الخبر ده مش عن بنك ولا عن سلسلة محلات. ده عن الأداة اللي مزوّد الدعم الفني بتاعك بيشيل فيها تذاكرك، وممكن كمان باسوردات الأدمن بتاعة سيرفراتك والفايروول وتينانت <span dir="ltr">Microsoft 365</span>. لما الأداة دي تتاخد من غير تسجيل دخول، اللي بيتعرض مش مزوّدك لوحده.</p>
+                              <p>أربع أسئلة تستاهل تسألها لمزوّد الدعم بتاعك الأسبوع ده: بتشتغلوا على <span dir="ltr">HaloPSA</span>، وهو مستضاف عند <span dir="ltr">Halo</span> ولا على سيرفر عندكم؟ لو عندكم، الـendpoints المتأثرة مقفولة من الفايروول ولا الخدمة واقفة؟ أنهي بيانات دخول لسيستمزنا متخزنة فيه، واتغيرت من 27 ديسمبر؟ وطالما النظام واقف، مين بيرد على تذاكرنا وفين الباسوردات في الفترة دي؟</p>
+                              <p class="news-sources"><strong>المصادر:</strong> <a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Huntress</a> <a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>The Hacker News</a></p>
+                          </article>
+
+          '''
+
+          EN_TICKER_NEW = '<span class="ticker-item active"><a class="ticker-link" href="/news#halo2shell-halopsa-2026-12-28">A public exploit took HaloPSA, the ticketing platform many IT providers run on, offline worldwide</a></span>'
+          EN_TICKER_OLD = '<span class="ticker-item active"><a class="ticker-link" href="/news#snappi-bank-breach-2026-12-26">'
+          EN_TICKER_OLD_NEW = '<span class="ticker-item"><a class="ticker-link" href="/news#snappi-bank-breach-2026-12-26">'
+
+          AR_TICKER_NEW = '<span class="ticker-item active"><a class="ticker-link" href="/ar/news#halo2shell-halopsa-2026-12-28">ثغرة منشورة علنًا وقّفت نظام HaloPSA اللي بيشتغل عليه مزوّدو الدعم الفني في العالم كله</a></span>'
+          AR_TICKER_OLD = '<span class="ticker-item active"><a class="ticker-link" href="/ar/news#snappi-bank-breach-2026-12-26">'
+          AR_TICKER_OLD_NEW = '<span class="ticker-item"><a class="ticker-link" href="/ar/news#snappi-bank-breach-2026-12-26">'
+
+          EN_CARD = '''                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                              <div class="news-card bg-light p-4">
+                                  <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 28, 2026</small></div>
+                                  <h4>The tool your IT provider runs on was taken offline by a public exploit</h4><p>HaloPSA holds tickets and sometimes your admin passwords. Four questions to ask this week.</p>
+                                  <a href="/news#halo2shell-halopsa-2026-12-28" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
+                              </div>
+                          </div>
+          '''
+
+          AR_CARD = '''                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                              <div class="news-card bg-light p-4">
+                                  <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">28 ديسمبر 2026</small></div>
+                                  <h4>الأداة اللي بيشتغل عليها مزوّد الدعم بتاعك اتوقفت بثغرة منشورة</h4><p>HaloPSA بيشيل التذاكر وممكن باسوردات الأدمن بتاعتك. أربع أسئلة تسألها الأسبوع ده.</p>
+                                  <a href="/ar/news#halo2shell-halopsa-2026-12-28" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">اقرا المزيد</a>
+                              </div>
+                          </div>
+          '''
+
+          def rd(p): return open(p, encoding='utf-8').read()
+          def wr(p, s): open(p, 'w', encoding='utf-8').write(s)
+
+          for path, art in [(os.path.join(ROOT, 'news.html'), EN_ARTICLE), (os.path.join(ROOT, 'ar', 'news.html'), AR_ARTICLE)]:
+              h = rd(path)
+              if ID in h:
+                  print('skip', path); continue
+              anchor = 'id="snappi-bank-breach-2026-12-26"'
+              i = h.find(anchor)
+              assert i != -1, 'anchor missing ' + path
+              start = h.rfind('<article class="news-card', 0, i)
+              wr(path, h[:start] + art + h[start:])
+              print('article inserted', path)
+
+          for path, tnew, told, toldnew, card, anchor in [
+              (os.path.join(ROOT, 'index.html'), EN_TICKER_NEW, EN_TICKER_OLD, EN_TICKER_OLD_NEW, EN_CARD, '<a href="/news#snappi-bank-breach-2026-12-26"'),
+              (os.path.join(ROOT, 'ar', 'index.html'), AR_TICKER_NEW, AR_TICKER_OLD, AR_TICKER_OLD_NEW, AR_CARD, '<a href="/ar/news#snappi-bank-breach-2026-12-26"'),
+          ]:
+              h = rd(path)
+              if ID in h:
+                  print('skip', path); continue
+              assert told in h, 'ticker anchor missing ' + path
+              h = h.replace(told, tnew + '\n                    ' + toldnew, 1)
+              i = h.find(anchor)
+              assert i != -1, 'card anchor missing ' + path
+              start = h.rfind('<div class="col-md-6 col-lg-4 wow fadeIn"', 0, i)
+              wr(path, h[:start] + card + h[start:])
+              print('ticker + card inserted', path)
+
+          for path, old, new in [
+              (os.path.join(ROOT, 'news.html'), 'Last updated: December 27, 2026.', 'Last updated: December 28, 2026.'),
+              (os.path.join(ROOT, 'ar', 'news.html'), 'آخر تحديث: 27 ديسمبر 2026.', 'آخر تحديث: 28 ديسمبر 2026.'),
+          ]:
+              h = rd(path)
+              if old in h:
+                  wr(path, h.replace(old, new, 1)); print('date line updated', path)
+              else:
+                  print('DATE LINE NOT FOUND', path)
+          EOPY
+          cd "$GITHUB_WORKSPACE"
+          python3 /tmp/pd3/insert.py .
+          git config user.name "MKsync Solutions"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Add daily news item: Halo2Shell exploit takes HaloPSA offline (EN/AR, cards, ticker)" || exit 0
+          git push
