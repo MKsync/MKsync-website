@@ -1,0 +1,141 @@
+name: site-news-patch3
+on:
+  push:
+    paths:
+      - '.github/workflows/site-news-patch3.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply patch
+        run: |
+          mkdir -p /tmp/pd4
+          cat > /tmp/pd4/insert.py <<'EOPY'
+          import sys, os
+
+          ROOT = sys.argv[1]
+          ID = "uarizona-identity-outage-2026-12-28"
+
+          EN_ARTICLE = '''<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="uarizona-identity-outage-2026-12-28">
+                              <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 28, 2026</small></div>
+                              <h2>An identity outage took a university's email, classes and payroll offline for days</h2>
+                              <p>The University of Arizona is working through a cybersecurity incident that started on 24 December and cut students and staff off from every system that needs a NetID login, including Microsoft 365 mail, the student system UAccess and the Edge Learning platform. Winter session classes were cancelled on Monday 28 December, campus WiFi was down, campus health was closed, and payroll transactions were disrupted. The university said on Monday night that it had a temporary solution and that classes would resume on Tuesday, and that it was doing all it can to make the next payroll run as planned. It also said it cannot yet confirm whether personal financial information was stolen.</p>
+                              <p>Northern Arizona University was reported hit as well. Banner University Medical Center's patient portal was down for days; Banner and the university said the hospital itself was not affected by the university's network problems, without explaining the portal outage.</p>
+                              <p><strong>Why it matters for a company like yours:</strong> this is not a story about a university's bad luck. Everything that stopped required a login through one identity system. Take that away and the email stops, the files stop, the systems that run payroll stop, and the WiFi people need to reach any of it stops too. A company the size of yours runs on the same shape: Microsoft 365 accounts, one tenant, one set of administrators. The difference between a bad week and a stopped business is what you prepared before it happened.</p>
+                              <p>Three things worth checking this month: do you have at least two break-glass administrator accounts that do not depend on the main identity provider, with their passwords held offline? Can you run one payroll cycle and issue invoices from an offline copy if Microsoft 365 is unreachable for a week? And who calls whom, in what order, when email itself is the thing that is down?</p>
+                              <p class="news-sources"><strong>Sources:</strong> <a href="https://www.tucsonsentinel.com/local/report/122826_ua_cybersecurity/ua-cancels-classes-over-cybersecurity-incident-payroll-disrupted/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Tucson Sentinel</a> <a href="https://www.kold.com/2026/12/29/university-arizona-winter-classes-resume-after-cybersecurity-incident/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>KOLD 13 News</a></p>
+                          </article>
+
+          '''
+
+          AR_ARTICLE = '''<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="uarizona-identity-outage-2026-12-28">
+                              <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">28 ديسمبر 2026</small></div>
+                              <h2>عطل في نظام الهوية وقّف الإيميل والمحاضرات والمرتبات في جامعة لأيام</h2>
+                              <p>جامعة أريزونا بتتعامل مع حادثة أمن سيبراني بدأت يوم 24 ديسمبر وقطعت عن الطلبة والموظفين كل نظام محتاج تسجيل دخول بالـ<span dir="ltr">NetID</span>، ومنها إيميل <span dir="ltr">Microsoft 365</span> ونظام الطلبة <span dir="ltr">UAccess</span> ومنصة <span dir="ltr">Edge Learning</span>. محاضرات الترم الشتوي اتلغت الاثنين 28 ديسمبر، والواي فاي في الحرم وقف، والعيادة الجامعية اتقفلت، ومعاملات المرتبات اتأثرت. الجامعة قالت مساء الاثنين إنها لقيت حل مؤقت وإن المحاضرات هترجع الثلاثاء، وإنها بتعمل كل حاجة عشان المرتبات الجاية تتنفذ زي ما هي، وإنها لسه مش قادرة تأكد إذا كانت بيانات مالية شخصية اتسرقت ولا لأ.</p>
+                              <p>وبحسب التقارير، جامعة شمال أريزونا اتضربت هي كمان. وبوابة مرضى مستشفى <span dir="ltr">Banner University Medical Center</span> كانت واقفة أيام، والمستشفى والجامعة قالوا إن المستشفى نفسه ما اتأثرش بمشاكل شبكة الجامعة، من غير ما يوضحوا سبب وقوف البوابة.</p>
+                              <p><strong>ليه ده يهم شركة زيك:</strong> الخبر ده مش عن سوء حظ جامعة. كل حاجة وقفت كانت محتاجة تسجيل دخول من نظام هوية واحد. شيل النظام ده، فالإيميل يقف، والملفات تقف، والأنظمة اللي بتعمل المرتبات تقف، والواي فاي اللي الناس بتوصل بيه لأي حاجة يقف كمان. شركة بحجم شركتك ماشية على نفس الشكل: حسابات <span dir="ltr">Microsoft 365</span>، تينانت واحد، ومجموعة أدمن واحدة. الفرق بين أسبوع وحش وشركة واقفة هو اللي جهزته قبل ما يحصل.</p>
+                              <p>تلات حاجات تستاهل تراجعها الشهر ده: عندك على الأقل حسابين أدمن طوارئ مش معتمدين على مزوّد الهوية الأساسي وباسورداتهم محفوظة برّه السيستم؟ تقدر تعمل دورة مرتبات وتطلع فواتير من نسخة أوفلاين لو <span dir="ltr">Microsoft 365</span> مش متاح لمدة أسبوع؟ ومين بيتصل بمين وبالترتيب إيه لما الإيميل نفسه هو اللي واقف؟</p>
+                              <p class="news-sources"><strong>المصادر:</strong> <a href="https://www.tucsonsentinel.com/local/report/122826_ua_cybersecurity/ua-cancels-classes-over-cybersecurity-incident-payroll-disrupted/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>Tucson Sentinel</a> <a href="https://www.kold.com/2026/12/29/university-arizona-winter-classes-resume-after-cybersecurity-incident/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>KOLD 13 News</a></p>
+                          </article>
+
+          '''
+
+          EN_TICKER_NEW = '<span class="ticker-item active"><a class="ticker-link" href="/news#uarizona-identity-outage-2026-12-28">An identity outage took a university&#39;s email, classes and payroll offline for days</a></span>'
+          EN_TICKER_OLD = '<span class="ticker-item active"><a class="ticker-link" href="/news#halo2shell-halopsa-2026-12-28">'
+          EN_TICKER_OLD_NEW = '<span class="ticker-item"><a class="ticker-link" href="/news#halo2shell-halopsa-2026-12-28">'
+
+          AR_TICKER_NEW = '<span class="ticker-item active"><a class="ticker-link" href="/ar/news#uarizona-identity-outage-2026-12-28">عطل في نظام الهوية وقّف الإيميل والمحاضرات والمرتبات في جامعة لأيام</a></span>'
+          AR_TICKER_OLD = '<span class="ticker-item active"><a class="ticker-link" href="/ar/news#halo2shell-halopsa-2026-12-28">'
+          AR_TICKER_OLD_NEW = '<span class="ticker-item"><a class="ticker-link" href="/ar/news#halo2shell-halopsa-2026-12-28">'
+
+          EN_CARD = '''                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                              <div class="news-card bg-light p-4">
+                                  <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 28, 2026</small></div>
+                                  <h4>One identity system went down, and the email, classes and payroll went with it</h4><p>Days offline, right before the holidays. What a company your size should have ready.</p>
+                                  <a href="/news#uarizona-identity-outage-2026-12-28" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
+                              </div>
+                          </div>
+          '''
+
+          AR_CARD = '''                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                              <div class="news-card bg-light p-4">
+                                  <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">28 ديسمبر 2026</small></div>
+                                  <h4>نظام هوية واحد وقع، فوقع معاه الإيميل والمحاضرات والمرتبات</h4><p>أيام واقفة قبل الإجازة. إيه اللي شركة زيك لازم تكون مجهزاه.</p>
+                                  <a href="/ar/news#uarizona-identity-outage-2026-12-28" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">اقرا المزيد</a>
+                              </div>
+                          </div>
+          '''
+
+          VIDEO_LD = '''<script type="application/ld+json">
+          {
+           "@context": "https://schema.org",
+           "@type": "VideoObject",
+           "name": "Selling to a company is not selling to a person: how to build your offer around the corporate decision cycle",
+           "description": "Why selling to a company differs from selling to a person: how the decision cycle inside a company works, and how MKsync builds its solutions around how the business actually runs.",
+           "thumbnailUrl": ["https://i.ytimg.com/vi/gzdzLI7qiKc/hqdefault.jpg"],
+           "uploadDate": "2026-12-27",
+           "duration": "PT3M25S",
+           "embedUrl": "https://www.youtube.com/embed/gzdzLI7qiKc",
+           "publisher": {"@type": "Organization", "name": "MKsync Solutions", "logo": {"@type": "ImageObject", "url": "https://www.mksync-eg.com/img/mksync-logo.png"}}
+          }
+          </script>
+          </head>'''
+
+          def rd(p): return open(p, encoding='utf-8').read()
+          def wr(p, s): open(p, 'w', encoding='utf-8').write(s)
+
+          for path, art in [(os.path.join(ROOT, 'news.html'), EN_ARTICLE), (os.path.join(ROOT, 'ar', 'news.html'), AR_ARTICLE)]:
+              h = rd(path)
+              if ID in h:
+                  print('skip', path); continue
+              anchor = 'id="halo2shell-halopsa-2026-12-28"'
+              i = h.find(anchor)
+              assert i != -1, 'anchor missing ' + path
+              start = h.rfind('<article class="news-card', 0, i)
+              wr(path, h[:start] + art + h[start:])
+              print('article inserted', path)
+
+          for path, tnew, told, toldnew, card, anchor in [
+              (os.path.join(ROOT, 'index.html'), EN_TICKER_NEW, EN_TICKER_OLD, EN_TICKER_OLD_NEW, EN_CARD, '<a href="/news#halo2shell-halopsa-2026-12-28"'),
+              (os.path.join(ROOT, 'ar', 'index.html'), AR_TICKER_NEW, AR_TICKER_OLD, AR_TICKER_OLD_NEW, AR_CARD, '<a href="/ar/news#halo2shell-halopsa-2026-12-28"'),
+          ]:
+              h = rd(path)
+              if ID in h:
+                  print('skip', path); continue
+              assert told in h, 'ticker anchor missing ' + path
+              h = h.replace(told, tnew + '\n                    ' + toldnew, 1)
+              i = h.find(anchor)
+              assert i != -1, 'card anchor missing ' + path
+              start = h.rfind('<div class="col-md-6 col-lg-4 wow fadeIn"', 0, i)
+              wr(path, h[:start] + card + h[start:])
+              print('ticker + card inserted', path)
+
+          for path, old, new in [
+              (os.path.join(ROOT, 'news.html'), 'Last updated: December 28, 2026.', 'Last updated: December 29, 2026.'),
+              (os.path.join(ROOT, 'ar', 'news.html'), 'آخر تحديث: 28 ديسمبر 2026.', 'آخر تحديث: 29 ديسمبر 2026.'),
+          ]:
+              h = rd(path)
+              if old in h:
+                  wr(path, h.replace(old, new, 1)); print('date line updated', path)
+              else:
+                  print('DATE LINE NOT FOUND', path)
+
+          # site improvement: VideoObject structured data on both videos pages
+          for path in [os.path.join(ROOT, 'videos.html'), os.path.join(ROOT, 'ar', 'videos.html')]:
+              h = rd(path)
+              if '"VideoObject"' in h:
+                  print('skip schema', path); continue
+              assert h.count('</head>') == 1, 'head marker issue ' + path
+              wr(path, h.replace('</head>', VIDEO_LD, 1))
+              print('video schema added', path)
+          EOPY
+          cd "$GITHUB_WORKSPACE"
+          python3 /tmp/pd4/insert.py .
+          git config user.name "MKsync Solutions"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Daily news: identity outage story + VideoObject schema on videos pages" || exit 0
+          git push
