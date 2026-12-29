@@ -95,3 +95,6 @@
 /ar/sector/contracting/ /ar/sector/contracting 301
 /network-security-checklist/ /network-security-checklist 301
 /ar/network-security-checklist/ /ar/network-security-checklist 301
+
+# Company profile: old path always serves the current PDF
+/files/MKsync-Company-Profile-2027.pdf  https://erp.mksync-eg.com/profile.pdf  301
