@@ -1,0 +1,175 @@
+name: site-patch-20261230
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch site files
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+
+          ID = "phoenix-contact-cyberattack-2026-12-26"
+
+
+          def rd(p):
+              return pathlib.Path(p).read_text(encoding="utf-8")
+
+
+          def wr(p, s):
+              pathlib.Path(p).write_text(s, encoding="utf-8")
+
+
+          en_article = '''<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="__ID__">
+                              <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 30, 2026</small></div>
+                              <h2>A cyberattack took an automation giant's IT systems offline, and the factory floor is where it shows</h2>
+                              <p>Phoenix Contact, the German industrial automation company, said on 28 December that it had been the target of a cyberattack on 26 December, and that the pattern of the attack indicates preparations for a ransomware attack. The company shut down IT systems as a precaution to protect its own data and its customers', and says business operations are affected, with restrictions expected to continue through the coming week.</p>
+                              <p>Data was stolen. The company is still establishing exactly which data, and says that so far there is no indication that critical business data was taken. It has not confirmed that file-encrypting malware was deployed, has not said how the attackers got in, and no ransomware group has claimed the attack. Internal and external cybersecurity experts are working the investigation.</p>
+                              <p>Phoenix Contact makes electrical components, industrial control systems, networking equipment and automation technology, employs around 21,000 people worldwide and projected roughly 4 billion euros in revenue for 2026. Its parts sit inside control cabinets, production lines and machines that companies install once and run for a decade.</p>
+                              <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> when a company like this loses its IT, the disruption does not stop at its own offices. Spare-part ordering, firmware and software downloads, licence renewals and the support engineers who answer configuration questions all run through those systems. A factory that depends on a vendor portal to get a replacement module, a firmware update or a licence key finds out exactly how much it depends on it on the day that portal is down, and the answer usually arrives at the worst possible time.</div>
+                              <p>Three things worth writing down this week. First, for each critical production line, list the vendor systems it depends on for spare parts, firmware and licence renewals, and what you would do for a week without them. Second, keep the production network separate from the office network, with no direct internet path from PLCs and engineering workstations. Third, keep PLC programs and project files backed up offline, so a supplier outage or your own incident does not leave you unable to restore a line.</p>
+                              <div class="news-sources"><small class="text-secondary d-block mb-2">Sources:</small>
+                                  <a href="https://www.phoenixcontact.com/en-us/events-and-news/news/it-security-incident-at-phoenix-contact" target="_blank" rel="noopener">Phoenix Contact statement</a>
+                                  <a href="https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/" target="_blank" rel="noopener">SecurityWeek</a>
+                              </div>
+                              <p class="mb-0 mt-3"><a href="/service/cybersecurity">Network segmentation and security reviews</a></p>
+                          </article>
+          '''.replace("__ID__", ID)
+
+          ar_article = '''<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="__ID__">
+                              <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">30 ديسمبر 2026</small></div>
+                              <h2>هجوم سيبراني وقّف أنظمة شركة أتمتة صناعية كبيرة — والمصانع اللي بتشتري منها هي اللي هتحس بالخبر</h2>
+                              <p>شركة فينيكس كونتاكت الألمانية، من أكبر شركات الأتمتة الصناعية، قالت يوم 28 ديسمبر إنها كانت هدف لهجوم سيبراني يوم 26 ديسمبر، وإن شكل الهجوم بيدل على تحضير لهجوم فدية. الشركة وقّفت أنظمة الـIT احتياطيًا لحماية بياناتها وبيانات عملائها، وقالت إن التشغيل متأثر والقيود متوقعة تكمل الأسبوع الجاي.</p>
+                              <p>بيانات اتسرقت. الشركة لسه بتحدد إيه اللي اتأثر بالظبط، وبتقول إنه لحد دلوقتي مفيش دليل على سرقة بيانات أعمال حرجة. ولسه مأكدتش إن في برنامج تشفير ملفات اشتغل، ولا قالت الهجوم دخل منين، ومفيش مجموعة فدية أعلنت المسؤولية. خبراء أمن داخليين وخارجيين بيشتغلوا على التحقيق.</p>
+                              <p>فينيكس كونتاكت بتصنّع مكونات كهربائية وأنظمة تحكم صناعي وأجهزة شبكات وتكنولوجيا أتمتة، وعندها حوالي 21 ألف موظف، وكانت متوقعة إيرادات حوالي 4 مليار يورو في 2026. قطعها جوه لوحات التحكم وخطوط الإنتاج ومعدات الشركات بتشتريها مرة وتشغّلها سنين.</p>
+                              <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> لما شركة بالحجم ده أنظمتها تتوقف، المشكلة مش بتقف عند مكاتبها. طلب قطع الغيار، وتنزيل الفيرموير والسوفت، وتجديد اللايسنس، والمهندسين اللي بيردوا على أسئلة التهيئة — كل ده ماشي على الأنظمة دي. مصنع معتمد على بوابة مورّد عشان يجيب موديول بديل أو تحديث فيرموير أو مفتاح لايسنس، بيعرف قيمة البوابة دي بالظبط في اليوم اللي بتقف فيه، والإجابة عادةً بتيجي في أسوأ وقت.</div>
+                              <p>تلات حاجات تستحق تكتبها الأسبوع ده. الأول: لكل خط إنتاج حرج، اكتب بيعتمد على أنهي أنظمة مورّدين في قطع الغيار والفيرموير وتجديد اللايسنس، وهتعمل إيه لو قعدت أسبوع من غيرها. التاني: خلّي شبكة الإنتاج منفصلة عن شبكة المكتب، ومن غير أي مسار إنترنت مباشر من الـPLC ومحطات المهندسين. التالت: خلّي برامج الـPLC وملفات المشاريع باك أب أوفلاين، عشان انقطاع مورّد أو حادثة عندك متسيبكش مش قادر ترجّع خط شغال.</p>
+                              <div class="news-sources"><small class="text-secondary d-block mb-2">المصادر:</small>
+                                  <a href="https://www.phoenixcontact.com/en-us/events-and-news/news/it-security-incident-at-phoenix-contact" target="_blank" rel="noopener">بيان شركة Phoenix Contact</a>
+                                  <a href="https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/" target="_blank" rel="noopener">SecurityWeek</a>
+                              </div>
+                              <p class="mb-0 mt-3"><a href="/ar/service/cybersecurity">تقسيم الشبكة ومراجعة الأمن</a></p>
+                          </article>
+          '''.replace("__ID__", ID)
+
+          card_en = '''<div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                              <div class="news-card bg-light p-4">
+                                  <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">December 30, 2026</small></div>
+                                  <h4>A cyberattack took an automation giant's IT systems offline</h4><p>Phoenix Contact shut its systems down. What a factory that buys its parts should check.</p>
+                                  <a href="/news#__ID__" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">Read more</a>
+                              </div>
+                          </div>
+                          '''.replace("__ID__", ID)
+
+          card_ar = '''<div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                              <div class="news-card bg-light p-4">
+                                  <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">30 ديسمبر 2026</small></div>
+                                  <h4>هجوم سيبراني وقّف أنظمة شركة أتمتة صناعية كبيرة</h4><p>المصانع اللي بتشتري قطعها محتاجة تراجع حاجتين قبل السنة الجديدة.</p>
+                                  <a href="/ar/news#__ID__" class="btn btn-secondary text-white rounded-pill px-4 py-2 mt-2 align-self-start">اقرا المزيد</a>
+                              </div>
+                          </div>
+                          '''.replace("__ID__", ID)
+
+          links_en = '''    <!-- rel-related -->
+              <section class="container py-5">
+                  <div class="row">
+                      <div class="col-lg-8">
+                          <h2 class="mb-3">Related reading</h2>
+                          <ul class="list-unstyled mb-0">
+                              <li class="mb-2"><a href="/blog/it-support-contract" class="text-secondary">What an IT support contract should actually contain <i class="fas fa-arrow-right ms-1"></i></a></li>
+                              <li class="mb-2"><a href="/service/microsoft-365-renewal" class="text-secondary">Microsoft 365 renewal: what changes when the tenant renews <i class="fas fa-arrow-right ms-1"></i></a></li>
+                              <li class="mb-2"><a href="/news" class="text-secondary">Today's technology and security news <i class="fas fa-arrow-right ms-1"></i></a></li>
+                          </ul>
+                      </div>
+                  </div>
+              </section>
+          '''
+
+          links_ar = '''    <!-- rel-related -->
+              <section class="container py-5">
+                  <div class="row">
+                      <div class="col-lg-8">
+                          <h2 class="mb-3">اقرا كمان</h2>
+                          <ul class="list-unstyled mb-0">
+                              <li class="mb-2"><a href="/ar/blog/it-support-contract" class="text-secondary">عقد الدعم الفني: إيه اللي لازم يكون فيه فعلًا <i class="fas fa-arrow-left ms-1"></i></a></li>
+                              <li class="mb-2"><a href="/ar/it-outsourcing-egypt" class="text-secondary">الـIT outsourcing في مصر: التكلفة والمخاطر <i class="fas fa-arrow-left ms-1"></i></a></li>
+                              <li class="mb-2"><a href="/ar/service/fortinet-fortigate" class="text-secondary">FortiGate وإيه اللي بيعمله في شبكة شركتك <i class="fas fa-arrow-left ms-1"></i></a></li>
+                          </ul>
+                      </div>
+                  </div>
+              </section>
+          '''
+
+
+          def add_article(path, art):
+              s = rd(path)
+              if ID in s:
+                  print(path, "already")
+                  return
+              i = s.find('<article class="news-card')
+              if i < 0:
+                  print(path, "ARTICLE ANCHOR MISSING")
+                  return
+              wr(path, s[:i] + art + s[i:])
+              print(path, "article inserted")
+
+
+          def add_home(path, ticker_text, card_html, href):
+              s = rd(path)
+              if ID in s:
+                  print(path, "already")
+                  return
+              tk = s.find('id="newsTicker"')
+              if tk < 0:
+                  print(path, "TICKER ANCHOR MISSING")
+              else:
+                  gt = s.find('>', tk)
+                  first = s.find('<span class="ticker-item active">', gt)
+                  if first > 0:
+                      s = s[:first] + '<span class="ticker-item">' + s[first + len('<span class="ticker-item active">'):]
+                  ins = '\n                    <span class="ticker-item active"><a class="ticker-link" href="%s">%s</a></span>' % (href, ticker_text)
+                  s = s[:gt + 1] + ins + s[gt + 1:]
+              i = s.find('<div class="news-card bg-light p-4">')
+              if i < 0:
+                  print(path, "CARD ANCHOR MISSING")
+              else:
+                  j = s.rfind('<div class="col-', 0, i)
+                  s = s[:j] + card_html + s[j:]
+              wr(path, s)
+              print(path, "home edited")
+
+
+          def add_links(path, block):
+              s = rd(path)
+              if 'rel-related' in s:
+                  print(path, "links already")
+                  return
+              i = s.find('<!-- Footer Start -->')
+              if i < 0:
+                  print(path, "FOOTER ANCHOR MISSING")
+                  return
+              wr(path, s[:i] + block + s[i:])
+              print(path, "links inserted")
+
+
+          add_article('news.html', en_article)
+          add_article('ar/news.html', ar_article)
+          add_home('index.html', 'An automation giant shut its IT systems down after a cyberattack', card_en, '/news#' + ID)
+          add_home('ar/index.html', 'هجوم سيبراني وقّف أنظمة شركة أتمتة صناعية كبيرة — وإيه اللي المصانع تراجعه', card_ar, '/ar/news#' + ID)
+          add_links('service/it-outsourcing.html', links_en)
+          add_links('ar/service/it-outsourcing.html', links_ar)
+          print("done")
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "News 30 Dec (Phoenix Contact cyberattack, EN+AR) + homepage cards/ticker + related links" || echo "nothing to commit"
+          git push
