@@ -1,0 +1,27 @@
+name: site-patch-20261230e
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix last-updated dates with sed
+        run: |
+          set -x
+          sed -i -E 's/(Last updated: December )[0-9]{1,2}/\130/' news.html
+          sed -i -E 's/(آخر تحديث: )[0-9]{1,2}/\130/' ar/news.html
+          diag_en=$(grep -o 'Last updated[^<]*' news.html | head -2 | tr '\n' ' ')
+          diag_ar=$(grep -o 'آخر تحديث[^<]*' ar/news.html | head -2 | tr '\n' ' ')
+          echo "EN: $diag_en"
+          echo "AR: $diag_ar"
+          git rm --quiet ".github/workflows/site-patch-20261230e.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "News pages: last-updated date to 30 Dec" -m "diag EN: $diag_en" -m "diag AR: $diag_ar" || echo "nothing to commit"
+          git push
