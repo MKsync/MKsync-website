@@ -1,0 +1,115 @@
+name: site-project-real-b-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild project page with real photos only
+        run: |
+          python3 - <<'PYEOF'
+          import re, pathlib
+
+          REPL = {
+           'project-1.jpg': ('/img/work/rack-02.jpg', 'Network rack installed and cabled by MKsync', 'راك شبكة مركّب ومربوط من MKsync'),
+           'project-4.jpg': ('/img/work/rack-01.jpg', 'CAT.6 patch panel and Cisco switches with every port labelled', 'باتش بانل CAT.6 وسويتشات Cisco وكل بورت متسمّى'),
+           'project-6.jpg': ('/img/work/work-storage.jpg', 'Server SAS storage installed by MKsync', 'وحدات تخزين SAS مركّبة من MKsync'),
+          }
+          REMOVE = ['project-2.jpg', 'project-3.jpg', 'project-5.jpg']
+
+          GAL_EN = [('work-cabling.jpg', 'Structured cabling before it is dressed into the rack'),
+                    ('work-rack.jpg', 'Switching and storage in a working rack'),
+                    ('wifi-01.jpg', 'Ceiling access point covering the floor below'),
+                    ('access-01.jpg', 'Fingerprint reader on a glass door: attendance and entry'),
+                    ('exit-01.jpg', 'No-touch exit button on the door frame'),
+                    ('cctv-01.jpg', 'Hikvision dome camera on the ceiling')]
+          GAL_AR = [('work-cabling.jpg', 'كابلينج منظم قبل ترتيبه على الراك'),
+                    ('work-rack.jpg', 'سويتشات وتخزين داخل راك شغال'),
+                    ('wifi-01.jpg', 'Access Point على السقف بيغطي الدور'),
+                    ('access-01.jpg', 'قارئ بصمة على باب زجاجي: حضور ودخول'),
+                    ('exit-01.jpg', 'زر خروج No Touch على إطار الباب'),
+                    ('cctv-01.jpg', 'كاميرا Hikvision دوم على السقف')]
+
+
+          def remove_card(s, imgname):
+              i = s.find(imgname)
+              if i < 0:
+                  return s, 'notfound'
+              start = s.rfind('<div class="col-', 0, i)
+              if start < 0:
+                  return s, 'nocol'
+              depth = 0
+              j = start
+              tag = re.compile(r'<div\b[^>]*>|</div\s*>', re.I)
+              while True:
+                  m = tag.search(s, j)
+                  if not m:
+                      return s, 'unbalanced'
+                  if m.group(0).startswith('</'):
+                      depth -= 1
+                      if depth == 0:
+                          return s[:start] + s[m.end():], 'ok'
+                  else:
+                      depth += 1
+                  j = m.end()
+
+
+          def gallery(items, head):
+              cells = '\n'.join('''                    <div class="col-md-4">
+                                  <figure class="mb-0">
+                                      <img src="/img/work/%s" alt="%s" class="img-fluid rounded mb-2" loading="lazy">
+                                      <figcaption class="small text-secondary">%s</figcaption>
+                                  </figure>
+                              </div>''' % (f, c.replace('"', '&quot;'), c) for f, c in items)
+              return '''    <!-- field-gallery -->
+              <section class="container py-5">
+                  <div class="row">
+                      <div class="col-lg-10">
+                          <h2 class="mb-4">%s</h2>
+                          <div class="row g-4">
+          %s
+                          </div>
+                      </div>
+                  </div>
+              </section>
+
+          ''' % (head, cells)
+
+
+          for path, gal, head, ar in (('project.html', GAL_EN, 'More from the field', False),
+                                      ('ar/project.html', GAL_AR, 'صور تانية من الشغل', True)):
+              p = pathlib.Path(path)
+              s = p.read_text(encoding='utf-8')
+              for old, (new, alt_en, alt_ar) in REPL.items():
+                  s = re.sub(r'src="/?img/' + re.escape(old) + r'"', 'src="' + new + '"', s)
+                  s = re.sub(r'alt="[^"]*"(\s*\n\s*class="img-fluid[^"]*"[^>]*src="' + re.escape(new) + r'")', 'alt="' + (alt_ar if ar else alt_en) + r'"\1', s)
+                  # alt is before src in this markup: handle both orders
+                  s = re.sub(r'(src="' + re.escape(new) + r'"[^>]*alt=")[^"]*(")', r'\g<1>' + (alt_ar if ar else alt_en) + r'\2', s)
+                  s = re.sub(r'(alt=")[^"]*("[^>]*src="' + re.escape(new) + r'")', r'\g<1>' + (alt_ar if ar else alt_en) + r'\2', s)
+              for img in REMOVE:
+                  s, st = remove_card(s, img)
+                  print(path, img, st)
+              if 'field-gallery' not in s:
+                  i = s.find('<!-- Footer Start -->')
+                  if i > 0:
+                      s = s[:i] + gallery(gal, head) + s[i:]
+                      print(path, 'gallery added')
+                  else:
+                      print(path, 'FOOTER MISSING')
+              p.write_text(s, encoding='utf-8')
+              print(path, 'cards', s.count('project-item'), 'work refs', s.count('/img/work/'))
+          print('done')
+          PYEOF
+          for f in project-1.jpg project-4.jpg project-6.jpg; do git rm --quiet "img/$f" || echo "skip $f"; done
+          git rm --quiet ".github/workflows/site-project-real-b-20261231.yml" || true
+          git rm --quiet ".github/workflows/site-project-real-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Projects page: real work photos only (3 cards + field gallery)" || echo "nothing to commit"
+          git push
