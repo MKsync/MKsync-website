@@ -1,0 +1,56 @@
+name: site-yrend-off-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove year-end offer from the site
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, re
+
+          STUBS = {
+           'year-end-offer.html': ('en', 'https://www.mksync-eg.com/service', '/service',
+                                   'This page has moved. Continue to MKsync services.'),
+           'ar/year-end-offer.html': ('ar', 'https://www.mksync-eg.com/ar/service', '/ar/service',
+                                      'الصفحة دي اتشالت. روح لصفحة الخدمات.'),
+          }
+          for path, (lang, canon, target, text) in STUBS.items():
+              p = pathlib.Path(path)
+              p.parent.mkdir(parents=True, exist_ok=True)
+              dirattr = ' dir="rtl"' if lang == 'ar' else ''
+              p.write_text(
+                  '<!doctype html>\n<html lang="%s"%s>\n<head>\n<meta charset="utf-8">\n'
+                  '<title>MKsync Solutions</title>\n<meta name="robots" content="noindex,follow">\n'
+                  '<link rel="canonical" href="%s">\n<meta http-equiv="refresh" content="0; url=%s">\n'
+                  '</head>\n<body>\n<p>%s <a href="%s">%s</a></p>\n</body>\n</html>\n'
+                  % (lang, dirattr, canon, target, text, target, target), encoding='utf-8')
+
+          r = pathlib.Path('_redirects')
+          s = r.read_text(encoding='utf-8')
+          add = []
+          for line in ['/year-end-offer /service 301', '/year-end-offer.html /service 301',
+                       '/ar/year-end-offer /ar/service 301', '/ar/year-end-offer.html /ar/service 301']:
+              if line not in s:
+                  add.append(line)
+          if add:
+              r.write_text(s.rstrip('\n') + '\n' + '\n'.join(add) + '\n', encoding='utf-8')
+
+          sm = pathlib.Path('sitemap.xml')
+          t = sm.read_text(encoding='utf-8')
+          t = re.sub(r'[ \t]*<url><loc>https://www\.mksync-eg\.com/(ar/)?year-end-offer</loc>[^\n]*</url>\n?', '', t)
+          sm.write_text(t, encoding='utf-8')
+          print('stubs ok; redirects added', len(add), '; sitemap year-end refs left', t.count('year-end'))
+          PYEOF
+          git rm --quiet ".github/workflows/site-yrend-off-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Remove year-end offer: redirect both pages to services, drop sitemap entries" || echo "nothing to commit"
+          git push
