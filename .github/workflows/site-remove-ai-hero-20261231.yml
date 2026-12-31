@@ -1,0 +1,39 @@
+name: site-remove-ai-hero-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove AI hero image, keep the slide text
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, re
+
+          def strip_img(path, imgname):
+              p = pathlib.Path(path)
+              s = p.read_text(encoding='utf-8')
+              m = re.search(r'<img[^>]*' + re.escape(imgname) + r'[^>]*>', s, re.S)
+              if not m:
+                  print(path, imgname, 'NOT FOUND')
+                  return
+              s2 = s[:m.start()] + s[m.end():]
+              p.write_text(s2, encoding='utf-8')
+              print(path, 'img removed', len(m.group(0)), 'chars')
+
+          strip_img('index.html', 'carousel-2.jpg')
+          strip_img('ar/index.html', 'carousel-2.jpg')
+          print('done')
+          PYEOF
+          git rm --quiet img/carousel-2.jpg || true
+          git rm --quiet ".github/workflows/site-remove-ai-hero-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Remove AI-generated hero image (text slide kept)" || echo "nothing to commit"
+          git push
