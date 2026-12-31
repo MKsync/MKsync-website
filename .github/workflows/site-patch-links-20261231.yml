@@ -1,0 +1,119 @@
+name: site-patch-links-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add internal links for Discovered pages
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+
+          MARK = '<!-- internal-links-seo -->'
+
+
+          def rd(p):
+              return pathlib.Path(p).read_text(encoding='utf-8')
+
+
+          def wr(p, s):
+              pathlib.Path(p).write_text(s, encoding='utf-8')
+
+
+          EN_HOSTS = {
+              'service/it-outsourcing.html': [('/blog/it-support-contract', 'What an IT support contract should contain')],
+              'blog.html': [('/blog/it-support-contract', 'What an IT support contract should contain'),
+                            ('/network-security-checklist', 'Network security checklist')],
+              'news.html': [('/blog/it-support-contract', 'What an IT support contract should contain')],
+              'about.html': [('/facts', 'MKsync facts and figures')],
+              'service.html': [('/sector/clinics', 'IT support for clinics'), ('/sector/contracting', 'IT support for contracting'),
+                               ('/sector/factories', 'IT support for factories')],
+              'index.html': [('/sector/clinics', 'IT support for clinics'), ('/sector/contracting', 'IT support for contracting'),
+                             ('/sector/factories', 'IT support for factories')],
+              'service/it-support-cairo.html': [('/sector/clinics', 'IT support for clinics'),
+                                                ('/sector/contracting', 'IT support for contracting'),
+                                                ('/sector/factories', 'IT support for factories'),
+                                                ('/service/it-support-new-cairo', 'IT support in New Cairo'),
+                                                ('/service/it-support-sheikh-zayed', 'IT support in Sheikh Zayed')],
+              'contact.html': [('/service/it-support-new-cairo', 'IT support in New Cairo'),
+                               ('/service/it-support-sheikh-zayed', 'IT support in Sheikh Zayed')],
+              'service/cybersecurity.html': [('/network-security-checklist', 'Network security checklist')],
+              'it-readiness.html': [('/network-security-checklist', 'Network security checklist')],
+          }
+
+          AR_HOSTS = {
+              'ar/service/it-outsourcing.html': [('/ar/blog/it-support-contract', 'عقد الدعم الفني: إيه اللي لازم يكون فيه'),
+                                                 ('/ar/it-outsourcing-egypt', 'الـIT outsourcing في مصر: التكلفة والمخاطر')],
+              'ar/blog.html': [('/ar/blog/it-support-contract', 'عقد الدعم الفني: إيه اللي لازم يكون فيه')],
+              'ar/service/it-support-cairo.html': [('/ar/blog/it-support-contract', 'عقد الدعم الفني: إيه اللي لازم يكون فيه'),
+                                                   ('/ar/sector/clinics', 'دعم IT للعيادات'),
+                                                   ('/ar/sector/factories', 'دعم IT للمصانع'),
+                                                   ('/ar/service/cybersecurity-cairo', 'الأمن السيبراني في القاهرة'),
+                                                   ('/ar/service/it-support-giza', 'دعم IT في الجيزة'),
+                                                   ('/ar/service/it-support-new-cairo', 'دعم IT في القاهرة الجديدة'),
+                                                   ('/ar/service/it-support-sheikh-zayed', 'دعم IT في الشيخ زايد')],
+              'ar/about.html': [('/ar/facts', 'حقائق وأرقام عن MKsync')],
+              'ar/news.html': [('/ar/facts', 'حقائق وأرقام عن MKsync')],
+              'ar/pricing.html': [('/ar/it-outsourcing-egypt', 'الـIT outsourcing في مصر: التكلفة والمخاطر')],
+              'ar/index.html': [('/ar/it-outsourcing-egypt', 'الـIT outsourcing في مصر: التكلفة والمخاطر'),
+                                ('/ar/sector/clinics', 'دعم IT للعيادات'),
+                                ('/ar/sector/factories', 'دعم IT للمصانع')],
+              'ar/service.html': [('/ar/sector/clinics', 'دعم IT للعيادات'), ('/ar/sector/factories', 'دعم IT للمصانع')],
+              'ar/service/cybersecurity.html': [('/ar/service/cybersecurity-cairo', 'الأمن السيبراني في القاهرة')],
+              'ar/contact.html': [('/ar/service/it-support-giza', 'دعم IT في الجيزة'),
+                                  ('/ar/service/it-support-new-cairo', 'دعم IT في القاهرة الجديدة'),
+                                  ('/ar/service/it-support-sheikh-zayed', 'دعم IT في الشيخ زايد')],
+              'ar/service/microsoft-365.html': [('/ar/service/microsoft-365-cairo', 'Microsoft 365 في القاهرة')],
+          }
+
+
+          def block(links, ar=False):
+              items = '\n'.join(
+                  '                    <li class="mb-2"><a href="%s" class="text-secondary">%s <i class="fas fa-arrow-%s ms-1"></i></a></li>'
+                  % (href, label, 'left' if ar else 'right') for href, label in links)
+              head = 'صفحات مرتبطة' if ar else 'Related pages'
+              return '''    %s
+              <section class="container py-4">
+                  <div class="row">
+                      <div class="col-lg-10">
+                          <h2 class="mb-3">%s</h2>
+                          <ul class="list-unstyled mb-0">
+          %s
+                          </ul>
+                      </div>
+                  </div>
+              </section>
+
+          ''' % (MARK, head, items)
+
+
+          def apply(hosts, ar=False):
+              for path, links in hosts.items():
+                  s = rd(path)
+                  if MARK in s:
+                      print(path, 'already')
+                      continue
+                  i = s.find('<!-- Footer Start -->')
+                  if i < 0:
+                      print(path, 'FOOTER ANCHOR MISSING')
+                      continue
+                  wr(path, s[:i] + block(links, ar) + s[i:])
+                  print(path, 'linked', len(links))
+
+
+          apply(EN_HOSTS)
+          apply(AR_HOSTS, ar=True)
+          print('done')
+          PYEOF
+          git rm --quiet ".github/workflows/site-patch-links-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "SEO: internal links to Discovered pages (EN+AR)" || echo "nothing to commit"
+          git push
