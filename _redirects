@@ -98,3 +98,7 @@
 
 # Company profile: old path always serves the current PDF
 /files/MKsync-Company-Profile-2027.pdf  https://erp.mksync-eg.com/profile.pdf  301
+/year-end-offer /service 301
+/year-end-offer.html /service 301
+/ar/year-end-offer /ar/service 301
+/ar/year-end-offer.html /ar/service 301
