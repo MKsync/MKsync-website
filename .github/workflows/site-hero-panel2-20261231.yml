@@ -1,0 +1,24 @@
+name: site-hero-panel2-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Raise the slide 2 panel height
+        run: |
+          for f in index.html ar/index.html; do
+            perl -0pi -e 's/min-height:520px/min-height:680px/' "$f"
+            grep -o 'min-height:680px' "$f" | head -1
+          done
+          git rm --quiet ".github/workflows/site-hero-panel2-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Hero slide 2: taller panel so the headline is not clipped" || echo "nothing to commit"
+          git push
