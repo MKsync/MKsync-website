@@ -1,0 +1,45 @@
+name: site-hero-placeholder-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Give slide 2 a dark panel so its text shows
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, re
+
+          PH = '<div class="hero-placeholder" style="width:100%;min-height:520px;background:linear-gradient(135deg,#0F1013 0%,#1a1b1f 55%,#232427 100%)"></div>'
+
+          def add(path):
+              p = pathlib.Path(path)
+              s = p.read_text(encoding='utf-8')
+              if 'hero-placeholder' in s:
+                  print(path, 'already'); return
+              i = s.find('<!-- Slide 2 -->')
+              if i < 0:
+                  print(path, 'SLIDE2 MARKER MISSING'); return
+              j = s.find('<div class="carousel-item">', i)
+              if j < 0:
+                  print(path, 'CAROUSEL ITEM MISSING'); return
+              k = j + len('<div class="carousel-item">')
+              s = s[:k] + '\n                        ' + PH + s[k:]
+              p.write_text(s, encoding='utf-8')
+              print(path, 'placeholder added')
+
+          add('index.html')
+          add('ar/index.html')
+          print('done')
+          PYEOF
+          git rm --quiet ".github/workflows/site-hero-placeholder-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Hero slide 2: dark panel instead of the removed image" || echo "nothing to commit"
+          git push
