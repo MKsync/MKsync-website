@@ -1,0 +1,58 @@
+name: site-remove-project-cards-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove stock project cards and unused stock files
+        run: |
+          python3 - <<'PYEOF'
+          import re, pathlib
+
+          def remove_card(s, imgname):
+              i = s.find(imgname)
+              if i < 0:
+                  return s, 'notfound'
+              start = s.rfind('<div class="col-', 0, i)
+              if start < 0:
+                  return s, 'nocol'
+              depth = 0
+              j = start
+              tag = re.compile(r'<div\b[^>]*>|</div\s*>', re.I)
+              while True:
+                  m = tag.search(s, j)
+                  if not m:
+                      return s, 'unbalanced'
+                  if m.group(0).startswith('</'):
+                      depth -= 1
+                      if depth == 0:
+                          return s[:start] + s[m.end():], 'ok'
+                  else:
+                      depth += 1
+                  j = m.end()
+
+          for path in ('index.html', 'ar/index.html'):
+              p = pathlib.Path(path)
+              s = p.read_text(encoding='utf-8')
+              for img in ('project-2.jpg', 'project-3.jpg', 'project-5.jpg'):
+                  s, st = remove_card(s, img)
+                  print(path, img, st)
+              p.write_text(s, encoding='utf-8')
+              print(path, 'cards left', s.count('project-item'))
+          print('done')
+          PYEOF
+          for f in team-1.jpg team-2.jpg team-3.jpg team-4.jpg testimonial-1.jpg testimonial-2.jpg testimonial-3.jpg testimonial-4.jpg blog-1.jpg blog-2.jpg blog-3.jpg admin.jpg old.jpg "old 2.jpg" "team-1 old.jpg"; do
+            git rm --quiet "img/$f" || echo "skip $f"
+          done
+          git rm --quiet ".github/workflows/site-remove-project-cards-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Remove stock project cards from homepage; delete unused stock images" || echo "nothing to commit"
+          git push
