@@ -1,0 +1,52 @@
+name: site-remove-project-cards2-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the three stock project cards (EN)
+        run: |
+          python3 - <<'PYEOF' > /tmp/diag.txt 2>&1
+          import re, pathlib
+          for path in ('index.html', 'ar/index.html'):
+              p = pathlib.Path(path)
+              s = p.read_text(encoding='utf-8')
+              for img in ('project-2.jpg', 'project-3.jpg', 'project-5.jpg'):
+                  i = s.find(img)
+                  if i < 0:
+                      print(path, img, 'notfound'); continue
+                  start = s.rfind('<div class="col-', 0, i)
+                  if start < 0:
+                      print(path, img, 'nocol'); continue
+                  depth = 0; j = start
+                  tag = re.compile(r'<div\b[^>]*>|</div\s*>', re.I)
+                  res = None
+                  while True:
+                      m = tag.search(s, j)
+                      if not m:
+                          res = 'unbalanced'; break
+                      if m.group(0).startswith('</'):
+                          depth -= 1
+                          if depth == 0:
+                              s = s[:start] + s[m.end():]; res = 'ok'; break
+                      else:
+                          depth += 1
+                      j = m.end()
+                  print(path, img, res)
+              p.write_text(s, encoding='utf-8')
+              print(path, 'cards', s.count('project-item'))
+          PYEOF
+          cat /tmp/diag.txt
+          DIAG=$(tr '\n' ';' < /tmp/diag.txt)
+          git rm --quiet ".github/workflows/site-remove-project-cards2-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Remove stock project cards (EN retry)" -m "diag: $DIAG" || echo "nothing to commit"
+          git push
