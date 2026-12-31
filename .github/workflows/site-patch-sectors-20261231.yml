@@ -1,0 +1,229 @@
+name: site-patch-sectors-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sector FAQs + FortiGate licensing section
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+
+          MARK = '<!-- sector-faq-specific -->'
+
+
+          def rd(p):
+              return pathlib.Path(p).read_text(encoding='utf-8')
+
+
+          def wr(p, s):
+              pathlib.Path(p).write_text(s, encoding='utf-8')
+
+
+          def block(head, qa, svc_head, services, ar=False):
+              arrow = 'left' if ar else 'right'
+              qs = '\n'.join('                <div class="mb-4">\n                    <h4 class="mb-2">%s</h4>\n                    <p class="mb-0">%s</p>\n                </div>' % (q, a) for q, a in qa)
+              sv = '\n'.join('                    <li class="mb-2"><a href="%s" class="text-secondary">%s <i class="fas fa-arrow-%s ms-1"></i></a></li>' % (h, l, arrow) for h, l in services)
+              return '''    %s
+              <section class="container py-5">
+                  <div class="row">
+                      <div class="col-lg-10">
+                          <h2 class="mb-4">%s</h2>
+          %s
+                          <h4 class="mb-3 mt-4">%s</h4>
+                          <ul class="list-unstyled mb-0">
+          %s
+                          </ul>
+                      </div>
+                  </div>
+              </section>
+
+          ''' % (MARK, head, qs, svc_head, sv)
+
+
+          EN = {
+              'sector/clinics.html': (
+                  'Sector questions',
+                  [
+                      ('Patient records live on one PC at reception. What should we fix first?',
+                       'Three things, in this order: give every staff member their own login so the record shows who opened what; move the patient files onto a machine that is not also used for browsing and email; and take a daily backup to a second place, not the same PC. Most of what goes wrong in small clinics is one of those three.'),
+                      ('Our imaging machine only runs on an old Windows version. Do we have to replace it?',
+                       'Not necessarily. It can be isolated instead: no internet, its own network segment, no shared USB sticks, and an image backup so you can restore it when the disk fails. Replacing it is a separate decision, usually driven by the software vendor ending support, not by the age of the machine.'),
+                      ('Do patient files have to stay inside Egypt?',
+                       'That is a legal question for your counsel, not an IT one. What we can do is give you the facts: which system stores what, which provider holds a copy, and where that copy physically sits. Then the decision is made on facts rather than on how a provider describes it.'),
+                  ],
+                  'Services that fit a clinic',
+                  [('/service/cybersecurity', 'Network and data security'),
+                   ('/service/it-support-cairo', 'IT support for the clinic'),
+                   ('/service/it-outsourcing', 'Outsourced IT contract')],
+              ),
+              'sector/contracting.html': (
+                  'Sector questions',
+                  [
+                      ('Our sites are in different governorates and each one buys its own internet. How do they stay connected to head office?',
+                       'Each site keeps its own line, and a site-to-site VPN runs over it to head office. What matters is one address plan for the whole company and a written rule for who can reach what, so a site engineer opens the project folder the same way from Aswan as from Cairo. The site does not need its own server.'),
+                      ('Site engineers send drawings and BOQs from personal email. Is that a real problem?',
+                       'Yes, for two reasons: nobody can say which file is the latest, and the file leaves the company with the engineer. The minimum fix is a company account per engineer, one shared project folder with version history, and a rule that the shared folder is the source of truth for anything a client will see.'),
+                      ('We lose the internet at a site and the whole team stops. What is the cheapest way to survive a day?',
+                       'A second line from a different provider, or a 4G router set to take over automatically. On top of that, the files the site needs that day should be available locally, not only on head office servers. This costs far less than a stopped site, and it is the first thing we check before adding anything else.'),
+                  ],
+                  'Services that fit a contracting company',
+                  [('/service/network-infrastructure', 'Site-to-site networks and cabling'),
+                   ('/service/it-outsourcing', 'Outsourced IT contract'),
+                   ('/service/cybersecurity', 'Network and data security')],
+              ),
+              'sector/factories.html': (
+                  'Sector questions',
+                  [
+                      ('Can the production line network share the office network?',
+                       'No. The line stays on its own segment, and only the specific traffic the line actually needs crosses between the two. PLCs and engineering workstations should have no direct path to the internet. The cost of doing this is a switch configuration and a firewall rule set; the cost of not doing it is a stopped line.'),
+                      ('A machine vendor wants remote access to support the line. How do we allow that safely?',
+                       'Give access to that one machine, for a defined window, with the session logged, and close it when the job is done. Never a shared password, and never a route into the rest of the plant. Write down who approved it and when, because the next request will come at 11 pm.'),
+                      ('Our ERP server and the line controllers sit in the same room. Where do we start?',
+                       'With an inventory, not with a purchase: which systems talk to each other, and which of them cannot be down for an hour. Then separate the two groups, and back up the configuration of the controllers, not only the servers. A line controller's configuration is usually the thing nobody has a copy of.'),
+                  ],
+                  'Services that fit a factory',
+                  [('/service/network-infrastructure', 'Industrial network separation'),
+                   ('/service/cybersecurity', 'Network and data security'),
+                   ('/service/it-outsourcing', 'Outsourced IT contract')],
+              ),
+              'sector/schools.html': (
+                  'Sector questions',
+                  [
+                      ('Students bring their own laptops and phones. How do we give them internet without exposing the admin network?',
+                       'Separate the student and guest network from the admin, finance and exam networks, with no route between them. One network for students, one for staff, one for the systems that matter. That single change removes most of the risk that comes with hundreds of personal devices on the same network.'),
+                      ('Exam results and staff files are on the principal\'s PC. What is the minimum we should do?',
+                       'Move those files to a shared location with a named account for each person who needs them, take a daily backup that is not on that PC, and write down who may open what. The PC can stay for daily work, but it should stop being the only copy of anything.'),
+                      ('The computer lab is eight years old. Repair or replace?',
+                       'Decide per machine against what the curriculum actually runs. A lab that only uses a browser and office software often survives with an SSD and more memory. Anything running specialised software needs to be checked against that software\'s current requirements first, because that is what sets the real minimum.'),
+                  ],
+                  'Services that fit a school',
+                  [('/service/network-infrastructure', 'Networks and campus Wi-Fi'),
+                   ('/service/it-support-cairo', 'IT support for the school'),
+                   ('/service/cybersecurity', 'Network and data security')],
+              ),
+          }
+
+          AR = {
+              'ar/sector/clinics.html': (
+                  'أسئلة خاصة بالعيادة',
+                  [
+                      ('ملفات المرضى على جهاز واحد في الاستقبال. نبدأ بإيه؟',
+                       'تلات حاجات بالترتيب: حساب لوحده لكل موظف عشان الملف يبان مين فتحه؛ نقل ملفات المرضى على جهاز مش مستخدم في التصفح والإيميل؛ وباك أب يومي على مكان تاني مش نفس الجهاز. أغلب اللي بيحصل في العيادات الصغيرة واحد من التلاتة دول.'),
+                      ('جهاز الأشعة عندنا شغال على نسخة ويندوز قديمة. لازم نغيّره؟',
+                       'مش بالضرورة. ينفع نعزله: من غير إنترنت، على شبكة منفصلة، من غير فلاشات مشتركة، ومعه نسخة باك أب تقدر ترجّعها لو الهارد باظ. تغيير الجهاز قرار تاني، وعادةً بيبقى سببه إن المورّد وقف دعم السوفت، مش عمر الجهاز.'),
+                      ('ملفات المرضى لازم تفضل جوه مصر؟',
+                       'ده سؤال قانوني لمحاميكم، مش سؤال IT. اللي نقدر نعمله إننا نقولكم الحقائق: أنهي نظام بيخزن إيه، وأنهي مزوّد معاه نسخة، والنسخة دي فيزيائيًا فين. ساعتها القرار يبقى مبني على حقائق مش على وصف المزوّد لنفسه.'),
+                  ],
+                  'خدمات بتناسب العيادة',
+                  [('/ar/service/cybersecurity', 'أمن الشبكة والبيانات'),
+                   ('/ar/service/it-support-cairo', 'دعم فني للعيادة'),
+                   ('/ar/service/it-outsourcing', 'عقد إدارة IT')],
+              ),
+              'ar/sector/contracting.html': (
+                  'أسئلة خاصة بشركات المقاولات',
+                  [
+                      ('مواقعنا في محافظات مختلفة وكل موقع بيجيب إنترنت لوحده. إزاي يفضلوا متوصلين بالمكتب الرئيسي؟',
+                       'كل موقع يفضل على خطه، وفوقه VPN بين الموقع والمكتب الرئيسي. المهم تخطيط عناوين واحد للشركة كلها، وقاعدة مكتوبة لمين يوصل لإيه، عشان مهندس الموقع يفتح فولدر المشروع بنفس الطريقة من أسوان زي القاهرة. الموقع مش محتاج سيرفر بتاعه.'),
+                      ('مهندسين المواقع بيبعتوا المخططات والمقايسات من إيميلات شخصية. ده مشكلة حقيقية؟',
+                       'أيوه، لسببين: محدش يقدر يقول أنهي نسخة هي الأخيرة، والملف بيخرج من الشركة مع المهندس. أقل حل: إيميل شركة لكل مهندس، فولدر مشروع مشترك فيه تاريخ نسخ، وقاعدة إن الفولدر المشترك هو المرجع لأي حاجة العميل هيشوفها.'),
+                      ('النت بيقطع في موقع فالفريق كله يقف. أرخص طريقة نعدي بيها يوم؟',
+                       'خط تاني من مزوّد مختلف، أو راوتر 4G بيشتغل لوحده لو الخط الأول وقع. وفوقهم، الملفات اللي الموقع محتاجها في اليوم ده تكون موجودة محليًا مش على سيرفرات المكتب بس. التكلفة أقل بكتير من يوم موقع واقف، وده أول حاجة بنشوفها قبل أي حاجة تانية.'),
+                  ],
+                  'خدمات بتناسب شركة مقاولات',
+                  [('/ar/service/network-infrastructure', 'شبكات بين المواقع والتمديدات'),
+                   ('/ar/service/it-outsourcing', 'عقد إدارة IT'),
+                   ('/ar/service/cybersecurity', 'أمن الشبكة والبيانات')],
+              ),
+              'ar/sector/factories.html': (
+                  'أسئلة خاصة بالمصانع',
+                  [
+                      ('ينفع شبكة خط الإنتاج تبقى على نفس شبكة المكتب؟',
+                       'لأ. الخط يفضل على شبكة منفصلة، واللي يعدّي بينهم هو الترافيك المحدد اللي الخط محتاجه بس. والـPLC ومحطات المهندسين مفيهاش مسار مباشر للإنترنت. تكلفة الفصل ده إعداد سويتش وقواعد فايروول؛ تكلفة عدم فصله خط إنتاج واقف.'),
+                      ('مورّد ماكينة عايز يدخل عن بعد يدعم الخط. نسمح بده إزاي من غير ما نفتح الشبكة كلها؟',
+                       'دخول للماكينة دي بس، في وقت محدد، والجلسة متسجلة، وتتقفل أول ما الشغل يخلص. مش باسورد مشترك، ومش مسار لباقي المصنع. واكتب مين وافق وإمتى، لأن الطلب الجاي هييجي 11 بالليل.'),
+                      ('سيرفر الـERP ووحدات التحكم في نفس الغرفة. نبدأ منين؟',
+                       'بحصر، مش بشراء: أنهي أنظمة بتتكلم مع بعضها، وأنهي واحد منها مينفعش يقف ساعة. بعد كده نفصل المجموعتين، وناخد باك أب لإعدادات وحدات التحكم نفسها مش للسيرفرات بس. إعدادات وحدة التحكم عادةً هي الحاجة اللي محدش معاه نسخة منها.'),
+                  ],
+                  'خدمات بتناسب المصنع',
+                  [('/ar/service/network-infrastructure', 'فصل شبكة الإنتاج'),
+                   ('/ar/service/cybersecurity', 'أمن الشبكة والبيانات'),
+                   ('/ar/service/it-outsourcing', 'عقد إدارة IT')],
+              ),
+              'ar/sector/schools.html': (
+                  'أسئلة خاصة بالمدارس',
+                  [
+                      ('الطلبة بيجيبوا لابتوبات وموبايلات. نديهم إنترنت إزاي من غير ما نعرض شبكة الإدارة؟',
+                       'افصل شبكة الطلبة والزوار عن شبكة الإدارة والحسابات والامتحانات، ومن غير أي مسار بينهم. شبكة للطلبة، وشبكة للمدرسين، وشبكة للأنظمة المهمة. التغيير الواحد ده بيشيل أغلب الخطر اللي بييجي مع مئات الأجهزة الشخصية على نفس الشبكة.'),
+                      ('نتايج الامتحانات وملفات المدرسين على جهاز المدير. أقل حاجة نعملها إيه؟',
+                       'انقل الملفات على مكان مشترك بحساب لكل واحد محتاجها، وخد باك أب يومي مش على نفس الجهاز، واكتب مين يفتح إيه. الجهاز يفضل للشغل اليومي، بس يبطل يكون النسخة الوحيدة من أي حاجة.'),
+                      ('معمل الكمبيوتر عنده 8 سنين. نصلّح ولا نغيّر؟',
+                       'قرر لكل جهاز على حسب اللي المنهج بيشغّله فعلًا. معمل بيستخدم متصفح وأوفيس بس بيعيش مع SSD ورام أكتر. أي جهاز بيشغّل برنامج متخصص لازم يتقارن بمتطلبات البرنامج الحالية الأول، لأنها هي اللي بتحدد الحد الأدنى الحقيقي.'),
+                  ],
+                  'خدمات بتناسب المدرسة',
+                  [('/ar/service/network-infrastructure', 'الشبكات وواي فاي الحرم'),
+                   ('/ar/service/it-support-cairo', 'دعم فني للمدرسة'),
+                   ('/ar/service/cybersecurity', 'أمن الشبكة والبيانات')],
+              ),
+          }
+
+          UTP_AR = '''    <!-- utp-licensing -->
+              <section class="container py-5">
+                  <div class="row">
+                      <div class="col-lg-10">
+                          <h2 class="mb-3">التراخيص السنوية: إيه اللي بيقف لما تخلص</h2>
+                          <p>الفايروول من غير تراخيص FortiGuard بيفضل جدار حماية أساسي: بيفلتر بالـIP والبورت، لكن مفيش IPS ولا مكافحة فيروسات ولا فلترة مواقع ولا منع تطبيقات. الحاجات دي هي اللي بتشتغل بالاشتراك السنوي، وهي اللي بتفرق بين جهاز بيحمي فعلًا وجهاز بيعدّي الترافيك بس.</p>
+                          <p>التراخيص بتتشرى لمدة سنة أو 3 سنين، وبتيجي إما باقة واحدة (UTP أو ATP أو Enterprise) أو كل خدمة لوحدها. الفرق بين الباقات إن كل واحدة بتضم عدد خدمات أكتر — مش إن الجهاز نفسه بيتغير. وده أكتر حاجة بتتلخبط وقت المقارنة بين عرضين: نفس الموديل، وسعر مختلف جدًا، والفرق في الباقة مش في الجهاز.</p>
+                          <p>عشان كده بنكتب في العرض قايمة التراخيص بالاسم والمدة، وإيه اللي هيقف بالظبط لو مجددتش. وقبل التجديد بنراجع معاك حاجتين: هل الموديل ده لسه مناسب لحجم الشبكة، ولا الأفضل ترقية الموديل مع التجديد؛ وإيه الخدمات اللي فعلاً بتستخدمها من القايمة، عشان مش تدفع في حاجة مش شغالة.</p>
+                          <p class="mb-0 small text-secondary">شهادة Fortinet Authorized Reseller لـ2026 موجودة على <a href="/ar/partner/fortinet" class="text-secondary">صفحة شريك Fortinet</a>.</p>
+                      </div>
+                  </div>
+              </section>
+
+          '''
+
+
+          def insert(path, blk):
+              s = rd(path)
+              if MARK in s:
+                  print(path, 'already')
+                  return
+              i = s.find('<!-- Footer Start -->')
+              if i < 0:
+                  print(path, 'FOOTER ANCHOR MISSING')
+                  return
+              wr(path, s[:i] + blk + s[i:])
+              print(path, 'inserted')
+
+
+          for path, (head, qa, svc_head, services) in EN.items():
+              insert(path, block(head, qa, svc_head, services))
+
+          for path, (head, qa, svc_head, services) in AR.items():
+              insert(path, block(head, qa, svc_head, services, ar=True))
+
+          s = rd('ar/service/fortinet-fortigate.html')
+          if '<!-- utp-licensing -->' in s:
+              print('fortinet already')
+          else:
+              i = s.find('<!-- Footer Start -->')
+              if i < 0:
+                  print('fortinet FOOTER MISSING')
+              else:
+                  wr('ar/service/fortinet-fortigate.html', s[:i] + UTP_AR + s[i:])
+                  print('fortinet inserted')
+
+          print('done')
+          PYEOF
+          git rm --quiet ".github/workflows/site-patch-sectors-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Sector-specific FAQs (8 pages) + FortiGate licensing section (AR)" || echo "nothing to commit"
+          git push
