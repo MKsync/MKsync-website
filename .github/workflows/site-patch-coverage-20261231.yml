@@ -1,0 +1,122 @@
+name: site-patch-coverage-20261231
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Widen IT outsourcing coverage to all Egypt
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, re
+
+          def rd(p):
+              return pathlib.Path(p).read_text(encoding='utf-8')
+
+          def wr(p, s):
+              pathlib.Path(p).write_text(s, encoding='utf-8')
+
+          def sub(path, old, new, label, limit=0):
+              s = rd(path)
+              if new in s:
+                  print(path, label, 'already'); return
+              n = s.count(old)
+              if n == 0:
+                  print(path, label, 'ANCHOR MISSING'); return
+              s = s.replace(old, new) if limit == 0 else s.replace(old, new, limit)
+              wr(path, s)
+              print(path, label, 'replaced', n)
+
+          EN = 'service/it-outsourcing.html'
+          AR = 'ar/service/it-outsourcing.html'
+
+          # 1) coverage sentence (FAQ answer + body paragraph)
+          sub(EN,
+              'We serve offices and factories in Cairo and Giza. For another location, message us on WhatsApp with the address and we will confirm.',
+              'We serve offices and factories anywhere in Egypt. Our engineers are based in Cairo, support is delivered remotely for every governorate, and on-site visits are arranged by agreement - message us on WhatsApp with the address and we will confirm.',
+              'en-coverage')
+
+          sub(AR,
+              'بنخدم مكاتب ومصانع في القاهرة والجيزة. لو الموقع في مكان تاني، ابعتلنا العنوان على واتساب ونأكد لك',
+              'بنخدم مكاتب ومصانع في كل محافظات مصر. المهندسين بتوعنا مقرهم القاهرة، والدعم بيتم عن بعد لكل محافظة، والزيارات الميدانية بتتنسق بالاتفاق - ابعتلنا العنوان على واتساب ونأكد لك',
+              'ar-coverage')
+
+          # 2) intro sentence
+          sub(EN,
+              'We serve offices and factories in Cairo and Giza, with one accountable partner instead of several freelancers.',
+              'We serve offices and factories across Egypt, with one accountable partner instead of several freelancers.',
+              'en-intro')
+
+          sub(AR,
+              'بنخدم المكاتب والمصانع في القاهرة والجيزة، مع شريك واحد مسؤول بدل مهندسين متفرقين.',
+              'بنخدم المكاتب والمصانع في كل محافظات مصر، مع شريك واحد مسؤول بدل مهندسين متفرقين.',
+              'ar-intro')
+
+          # 3) meta descriptions
+          sub(EN, 'IT outsourcing and managed IT services in Cairo:', 'IT outsourcing and managed IT services across Egypt:', 'en-meta')
+          sub(AR, 'خدمات إدارة IT في القاهرة:', 'خدمات إدارة IT في مصر:', 'ar-meta')
+
+          # 4) schema areaServed -> all governorates
+          GOVS = '["Cairo", "Giza", "Qalyubia", "Alexandria", "Beheira", "Kafr El Sheikh", "Gharbia", "Monufia", "Dakahlia", "Damietta", "Sharqia", "Port Said", "Ismailia", "Suez", "Fayoum", "Beni Suef", "Minya", "Asyut", "Sohag", "Qena", "Luxor", "Aswan", "New Valley", "Matrouh", "Red Sea", "North Sinai", "South Sinai", "Egypt"]'
+          for path in (EN, AR):
+              s = rd(path)
+              m = re.search(r'"areaServed":\s*\[[^\]]*\]', s)
+              if not m:
+                  print(path, 'schema ANCHOR MISSING')
+              elif m.group(0) == '"areaServed": ' + GOVS:
+                  print(path, 'schema already')
+              else:
+                  s = s[:m.start()] + '"areaServed": ' + GOVS + s[m.end():]
+                  wr(path, s)
+                  print(path, 'schema updated')
+
+          # 5) visible coverage block before footer
+          block_en = '''    <!-- coverage-all-egypt -->
+              <section class="container py-5">
+                  <div class="row">
+                      <div class="col-lg-10">
+                          <h2 class="mb-3">Where we work</h2>
+                          <p class="mb-3">Our engineers are based in Cairo. Support is delivered remotely to companies in every governorate, and on-site visits are arranged by agreement - message us on WhatsApp with the address and we will confirm.</p>
+                          <p class="mb-0 small text-secondary">Greater Cairo: Cairo, Giza, Qalyubia. Delta and canal: Alexandria, Beheira, Kafr El Sheikh, Gharbia, Monufia, Dakahlia, Damietta, Sharqia, Port Said, Ismailia, Suez. Upper Egypt: Fayoum, Beni Suef, Minya, Asyut, Sohag, Qena, Luxor, Aswan, New Valley. Coasts and Sinai: Matrouh, Red Sea, North Sinai, South Sinai.</p>
+                      </div>
+                  </div>
+              </section>
+          '''
+
+          block_ar = '''    <!-- coverage-all-egypt -->
+              <section class="container py-5">
+                  <div class="row">
+                      <div class="col-lg-10">
+                          <h2 class="mb-3">بنشتغل فين</h2>
+                          <p class="mb-3">المهندسين بتوعنا مقرهم القاهرة. الدعم بيتم عن بعد لشركات في كل محافظات مصر، والزيارات الميدانية بتتنسق بالاتفاق - ابعتلنا العنوان على واتساب ونأكد لك.</p>
+                          <p class="mb-0 small text-secondary">القاهرة الكبرى: القاهرة، الجيزة، القليوبية. الدلتا والقناة: الإسكندرية، البحيرة، كفر الشيخ، الغربية، المنوفية، الدقهلية، دمياط، الشرقية، بورسعيد، الإسماعيلية، السويس. الصعيد: الفيوم، بني سويف، المنيا، أسيوط، سوهاج، قنا، الأقصر، أسوان، الوادي الجديد. السواحل وسيناء: مطروح، البحر الأحمر، شمال سيناء، جنوب سيناء.</p>
+                      </div>
+                  </div>
+              </section>
+          '''
+
+          for path, block in ((EN, block_en), (AR, block_ar)):
+              s = rd(path)
+              if 'coverage-all-egypt' in s:
+                  print(path, 'block already')
+                  continue
+              i = s.find('<!-- Footer Start -->')
+              if i < 0:
+                  print(path, 'FOOTER ANCHOR MISSING')
+                  continue
+              wr(path, s[:i] + block + s[i:])
+              print(path, 'block inserted')
+
+          print('done')
+          PYEOF
+          git rm --quiet ".github/workflows/site-patch-coverage-20261231.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "IT outsourcing: coverage across all Egyptian governorates (EN+AR)" || echo "nothing to commit"
+          git push
