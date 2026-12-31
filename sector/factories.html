@@ -371,6 +371,33 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does separating OT from IT mean?", "acceptedAnswer": {"@type": "Answer", "text": "Production and control equipment sit on their own network with no direct path to the office network or the internet. Only the traffic that is needed is allowed, under known rules."}}, {"@type": "Question", "name": "Do you work with our machine vendor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We agree addresses, protocols and permissions with them so a change does not affect the warranty or the running line."}}, {"@type": "Question", "name": "Our network is old. Does it all need replacing?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. We assess and prioritise: what threatens production first, then improvements in stages."}}, {"@type": "Question", "name": "Is the cabling documented?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We hand over a map of the network, cabling and addressing, which saves a lot of time on any later maintenance."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.mksync-eg.com/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.mksync-eg.com/service"}, {"@type": "ListItem", "position": 3, "name": "Factories and industrial companies", "item": "https://www.mksync-eg.com/sector/factories"}]}</script>
 <!-- Sector Page End -->
+    <!-- sector-faq-specific -->
+    <section class="container py-5">
+        <div class="row">
+            <div class="col-lg-10">
+                <h2 class="mb-4">Sector questions</h2>
+                <div class="mb-4">
+                    <h4 class="mb-2">Can the production line network share the office network?</h4>
+                    <p class="mb-0">No. The line stays on its own segment, and only the specific traffic the line actually needs crosses between the two. PLCs and engineering workstations should have no direct path to the internet. The cost of doing this is a switch configuration and a firewall rule set; the cost of not doing it is a stopped line.</p>
+                </div>
+                <div class="mb-4">
+                    <h4 class="mb-2">A machine vendor wants remote access to support the line. How do we allow that safely?</h4>
+                    <p class="mb-0">Give access to that one machine, for a defined window, with the session logged, and close it when the job is done. Never a shared password, and never a route into the rest of the plant. Write down who approved it and when, because the next request will come at 11 pm.</p>
+                </div>
+                <div class="mb-4">
+                    <h4 class="mb-2">Our ERP server and the line controllers sit in the same room. Where do we start?</h4>
+                    <p class="mb-0">With an inventory, not with a purchase: which systems talk to each other, and which of them cannot be down for an hour. Then separate the two groups, and back up the configuration of the controllers, not only the servers. The configuration of a line controller is usually the thing nobody has a copy of.</p>
+                </div>
+                <h4 class="mb-3 mt-4">Services that fit a factory</h4>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="/service/network-infrastructure" class="text-secondary">Industrial network separation <i class="fas fa-arrow-right ms-1"></i></a></li>
+                    <li class="mb-2"><a href="/service/cybersecurity" class="text-secondary">Network and data security <i class="fas fa-arrow-right ms-1"></i></a></li>
+                    <li class="mb-2"><a href="/service/it-outsourcing" class="text-secondary">Outsourced IT contract <i class="fas fa-arrow-right ms-1"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
 <!-- Footer Start -->
     <div class="container-fluid footer bg-dark wow fadeIn"
         data-wow-delay=".3s">
