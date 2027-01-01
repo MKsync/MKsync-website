@@ -1,0 +1,32 @@
+name: site-perf4-20270102
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load Google Fonts without blocking render
+        run: |
+          python3 - <<'PYEOF'
+          import re, pathlib
+          n = 0
+          repl = '<link rel="preload" as="style" href="\\1" onload="this.rel=\'stylesheet\'">\n    <noscript><link href="\\1" rel="stylesheet"></noscript>'
+          for p in pathlib.Path('.').rglob('*.html'):
+              s = p.read_text(encoding='utf-8'); o = s
+              s = re.sub(r'<link\s+href="(https://fonts\.googleapis\.com/css2[^"]*)"\s+rel="stylesheet">', repl, s)
+              if s != o:
+                  p.write_text(s, encoding='utf-8'); n += 1
+          print('pages updated', n)
+          PYEOF
+          grep -c "preload" index.html || true
+          git rm --quiet ".github/workflows/site-perf4-20270102.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Performance: preload Google Fonts stylesheet instead of render-blocking link" || echo "nothing to commit"
+          git push
