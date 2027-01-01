@@ -762,10 +762,26 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 31 ديسمبر 2026.</p>
+                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 1 يناير 2027.</p>
                 <p class="text-center mb-4"><a href="/ar/blog/it-support-contract" class="text-primary fw-bold">دليل جديد: إيه اللي لازم يكون في عقد دعم IT وإيه اللي الشركات بتنساه <i class="fas fa-arrow-left ms-1"></i></a></p>
                 
 
+<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="cisa-kev-eight-flaws-2026-12-30">
+                    <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">1 يناير 2027</small></div>
+                    <h2>8 ثغرات متأكد إنها بتتستغل فعلًا، ومهلة الترقيع 2 يناير</h2>
+                    <p>وكالة الأمن السيبراني وأمن البنية التحتية الأمريكية (CISA) ضافت الأربع 30 ديسمبر 8 ثغرات لقايمة الثغرات المستغلة فعليًا (KEV): تلاتة في Trellix HX Console، وواحدة في VMware vCenter بتاعة Broadcom، وأربعة في PaperCut NG وMF. القايمة دي هي ليستة الوكالة للثغرات اللي بتقول إنها بتتستغل في هجمات حقيقية، والجهات الفيدرالية اتطلب منها ترقّع 6 من الـ8 قبل 2 يناير 2027 والاتنين الباقيين قبل 13 يناير.</p>
+                    <p>ثغرة vCenter رقمها CVE-2026-149566 ودرجة خطورتها 7.2، وهي command injection في مسار sendmail، بمعنى إن مهاجم عنده وصول للشبكة وصلاحيات أدمن يقدر ينفّذ أوامر على سيرفر vCenter. Broadcom نزّلت الترقيع يوم 17 ديسمبر في إصدارات vCenter 9.1.2.0100 و9.0.2.0400 و8.0 U3n، وقالت إن مفيش حل بديل، وما ذكرتش في التحذير إن الثغرة بتتستغل. CISA ضافتها للقايمة بعدها بأسبوعين. ودي تالت ثغرة vCenter تتعلّم كمستغلة في شهرين.</p>
+                    <p>ثغرات PaperCut الأربعة هي الأقرب لمكتب عادي، لأن سيرفر الطباعة غالبًا بيفضل مفتوح على الإنترنت عشان الناس تطبع من برّه. PaperCut قالت إنها على علم بعدد صغير من الهجمات على سيرفرات مكشوفة على الإنترنت، ووصفت هجمات بمساعدة الذكاء الاصطناعي على سيرفرات NG وMF المكشوفة، ونصحت بالترقية أو بقطع الوصول من الإنترنت لحد ما تترقّع. الثغرة CVE-2026-94182 بدرجة 9.3 هي ضعف في المصادقة في واجهة Release Station XML-RPC وممكن تدّي مهاجم من غير تسجيل دخول توكن مصادقة صالح. والشركة نشرت علامات تتشيك عليها: حسابات أدمن غريبة، scan actions أو site servers محدش يعرفها، بلجنات مش متوقعة في مجلد server/lib-ext، واتصالات من سيرفر التطبيق لعناوين غريبة.</p>
+                    <p>وثغرات Trellix HX Console التلاتة (9.2 و9.2 و10.0) اتستغلت كـzero-days على عدد صغير من عملاء HX في أول ديسمبر. وCISA بتقول إن اتنين منهم ممكن يتربطوا بالتالتة عشان يتخطى المصادقة ويتنفّذ كود على الجهاز.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> vCenter وسيرفر طباعة وكونسول حماية للأجهزة دي بالظبط الحاجات اللي الشركة بتركبها مرة وبعدين تنساها. قاعدة جوه الشبكة، واللي بيديرها غالبًا اللي ركّبها، ونادرًا ما بتبقى على نفس جدول تحديث اللابتوبات. سيرفر طباعة مفتوح على الإنترنت عشان الموظفين يطبعوا من البيت بيبقى باب على نفس الشبكة اللي فيها الملفات وبرنامج المحاسبة. وقايمة KEV هي ليستة جرد مجانية: أي منتج عندك بيظهر فيها، لازم حد في الشركة يعرف إنتو شغالين على أنهي إصدار.</div>
+                    <p>تلات حاجات تستحق تعملها الأسبوع ده. الأول: بص في الجرد على vCenter وPaperCut NG/MF وTrellix HX Console واكتب إصدار كل واحد. التاني: رقّع للإصدارات المصلّحة، أو اقفل واجهة الإدارة من الإنترنت لحد ما تقدر. التالت: لو أي واحد منهم كان مكشوف على الإنترنت، اقرا اللوجات على العلامات اللي PaperCut نشرتها قبل ما تقرر إن مفيش حاجة حصلت.</p>
+                    <div class="news-sources"><small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA — قايمة الثغرات المستغلة</a>
+                        <a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html" target="_blank" rel="noopener">The Hacker News</a>
+                        <a href="https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/" target="_blank" rel="noopener">SecurityWeek</a>
+                    </div>
+                    <p class="mb-0 mt-3"><a href="/ar/service/cybersecurity">إدارة التحديثات ومراجعة الأمن</a></p>
+                </article>
 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="rivhit-accounting-outage-2026-12-27">
                     <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">31 ديسمبر 2026</small></div>
                     <h2>برنامج فواتير واحد وقع أيام، فشركات رجعت تكتب الإيصالات بإيديها</h2>
