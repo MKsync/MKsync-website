@@ -1,0 +1,138 @@
+name: site-passive-vendors-20270101
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cisco and storage in vendor line, passive section on networks page
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, re
+
+          EN_INTRO_OLD = re.compile(r'MKsync is an authorized partner of Microsoft, Fortinet and\s+Dell Technologies[\s\S]*?a quota\.')
+          EN_INTRO_NEW = ('MKsync is listed on Microsoft Marketplace, a Fortinet Authorized Reseller and a Dell\n'
+                          '                    Technologies Partner Program Authorized Tier Partner - and we design, supply,\n'
+                          '                    install and integrate solutions from the vendors below, recommending what fits\n'
+                          '                    your business, not what fits a quota.')
+
+          AR_INTRO_OLD = ('MKsync شريك معتمد لدى Microsoft و Fortinet و Dell Technologies. نصمم ونورّد ونركّب حلولاً من كبرى شركات التكنولوجيا في العالم، ونرشّح لك ما يناسب عملك فعلاً، وليس ما يحقق لنا مستهدفات البيع.')
+          AR_INTRO_NEW = ('MKsync مدرجة على Microsoft Marketplace، وموزّع معتمد (Authorized Reseller) لـFortinet، وشريك في برنامج Dell Technologies بفئة Authorized Tier. نصمم ونورّد ونركّب حلولاً من الموردين المذكورين أدناه، ونرشّح لك ما يناسب عملك فعلاً، وليس ما يحقق لنا مستهدفات البيع.')
+
+          EN_LINE = ('            <p class="text-center mt-4 mb-0"><strong class="text-primary">Networking:</strong> Cisco, Aruba, Ubiquiti, MikroTik &middot; '
+                     '<strong class="text-primary">Storage:</strong> QNAP, Synology, Dell, HPE &middot; '
+                     '<strong class="text-primary">Servers:</strong> Dell, HPE, Lenovo &middot; '
+                     '<strong class="text-primary">Security:</strong> Fortinet, Sophos, Kaspersky &middot; '
+                     '<strong class="text-primary">Backup &amp; virtualisation:</strong> Veeam &middot; '
+                     '<strong class="text-primary">CCTV:</strong> Hikvision, Dahua &middot; '
+                     '<strong class="text-primary">Power:</strong> APC by Schneider Electric</p>\n\n')
+
+          AR_LINE = ('            <p class="text-center mt-4 mb-0"><strong class="text-primary">الشبكات:</strong> Cisco وAruba وUbiquiti وMikroTik &middot; '
+                     '<strong class="text-primary">التخزين:</strong> QNAP وSynology وDell وHPE &middot; '
+                     '<strong class="text-primary">السيرفرات:</strong> Dell وHPE وLenovo &middot; '
+                     '<strong class="text-primary">الأمن:</strong> Fortinet وSophos وKaspersky &middot; '
+                     '<strong class="text-primary">الباك أب والـvirtualisation:</strong> Veeam &middot; '
+                     '<strong class="text-primary">الكاميرات:</strong> Hikvision وDahua &middot; '
+                     '<strong class="text-primary">الطاقة:</strong> APC من Schneider Electric</p>\n\n')
+
+          EN_SECTION = '''    <!-- passive-weight -->
+              <div class="container-fluid py-5">
+                  <div class="container">
+                      <div class="text-center mx-auto pb-4" style="max-width: 840px;">
+                          <h5 class="text-primary">Passive network work</h5>
+                          <h2>The cabling, fiber and racks that outlast every switch</h2>
+                          <p>Most of the network faults we get called to are not in a switch configuration. They are in a cable that was pulled in a hurry, a patch panel nobody labelled, or a rack with no room left to work in. This is the part of the job that has to last for years, so we run it as a service of its own, with its own testing and its own documentation.</p>
+                      </div>
+                      <div class="row g-4">
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">Structured cabling, CAT6 and CAT6A</h4><p class="mb-0">Designed per floor and per desk, pulled in trays and trunking, terminated on labelled patch panels and tested point by point.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">Fiber optics</h4><p class="mb-0">OM3 and OM4 links between floors, buildings and production areas, with splicing and light-loss test results handed over.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">Racks, patch panels and cable management</h4><p class="mb-0">A rack built so somebody can work inside it later: horizontal and vertical managers, spare capacity and cable lengths that reach.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">Containment and pathways</h4><p class="mb-0">Cable trays, trunking and floor boxes planned before the first cable is pulled, so nothing ends up hanging over a ceiling tile.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">Server room and data center fit-out</h4><p class="mb-0">Racks, power distribution, grounding and cooling for the server room, laid out so the next addition does not mean rebuilding it.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">Test reports and as-built documentation</h4><p class="mb-0">Copper certification, fiber loss results, labelled ports and a drawing that matches what is actually installed.</p></div></div></div>
+                      </div>
+                      <div class="row g-4 mt-2">
+                          <div class="col-md-4"><figure class="mb-0"><img src="/img/work/work-cabling.jpg" alt="Structured cabling before it is dressed into the rack" class="img-fluid rounded" loading="lazy"><figcaption class="small text-secondary mt-2">Structured cabling before it is dressed into the rack</figcaption></figure></div>
+                          <div class="col-md-4"><figure class="mb-0"><img src="/img/work/rack-01.jpg" alt="CAT.6 patch panel and Cisco switches with every port labelled" class="img-fluid rounded" loading="lazy"><figcaption class="small text-secondary mt-2">CAT.6 patch panel and Cisco switches, every port labelled</figcaption></figure></div>
+                          <div class="col-md-4"><figure class="mb-0"><img src="/img/work/rack-02.jpg" alt="Network rack installed and cabled by MKsync" class="img-fluid rounded" loading="lazy"><figcaption class="small text-secondary mt-2">A rack after we finished: patching, switching and routing in one frame</figcaption></figure></div>
+                      </div>
+                      <p class="mt-4 mb-0">Servers and storage we supply and install on the same job: QNAP and Synology NAS, Dell and HPE servers and storage arrays, set up with backup and monitoring from day one.</p>
+                  </div>
+              </div>
+
+          '''
+
+          AR_SECTION = '''    <!-- passive-weight -->
+              <div class="container-fluid py-5">
+                  <div class="container">
+                      <div class="text-center mx-auto pb-4" style="max-width: 840px;">
+                          <h5 class="text-primary">شغل الـpassive</h5>
+                          <h2>الكابلينج والفايبر والراك اللي بيعيش أطول من أي سويتش</h2>
+                          <p>أغلب أعطال الشبكة اللي بنتندب لها مش في إعداد السويتش. بتبقى في كابل اتشد على السريع، أو باتش بانل محدش سمّاه، أو راك مفيش فيه مكان تشتغل فيه. ده الجزء اللي لازم يعيش سنين، فبنتعامل معاه كخدمة لوحدها، ليها اختباراتها ومستنداتها.</p>
+                      </div>
+                      <div class="row g-4">
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">كابلينج منظم CAT6 وCAT6A</h4><p class="mb-0">مصمم لكل دور ولكل مكتب، ومشدود في مجاري وترنكات، ومتوصّل على باتش بانلات مسمّاة ومتختبر نقطة نقطة.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">فايبر أوبتك</h4><p class="mb-0">وصلات OM3 وOM4 بين الأدوار والمباني ومناطق الإنتاج، مع لحام وتقرير قياس الفقد الضوئي بيتسلّم مع الشغل.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">الراك والباتش بانل وتنظيم الكابلات</h4><p class="mb-0">راك مبني بطريقة تسمح لحد يشتغل جواه بعد كده: منظّمات أفقية ورأسية، ومساحة احتياطية، وأطوال كابلات تكفي.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">المجاري والمسارات</h4><p class="mb-0">تراي وترنك وصناديق أرضية بتتخطط قبل ما أول كابل يتشد، عشان مفيش حاجة تفضل مرمية فوق بلاطة السقف.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">تجهيز غرفة السيرفر والداتا سنتر</h4><p class="mb-0">راكات وتوزيع كهرباء وتأريض وتبريد لغرفة السيرفر، بتخطيط يخلي أي إضافة بعد كده مش محتاجة تبنيه من الأول.</p></div></div></div>
+                          <div class="col-md-6 col-lg-4"><div class="services-item bg-light h-100"><div class="p-4"><h4 class="mb-3">تقارير اختبار ومستندات as-built</h4><p class="mb-0">شهادة اختبار النحاس، ونتائج الفقد في الفايبر، والبورتات مسمّاة، ورسمة مطابقة لللي متركّب فعلاً.</p></div></div></div>
+                      </div>
+                      <div class="row g-4 mt-2">
+                          <div class="col-md-4"><figure class="mb-0"><img src="/img/work/work-cabling.jpg" alt="كابلينج منظم قبل ترتيبه على الراك" class="img-fluid rounded" loading="lazy"><figcaption class="small text-secondary mt-2">كابلينج منظم قبل ترتيبه على الراك</figcaption></figure></div>
+                          <div class="col-md-4"><figure class="mb-0"><img src="/img/work/rack-01.jpg" alt="باتش بانل CAT.6 وسويتشات Cisco وكل بورت متسمّى" class="img-fluid rounded" loading="lazy"><figcaption class="small text-secondary mt-2">باتش بانل CAT.6 وسويتشات Cisco، وكل بورت متسمّى</figcaption></figure></div>
+                          <div class="col-md-4"><figure class="mb-0"><img src="/img/work/rack-02.jpg" alt="راك شبكة مركّب ومربوط من MKsync" class="img-fluid rounded" loading="lazy"><figcaption class="small text-secondary mt-2">الراك بعد ما خلّصنا: باتش وسويتشات وراوتر في فريم واحد</figcaption></figure></div>
+                      </div>
+                      <p class="mt-4 mb-0">والسيرفرات والتخزين بنورّدها ونركّبها في نفس الشغل: أجهزة NAS من QNAP وSynology، وسيرفرات وأنظمة تخزين من Dell وHPE، بتتظبط بالباك أب والمراقبة من أول يوم.</p>
+                  </div>
+              </div>
+
+          '''
+
+
+          def patch_home(path, intro_old, intro_new, line):
+              p = pathlib.Path(path); s = p.read_text(encoding='utf-8')
+              if isinstance(intro_old, str):
+                  assert intro_old in s, (path, 'intro missing')
+                  s = s.replace(intro_old, intro_new, 1)
+              else:
+                  s2, n = intro_old.subn(intro_new, s, count=1)
+                  assert n == 1, (path, 'intro regex missed')
+                  s = s2
+              anchor = '            <div class="row g-4 mt-4 justify-content-center partner-creds">'
+              if 'Networking:</strong> Cisco' not in s and 'الشبكات:</strong> Cisco' not in s:
+                  i = s.find(anchor)
+                  assert i > 0, (path, 'creds anchor missing')
+                  s = s[:i] + line + s[i:]
+              p.write_text(s, encoding='utf-8')
+              print(path, 'vendors updated')
+
+
+          def patch_service(path, section, how_marker):
+              p = pathlib.Path(path); s = p.read_text(encoding='utf-8')
+              if 'passive-weight' in s:
+                  print(path, 'already'); return
+              lines = s.split('\n')
+              idx = next(i for i, l in enumerate(lines) if how_marker in l)
+              lines.insert(idx, section.rstrip('\n'))
+              p.write_text('\n'.join(lines), encoding='utf-8')
+              print(path, 'passive section inserted before line', idx)
+
+
+          patch_home('index.html', EN_INTRO_OLD, EN_INTRO_NEW, EN_LINE)
+          patch_home('ar/index.html', AR_INTRO_OLD, AR_INTRO_NEW, AR_LINE)
+          patch_service('service/network-infrastructure.html', EN_SECTION, '<h2>How we work</h2>')
+          patch_service('ar/service/network-infrastructure.html', AR_SECTION, '<h2>طريقة شغلنا</h2>')
+          print('done')
+          PYEOF
+          git rm --quiet ".github/workflows/site-passive-vendors-20270101.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Vendors: Cisco and storage line, documented partner wording; networks page: passive section EN+AR" || echo "nothing to commit"
+          git push
