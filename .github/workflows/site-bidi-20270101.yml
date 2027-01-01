@@ -1,0 +1,32 @@
+name: site-bidi-20270101
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Isolate Latin term in Arabic heading
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+          p = pathlib.Path('ar/service/network-infrastructure.html')
+          s = p.read_text(encoding='utf-8')
+          old = '<h4 class="mb-3">تقارير اختبار ومستندات as-built</h4>'
+          new = '<h4 class="mb-3">تقارير اختبار ومستندات <span dir="ltr">As-Built</span></h4>'
+          if old in s:
+              p.write_text(s.replace(old, new, 1), encoding='utf-8')
+              print('fixed')
+          else:
+              print('anchor missing')
+          PYEOF
+          git rm --quiet ".github/workflows/site-bidi-20270101.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Arabic networks page: isolate As-Built term" || echo "nothing to commit"
+          git push
