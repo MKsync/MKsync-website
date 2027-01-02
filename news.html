@@ -760,10 +760,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: January 1, 2027.</p>
+                <p class="text-center text-secondary mb-5">Selected technology and cybersecurity news that matters to your business. Every external story is confirmed by at least two trusted sources. Last updated: January 2, 2027.</p>
                 <p class="text-center mb-4"><a href="/blog/it-support-contract" class="text-primary fw-bold">New guide: what belongs in an IT support contract, and what companies leave out <i class="fas fa-arrow-right ms-1"></i></a></p>
                 
 
+<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="cisa-kev-halopsa-2027-01-01">
+                    <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">January 2, 2027</small></div>
+                    <h2>CISA says the HaloPSA flaw is being exploited, and the deadline is 3 January</h2>
+                    <p>The US Cybersecurity and Infrastructure Security Agency added CVE-2026-160777, known as Halo2Shell and scored 9.3, to its Known Exploited Vulnerabilities catalog on Thursday 31 December, and gave federal civilian agencies until 3 January 2027 to patch it. The catalog lists flaws the agency says are being used in real attacks, not flaws that could be.</p>
+                    <p>The flaw sits in the /api/Tickets endpoint. An attacker with no login can reach the trusted ticket-import function and run SQL with the database login's own permissions, which CISA says is enough to create an administrator API application, reset administrator passwords and delete tickets. Halo, the British company behind the platform, has acknowledged that it found exploitation against some unpatched self-hosted instances and told customers running their own copy to take it offline and update to 2.250.115 (stable) or 2.264.9 (beta). Threat intelligence firm Lupovis had already reported an actor targeting a single Halo tenant between 2 and 4 December using the same ticket-creation function.</p>
+                    <p>What makes this one travel is who runs the software. HaloPSA is a ticketing and service-desk platform, the system IT providers and internal IT teams use to hold tickets, contracts, assets and customer contacts. When a managed service provider runs it, one compromised instance can expose the provider's own customers, which is the supply-chain shape that turns a single patch into a week of phone calls.</p>
+                    <div class="news-why"><strong class="text-primary">Why it matters for your business:</strong> your support tickets are a map of your company: what broke, what you own, who has access to what, and who to call. If the platform holding that map is compromised at administrator level, the attacker does not need to break into your office network. Ask the question in the other direction too, and ask your IT provider which version of their ticketing system they run and whether it is reachable from the internet.</div>
+                    <p>Three things worth doing this week. First, if you run HaloPSA yourself, take it offline, patch to the fixed version, and check the logs for new administrator API applications, administrator password resets and deleted tickets. Second, if a provider handles your support, ask them for the version they run and whether the fix is applied - it is a fair question and a short answer. Third, keep the ticketing platform off the public internet where you can, and put it behind your VPN like the rest of your internal tools.</p>
+                    <div class="news-sources"><small class="text-secondary d-block mb-2">Sources:</small>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>
+                        <a href="https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html" target="_blank" rel="noopener">The Hacker News</a>
+                    </div>
+                    <p class="mb-0 mt-3"><a href="/service/cybersecurity">Patch management and security reviews</a></p>
+                </article>
 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="cisa-kev-eight-flaws-2026-12-30">
                     <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">Security</span><small class="news-date">January 1, 2027</small></div>
                     <h2>Eight flaws confirmed as exploited, and the patch deadline is 2 January</h2>

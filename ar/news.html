@@ -762,10 +762,24 @@ class="bg-light nav-fill btn btn-sm-square rounded-circle me-2">
         <!-- News Start -->
         <div class="container-fluid py-5">
             <div class="container" style="max-width: 900px;">
-                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 1 يناير 2027.</p>
+                <p class="text-center text-secondary mb-5">أخبار مختارة من عالم التكنولوجيا والأمن السيبراني تهم شركتك. كل خبر خارجي نتأكد منه من مصدرين موثوقين على الأقل. آخر تحديث: 2 يناير 2027.</p>
                 <p class="text-center mb-4"><a href="/ar/blog/it-support-contract" class="text-primary fw-bold">دليل جديد: إيه اللي لازم يكون في عقد دعم IT وإيه اللي الشركات بتنساه <i class="fas fa-arrow-left ms-1"></i></a></p>
                 
 
+<article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="cisa-kev-halopsa-2027-01-01">
+                    <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">2 يناير 2027</small></div>
+                    <h2>CISA بتقول إن ثغرة HaloPSA بتتستغل فعلًا، والمهلة 3 يناير</h2>
+                    <p>وكالة الأمن السيبراني وأمن البنية التحتية الأمريكية (CISA) ضافت الثغرة CVE-2026-160777 — المعروفة بـ«Halo2Shell» ودرجة خطورتها 9.3 — لقايمة الثغرات المستغلة فعليًا (KEV) يوم الخميس 31 ديسمبر، وحدّدت للجهات الفيدرالية مهلة 3 يناير 2027 عشان ترقّعها. القايمة دي بتضم الثغرات اللي الوكالة بتقول إنها بتتستغل في هجمات حقيقية، مش اللي ممكن تتستغل.</p>
+                    <p>الثغرة في نقطة /api/Tickets. مهاجم من غير تسجيل دخول يقدر يوصل لوظيفة استيراد التذاكر الموثوقة ويشغّل أوامر SQL بصلاحيات حساب قاعدة البيانات نفسه، وده — حسب CISA — كفاية إنه يعمل تطبيق API بصلاحيات أدمن، ويغيّر باسوردات الأدمن، ويمسح تذاكر. شركة Halo البريطانية صاحبة المنصة اعترفت إنها لقيت استغلال على نسخ self-hosted مش مترقّعة، وطلبت من العملاء اللي مشغّلين نسخة عندهم يوقّفوها ويحدّثوا لـ2.250.115 (stable) أو 2.264.9 (beta). وقبل كده شركة تحليل التهديدات Lupovis قالت إنها شافت مهاجم بيستهدف مستأجر واحد على Halo بين 2 و4 ديسمبر بنفس وظيفة إنشاء التذاكر.</p>
+                    <p>اللي بيخلّي الثغرة دي تنتشر بسرعة هو مين اللي بيشغّل البرنامج. HaloPSA نظام تذاكر ومكتب خدمة، يعني النظام اللي مزوّدو خدمة الـIT وفرق الدعم الداخلية بتحط فيه التذاكر والعقود والأصول وبيانات العملاء. ولما مزوّد خدمة مُدارة يكون شغّال عليه، نسخة واحدة مخترقة ممكن تكشف عملاء المزوّد نفسه — وده شكل سلسلة التوريد اللي بيحوّل تحديث أمني واحد لأسبوع مكالمات.</p>
+                    <div class="news-why"><strong class="text-primary">ليه ده يهم شركتك:</strong> تذاكر الدعم هي خريطة شركتك: إيه اللي باظ، وإيه اللي بتملكه، ومين عنده وصول لإيه، وتتصل بمين. لو المنصة اللي شايلة الخريطة دي اتخترقت بصلاحيات أدمن، المهاجم مش محتاج يخترق شبكة مكتبك أصلًا. اسأل السؤال في الاتجاه التاني كمان: اسأل مزوّد الـIT بتاعك شغّال على أنهي إصدار من نظام التذاكر، وهل النظام ده مكشوف على الإنترنت.</div>
+                    <p>تلات حاجات تستحق تعملها الأسبوع ده. الأول: لو إنتو مشغّلين HaloPSA عندكو، وقّفوه ورقّعوه للإصدار المصلّح، وبص في اللوجات على تطبيقات API جديدة بصلاحيات أدمن، وعلى تغيير باسوردات أدمن، وعلى تذاكر متمسوحة. التاني: لو مزوّد خدمة هو اللي بيدير الدعم بتاعكو، اسأله على الإصدار وهل الترقيع اتعمل — سؤال طبيعي وإجابته قصيرة. التالت: خلّي نظام التذاكر بعيد عن الإنترنت على قد ما تقدر، وخلّيه ورا الـVPN زي باقي أدواتك الداخلية.</p>
+                    <div class="news-sources"><small class="text-secondary d-block mb-2">المصادر:</small>
+                        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA — قايمة الثغرات المستغلة</a>
+                        <a href="https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html" target="_blank" rel="noopener">The Hacker News</a>
+                    </div>
+                    <p class="mb-0 mt-3"><a href="/ar/service/cybersecurity">إدارة التحديثات ومراجعة الأمن</a></p>
+                </article>
 <article class="news-card bg-light p-4 p-lg-5 mb-5 wow fadeIn" data-wow-delay=".1s" id="cisa-kev-eight-flaws-2026-12-30">
                     <div class="d-flex align-items-center justify-content-between gap-2"><span class="news-tag news-tag-cyber">أمن</span><small class="news-date">1 يناير 2027</small></div>
                     <h2>8 ثغرات متأكد إنها بتتستغل فعلًا، ومهلة الترقيع 2 يناير</h2>
