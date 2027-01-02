@@ -1,0 +1,74 @@
+name: site-hreflang-20270102
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix hreflang pairs and language switches
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, re
+
+          BASE = 'https://www.mksync-eg.com'
+
+          def replace_hreflang(path, en, ar, xdef):
+              p = pathlib.Path(path); s = p.read_text(encoding='utf-8')
+              # remove every existing alternate hreflang line
+              s2 = re.sub(r'[ \t]*<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?', '', s)
+              removed = s.count('<link rel="alternate" hreflang=') - s2.count('<link rel="alternate" hreflang=')
+              if en is None:
+                  p.write_text(s2, encoding='utf-8')
+                  print(path, 'removed', removed, 'hreflang tags (no twin)')
+                  return
+              tags = (f'<link rel="alternate" hreflang="en" href="{en}">\n'
+                      f'<link rel="alternate" hreflang="ar" href="{ar}">\n'
+                      f'<link rel="alternate" hreflang="x-default" href="{xdef}">\n')
+              anchor = re.search(r'<link rel="canonical"[^>]*>\n', s2)
+              assert anchor, (path, 'canonical missing')
+              s2 = s2[:anchor.end()] + tags + s2[anchor.end():]
+              p.write_text(s2, encoding='utf-8')
+              print(path, 'hreflang set en/ar/x-default')
+
+          def set_switch(path, old_href, new_href):
+              p = pathlib.Path(path); s = p.read_text(encoding='utf-8')
+              needle = f'<a href="{old_href}" class="lang-switch"'
+              if needle not in s:
+                  print('SWITCH MISS', path, old_href); return
+              s = s.replace(needle, f'<a href="{new_href}" class="lang-switch"', 1)
+              p.write_text(s, encoding='utf-8')
+              print('switch', path, old_href, '->', new_href)
+
+          # 1-2) pages with no English twin: drop hreflang, point switch to the closest English page
+          replace_hreflang('ar/pricing.html', None, None, None)
+          set_switch('ar/pricing.html', '/service/cybersecurity', '/service/it-support-cairo')
+          replace_hreflang('ar/it-outsourcing-egypt.html', None, None, None)
+          set_switch('ar/it-outsourcing-egypt.html', '/service/cybersecurity', '/service/it-outsourcing')
+
+          # 3-4) FortiGate pair
+          replace_hreflang('service/fortinet-fortigate.html', f'{BASE}/service/fortinet-fortigate', f'{BASE}/ar/service/fortinet-fortigate', f'{BASE}/service/fortinet-fortigate')
+          set_switch('service/fortinet-fortigate.html', '/ar/service/cybersecurity', '/ar/service/fortinet-fortigate')
+          replace_hreflang('ar/service/fortinet-fortigate.html', f'{BASE}/service/fortinet-fortigate', f'{BASE}/ar/service/fortinet-fortigate', f'{BASE}/service/fortinet-fortigate')
+          set_switch('ar/service/fortinet-fortigate.html', '/service/cybersecurity', '/service/fortinet-fortigate')
+
+          # 5-6) facts pair
+          replace_hreflang('facts.html', f'{BASE}/facts', f'{BASE}/ar/facts', f'{BASE}/facts')
+          set_switch('facts.html', '/ar/about', '/ar/facts')
+          replace_hreflang('ar/facts.html', f'{BASE}/facts', f'{BASE}/ar/facts', f'{BASE}/facts')
+          set_switch('ar/facts.html', '/about', '/facts')
+
+          # 7) Arabic support-contract article: add the English twin, fix the switch
+          replace_hreflang('ar/blog/it-support-contract.html', f'{BASE}/blog/it-support-contract', f'{BASE}/ar/blog/it-support-contract', f'{BASE}/blog/it-support-contract')
+          set_switch('ar/blog/it-support-contract.html', '/blog', '/blog/it-support-contract')
+          PYEOF
+          git rm --quiet ".github/workflows/site-hreflang-20270102.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Fix hreflang pairs on FortiGate, facts and support-contract pages, drop wrong pairs from pricing and outsourcing articles" || echo "nothing to commit"
+          git push
