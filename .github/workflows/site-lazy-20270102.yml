@@ -1,0 +1,32 @@
+name: site-lazy-20270102
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lazy-load below-fold photos
+        run: |
+          python3 - <<'PYEOF'
+          import re, pathlib
+          pat = re.compile(r'<img(?![^>]*loading=)([^>]*src="[^"]*(?:about-1|about-2|/img/work/)[^"]*"[^>]*)>')
+          n = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              s = p.read_text(encoding='utf-8'); o = s
+              s = pat.sub(lambda m: '<img loading="lazy"' + m.group(1) + '>', s)
+              if s != o:
+                  p.write_text(s, encoding='utf-8'); n += 1
+          print('pages with lazy added', n)
+
+          PYEOF
+          git rm --quiet ".github/workflows/site-lazy-20270102.yml" || true
+          git config user.name "mksync-site-bot"
+          git config user.email "info@mksync-eg.com"
+          git add -A
+          git commit -m "Lazy-load below-the-fold work and about photos" || echo "nothing to commit"
+          git push
